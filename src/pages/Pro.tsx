@@ -116,6 +116,33 @@ const LANDING_STYLES = `
     .pro-split { grid-template-columns: 1fr; gap: 36px; }
     .pro-photo { min-height: 300px; margin-inline: -20px; width: calc(100% + 40px); border-radius: 0; }
   }
+  /* Refinamento editorial 2 */
+  .pro-navy { background: #0B1F3A; color: #F7F3EA; }
+  .pro-navy .pro-h2 { color: #F7F3EA; }
+  .pro-navy .pro-eyebrow { color: #D9A58C; }
+  .pro-feat { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .pro-feat li { border-top: 1px solid rgba(247,243,234,0.16); padding: 22px 0; }
+  .pro-feat-t { font-family: 'Gloock', Georgia, serif; font-size: 22px; line-height: 1.2; color: #F7F3EA; }
+  .pro-feat-d { margin-top: 8px; font-family: ${SANS}; font-size: 15px; line-height: 1.6; color: rgba(247,243,234,0.74); }
+  .pro-web-note { margin-top: 22px; font-family: ${MONO}; font-size: 11px; letter-spacing: 0.08em; color: #64748B; }
+  .pro-h1 { font-size: clamp(38px, 5.4vw, 68px) !important; }
+  .pro-photo { aspect-ratio: 4 / 3; min-height: 0; }
+  @media (max-width: 899px) {
+    .pro-section { padding-block: 64px; }
+    .pro-hero { gap: 32px; padding-top: 24px; }
+    .pro-h1 { font-size: clamp(34px, 9.6vw, 42px) !important; line-height: 1.08; }
+    .pro-feat { grid-template-columns: 1fr; margin-top: 28px; }
+    .pro-feat li { padding: 18px 0; }
+    .pro-feat-t { font-size: 20px; }
+    .pro-photo { aspect-ratio: 4 / 3; min-height: 0; }
+    .pro-ghost { width: 100%; }
+    .pro-mobile-cta.is-visible {
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(247,243,234,0.94); border-top: 1px solid rgba(10,22,40,0.08);
+    }
+    .pro-mobile-cta .pro-cta { min-height: 48px; background: #0B1F3A !important; color: #F7F3EA !important; border-radius: 10px; font-size: 15px; box-shadow: none !important; }
+    .pro-mobile-spacer { height: 72px; }
+  }
 `;
 
 const FAQ = [
@@ -145,34 +172,17 @@ const track = (event: string, params: Record<string, unknown>) => {
 };
 
 const StoreBadges = () => (
-  <div className="pro-store-strip" aria-label="Disponibilidade do aplicativo">
-    <div className="pro-store-badge">
-      <span className="pro-store-icon" aria-hidden>
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
-          <path d="M16.36 12.9c.02-2.2 1.79-3.25 1.87-3.3-1.02-1.5-2.6-1.7-3.16-1.73-1.34-.1-2.62.78-3.3.78-.7 0-1.75-.76-2.87-.74-1.48.02-2.84.86-3.6 2.18-1.54 2.67-.4 6.62 1.1 8.8.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.94-1.08 2.66-2.15.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.3 5.9c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.55.64-1.03 1.67-.9 2.65.97.08 1.95-.49 2.55-1.2z" />
-        </svg>
-      </span>
-      <span>
-        <span className="pro-store-kicker">Em breve na</span>
-        <span className="pro-store-name">App Store</span>
-      </span>
-    </div>
-    <div className="pro-store-badge">
-      <span className="pro-store-icon" aria-hidden>
-        <svg viewBox="0 0 24 24" width="17" height="17">
-          <path d="M3.9 2.3c-.25.26-.4.66-.4 1.18v17.04c0 .52.15.92.4 1.18l9.06-9.7L3.9 2.3z" fill="#34A853" />
-          <path d="M16.4 15.16l-3.44-3.16-9.06 9.7c.36.38.94.43 1.6.06l10.9-6.6z" fill="#EA4335" />
-          <path d="M16.4 8.84L5.5 2.24c-.66-.37-1.24-.32-1.6.06l9.06 9.7 3.44-3.16z" fill="#4285F4" />
-          <path d="M16.4 8.84l-3.44 3.16 3.44 3.16 3.66-2.22c.7-.43.7-1.45 0-1.88L16.4 8.84z" fill="#FBBC04" />
-        </svg>
-      </span>
-      <span>
-        <span className="pro-store-kicker">Em breve no</span>
-        <span className="pro-store-name">Google Play</span>
-      </span>
-    </div>
-  </div>
+  <p className="pro-web-note">Funciona no navegador do celular e pode ser instalado na tela inicial. Apps para iOS e Android em breve.</p>
 );
+
+const FEATURES = [
+  { t: "Agenda", d: "Dia, semana e mês, com aviso de horários sobrepostos e lembretes pelo WhatsApp." },
+  { t: "Pacientes", d: "Cadastro, histórico e contato de cada pessoa que você atende." },
+  { t: "Prontuários", d: "Anamnese, evolução e termos de consentimento com assinatura digital." },
+  { t: "Financeiro", d: "Receitas, despesas e uma visão clara do mês, sem planilha." },
+  { t: "Rotina organizada", d: "Seu link de agendamento e os próximos atendimentos sempre à mão." },
+  { t: "Gestão do consultório", d: "Impostos estimados, metas e orientação para crescer com segurança." },
+];
 
 const Pro = () => {
   const navigate = useNavigate();
@@ -271,19 +281,19 @@ const Pro = () => {
       <section className="pro-wrap pro-section pro-hero">
         <div className="pro-hero-copy">
           <span className="pro-eyebrow">Gestão para profissionais da saúde</span>
-          <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 20 }}>
+          <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 16 }}>
             A tecnologia organiza. A experiência transforma.
           </h1>
-          <p className="pro-lead" style={{ marginTop: 24, maxWidth: 520 }}>
-            Agenda, pacientes e financeiro do seu consultório em um só lugar, com mais leveza no dia a dia.
+          <p className="pro-lead" style={{ marginTop: 20, maxWidth: 480 }}>
+            Agenda, pacientes, prontuários e financeiro em um só lugar, para você cuidar de quem importa.
           </p>
-          <div style={{ marginTop: 36 }}>
+          <div style={{ marginTop: 28 }}>
             <button className="pro-ghost" onClick={startTrial}>
-              {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
+              {isActive ? "Ir para o painel" : "Começar gratuitamente"}
             </button>
           </div>
           <p className="pro-note" style={{ marginTop: 14 }}>
-            Sem cartão de crédito. Configuração em cerca de 10 minutos.
+            7 dias de teste, sem cartão de crédito.
           </p>
           <StoreBadges />
         </div>
@@ -314,6 +324,21 @@ const Pro = () => {
           <p className="pro-body" style={{ marginTop: 20, maxWidth: 480 }}>
             Saúde, tecnologia e gestão podem ser mais leves, inteligentes e humanas. A SalbCare cuida da rotina para você cuidar das pessoas.
           </p>
+        </div>
+      </section>
+
+      <section className="pro-navy">
+        <div className="pro-wrap pro-section">
+          <span className="pro-eyebrow">O que você organiza</span>
+          <h2 className="pro-h2" style={{ marginTop: 14, maxWidth: 620 }}>Tudo o que o consultório pede, no mesmo lugar.</h2>
+          <ul className="pro-feat">
+            {FEATURES.map((f) => (
+              <li key={f.t}>
+                <div className="pro-feat-t">{f.t}</div>
+                <p className="pro-feat-d" style={{ margin: "8px 0 0" }}>{f.d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -446,7 +471,7 @@ const Pro = () => {
         </p>
         <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
           <button className="pro-ghost" onClick={startTrial}>
-            {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
+            {isActive ? "Ir para o painel" : "Começar gratuitamente"}
           </button>
         </div>
       </section>
@@ -468,7 +493,7 @@ const Pro = () => {
       <div className="pro-mobile-spacer" aria-hidden />
       <div className={`pro-mobile-cta ${showMobileCta ? "is-visible" : ""}`}>
         <button className="pro-cta" onClick={startTrial}>
-          {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
+          {isActive ? "Ir para o painel" : "Começar gratuitamente"}
         </button>
       </div>
     </div>
