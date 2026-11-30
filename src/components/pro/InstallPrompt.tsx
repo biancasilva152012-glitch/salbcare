@@ -1,5 +1,7 @@
 import { forwardRef, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
+const INSTALL_PATHS = ["/cadastro", "/register", "/primeiros-passos"];
 import { CREAM_BG, MONO, NAVY_INK, SANS } from "./brand";
 
 type BeforeInstallPromptEvent = Event & {
@@ -53,20 +55,23 @@ const InstallPrompt = forwardRef<HTMLDivElement>((_, ref) => {
   const { canInstall, install } = useInstallPrompt();
   const [visible, setVisible] = useState(false);
   const [ios, setIos] = useState(false);
+  const { pathname } = useLocation();
+  const allowed = INSTALL_PATHS.includes(pathname);
 
   useEffect(() => {
+    if (!allowed) { setVisible(false); return; }
     if (isStandalone() || recentlyDismissed()) return;
     setIos(isIos());
     const t = window.setTimeout(() => setVisible(true), 2500);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [allowed]);
 
   const dismiss = () => {
     localStorage.setItem(DISMISS_KEY, String(Date.now()));
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!visible || !allowed) return null;
   if (!canInstall && !ios) return null;
 
   return (

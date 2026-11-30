@@ -90,6 +90,13 @@ const LANDING_STYLES = `
   .pro-header { transition: background .3s ease, border-color .3s ease; }
   .pro-mini-cta { background: transparent; color: ${CREAM}; border: 1px solid ${CREAM}; min-height: 44px; border-radius: 10px; }
   .pro-mini-cta:hover { background: ${CREAM}; color: #F7F3EA; }
+  .pro-hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .pro-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: #0B1F3A; color: #F7F3EA; border: 0; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .pro-primary:hover { background: #13305a; }
+  .pro-primary:focus-visible, .pro-secondary:focus-visible { outline: 2px solid #0E7C7B; outline-offset: 3px; }
+  .pro-secondary { min-height: 48px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .pro-trust { border-top: 1px solid rgba(10,22,40,0.08); border-bottom: 1px solid rgba(10,22,40,0.08); }
+  .pro-trust ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; padding-top: 22px; padding-bottom: 22px; margin: 0 auto; font-size: 14px; font-weight: 500; }
   .pro-mini-cta:focus-visible, .pro-ghost:focus-visible { outline: 2px solid ${TEAL}; outline-offset: 3px; }
   .pro-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px;
     border: 1px solid ${CREAM}; border-radius: 10px; background: transparent; color: ${CREAM};
@@ -136,6 +143,10 @@ const LANDING_STYLES = `
     .pro-feat-t { font-size: 20px; }
     .pro-photo { aspect-ratio: 4 / 3; min-height: 0; }
     .pro-ghost { width: 100%; }
+    .pro-primary { width: 100%; }
+    .pro-hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+    .pro-secondary { justify-content: center; }
+    .pro-trust ul { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     .pro-mobile-cta.is-visible {
       padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
       background: rgba(247,243,234,0.94); border-top: 1px solid rgba(10,22,40,0.08);
@@ -146,6 +157,18 @@ const LANDING_STYLES = `
 `;
 
 const FAQ = [
+  {
+    q: "Serve para fisioterapeutas?",
+    a: "Sim. A agenda, os pacientes, o prontuário e o financeiro funcionam para dentistas, fisioterapeutas e outros profissionais da saúde que atendem por conta própria.",
+  },
+  {
+    q: "Como funcionam os lembretes pelo WhatsApp?",
+    a: "Na agenda você vê as próximas consultas e, com um toque, abre o WhatsApp com a mensagem de confirmação ou lembrete pronta para enviar ao paciente.",
+  },
+  {
+    q: "O que acontece depois do teste?",
+    a: "Ao fim dos 7 dias você escolhe um plano para continuar. Se não escolher, nada é cobrado, porque o teste não pede cartão.",
+  },
   {
     q: "Como funciona o teste de 7 dias?",
     a: "Você cria sua conta e usa o sistema por 7 dias, sem cartão de crédito. Depois escolhe se quer continuar em um plano pago.",
@@ -281,10 +304,10 @@ const Pro = () => {
   return (
     <div style={{ background: NAVY, minHeight: "100vh", color: CREAM, fontFamily: SANS }}>
       <Helmet>
-        <title>SalbCare Pro. Gestão de consultório para profissionais da saúde</title>
+        <title>SalbCare | Gestão de consultório para dentistas e fisioterapeutas</title>
         <meta
           name="description"
-          content="Agenda, pacientes, financeiro e sua própria página de agendamento em um só lugar. Teste o SalbCare Pro por 7 dias, sem cartão de crédito."
+          content="Agenda, pacientes, prontuário e financeiro em um só lugar, com página de agendamento e lembretes pelo WhatsApp. Teste 7 dias grátis, sem cartão."
         />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" />
       </Helmet>
@@ -306,26 +329,35 @@ const Pro = () => {
 
       <section className="pro-wrap pro-section pro-hero">
         <div className="pro-hero-copy">
-          <span className="pro-eyebrow">Gestão para profissionais da saúde</span>
+          <span className="pro-eyebrow">Para dentistas e fisioterapeutas</span>
           <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 16 }}>
-            A tecnologia organiza. A experiência transforma.
+            A tecnologia organiza.<br />
+            <em style={{ color: "#B86F52", fontStyle: "italic" }}>A experiência transforma.</em>
           </h1>
           <p className="pro-lead" style={{ marginTop: 20, maxWidth: 480 }}>
-            Agenda, pacientes, prontuários e financeiro em um só lugar, para você cuidar de quem importa.
+            Agenda, pacientes, prontuário e financeiro em um só lugar, com sua própria página de agendamento e lembretes pelo WhatsApp. Sem comissão por consulta.
           </p>
-          <div style={{ marginTop: 28 }}>
-            <button className="pro-ghost" onClick={startTrial}>
-              {isActive ? "Ir para o painel" : "Começar gratuitamente"}
+          <div className="pro-hero-actions" style={{ marginTop: 28 }}>
+            <button className="pro-primary" onClick={startTrial}>
+              {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
             </button>
+            <a href="#planos" className="pro-link pro-secondary">Ver planos</a>
           </div>
           <p className="pro-note" style={{ marginTop: 14 }}>
-            7 dias de teste, sem cartão de crédito.
+            7 dias grátis, sem cartão de crédito. Planos a partir de R$ 49 por mês.
           </p>
-          <StoreBadges />
         </div>
         <div className="pro-photo">
           <img src={heroImg} alt="Profissional da saúde organizando a rotina em uma mesa de madeira com luz natural" width={1920} height={1088} fetchPriority="high" />
         </div>
+      </section>
+
+      <section className="pro-trust" aria-label="Garantias">
+        <ul className="pro-wrap">
+          <li>Estrutura pensada para LGPD</li>
+          <li>Pagamento seguro pelo Stripe</li>
+          <li>Cancele pelo painel, sem fidelidade</li>
+        </ul>
       </section>
 
       <div className="pro-sand">
@@ -496,8 +528,8 @@ const Pro = () => {
           Teste o sistema completo por 7 dias, sem cartão de crédito.
         </p>
         <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
-          <button className="pro-ghost" onClick={startTrial}>
-            {isActive ? "Ir para o painel" : "Começar gratuitamente"}
+          <button className="pro-primary" onClick={startTrial}>
+            {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
           </button>
         </div>
       </section>
@@ -510,6 +542,7 @@ const Pro = () => {
             <Link to="/privacy" className="pro-link">Política de privacidade</Link>
             <Link to="/contact" className="pro-link">Contato</Link>
           </div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}><StoreBadges /></div>
           <p className="pro-mono" style={{ marginTop: 18 }}>
             © {new Date().getFullYear()} SalbCare.
           </p>
@@ -519,7 +552,7 @@ const Pro = () => {
       <div className="pro-mobile-spacer" aria-hidden />
       <div className={`pro-mobile-cta ${showMobileCta ? "is-visible" : ""}`}>
         <button className="pro-cta" onClick={startTrial}>
-          {isActive ? "Ir para o painel" : "Começar gratuitamente"}
+          {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
         </button>
       </div>
     </div>
