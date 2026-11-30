@@ -1,0 +1,20 @@
+# SalbCare
+
+> Gestão de consultório para profissionais autônomos da saúde no Brasil: agenda, pacientes, prontuário, financeiro e página de agendamento própria. Sem comissão por consulta.
+
+Planos a partir de R$ 49 por mês, com 7 dias grátis.
+
+## Pages
+
+- [Início](/): O que a SalbCare faz e para quem.
+- [Planos e preços](/precos): Planos Essencial, Completo e Anual.
+- [Experimente](/experimente): Demonstração gratuita sem cadastro.
+- [Academy](/academy): Cursos de gestão para profissionais da saúde.
+- [Sobre](/about): Missão e equipe.
+- [Contato](/contact): E-mail e WhatsApp de suporte.
+
+## Blog
+
+- [Journal](/journal): Artigos sobre gestão de consultório.
+- [Prontuário digital para dentistas](/journal/prontuario-digital-dentista)
+- [Gestão financeira do profissional de saúde](/journal/gestao-financeira-profissional-saude)

@@ -9,13 +9,24 @@ import { ROUTES, SITE } from "./seo-routes.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "..", "public", "sitemap.xml");
 
-const now = new Date().toISOString().slice(0, 10);
+// Public pages that are not prerendered but should still be discoverable.
+const EXTRA = [
+  { path: "/cadastro", changefreq: "monthly", priority: "0.8" },
+  { path: "/login", changefreq: "yearly", priority: "0.3" },
+  { path: "/academy", changefreq: "monthly", priority: "0.7" },
+  { path: "/experimente", changefreq: "monthly", priority: "0.7" },
+  ...[
+    "agenda-medica-digital", "como-abrir-cnpj-medico", "consulta-online-psicologo",
+    "gestao-financeira-profissional-saude", "nutricionista-online", "preco-minimo-consulta",
+    "prontuario-digital-dentista", "receituario-digital", "teleconsulta-medica",
+  ].map((s) => ({ path: `/journal/${s}`, changefreq: "monthly", priority: "0.6" })),
+];
+const ALL = [...ROUTES, ...EXTRA.filter((e) => !ROUTES.some((r) => r.path === e.path))];
 
-const urls = ROUTES.map((r) =>
+const urls = ALL.map((r) =>
   [
     "  <url>",
     `    <loc>${SITE}${r.path === "/" ? "/" : r.path}</loc>`,
-    `    <lastmod>${now}</lastmod>`,
     r.changefreq ? `    <changefreq>${r.changefreq}</changefreq>` : null,
     r.priority ? `    <priority>${r.priority}</priority>` : null,
     "  </url>",
@@ -31,4 +42,4 @@ ${urls}
 `;
 
 writeFileSync(OUT, xml);
-console.log(`sitemap.xml written (${ROUTES.length} entries)`);
+console.log(`sitemap.xml written (${ALL.length} entries)`);
