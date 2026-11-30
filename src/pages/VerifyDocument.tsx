@@ -148,14 +148,14 @@ const VerifyDocument = () => {
       case "error":
         return {
           tone: "invalid" as const,
-          title: "Falha na verificação",
+          title: verifiedHash.startsWith("SALB-") ? "Verificação não disponível" : "Falha na verificação",
           subtitle: errorMsg || "Tente novamente em instantes.",
           icon: <ShieldX className="h-5 w-5" />,
         };
       default:
         return null;
     }
-  }, [status, errorMsg]);
+  }, [status, errorMsg, verifiedHash]);
 
   return (
     <div className="min-h-screen bg-background flex items-start sm:items-center justify-center px-4 py-10">
