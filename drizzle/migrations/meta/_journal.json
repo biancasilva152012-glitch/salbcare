@@ -15,6 +15,13 @@
       "when": 1792100553189,
       "tag": "0001_admin_professional_slugs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796062709228,
+      "tag": "0002_salbscore_private_only",
+      "breakpoints": true
     }
   ]
 }

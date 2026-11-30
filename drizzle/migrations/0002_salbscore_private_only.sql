@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.get_public_salbscore_by_slug(text) FROM anon, authenticated, PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.verify_salbscore_document_by_hash(text) FROM anon, authenticated, PUBLIC;
