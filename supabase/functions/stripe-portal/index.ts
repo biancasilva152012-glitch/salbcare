@@ -43,7 +43,7 @@ serve(async (req) => {
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     let customerId = prof?.stripe_customer_id;
 
-    if (!customerId && user.email) {
+    if (!customerId && user.email && user.email_confirmed_at) {
       // Fallback: search by email
       const customers = await stripe.customers.list({ email: user.email, limit: 1 });
       if (customers.data.length === 0) throw new Error("No Stripe customer found");

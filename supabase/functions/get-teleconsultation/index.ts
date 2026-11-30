@@ -36,7 +36,8 @@ Deno.serve(async (req) => {
       });
     }
     const user = userData.user;
-    const userEmail = user.email?.toLowerCase() || "";
+    // Only a confirmed email proves the caller owns that inbox.
+    const userEmail = user.email_confirmed_at ? (user.email?.toLowerCase() || "") : "";
 
     const { teleconsultation_id, appointment_id } = await req.json();
     const lookupId = teleconsultation_id || appointment_id;

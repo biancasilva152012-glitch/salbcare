@@ -86,7 +86,7 @@ const SalbScore = () => {
   const [generating, setGenerating] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!user) { setLoading(false); return; }
+    if (!user || !hasFullAccess) { setLoading(false); return; }
     const load = async () => {
       try {
         const { data: result, error } = await supabase.functions.invoke("calcular-salbscore");
@@ -100,7 +100,7 @@ const SalbScore = () => {
       }
     };
     load();
-  }, [user]);
+  }, [user, hasFullAccess]);
 
   const handleGenerate = async (tipo: "comprovante_renda") => {
     // Fallback 1 — usuário não-Premium

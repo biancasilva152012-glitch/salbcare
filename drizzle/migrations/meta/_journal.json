@@ -29,6 +29,13 @@
       "when": 1796073784059,
       "tag": "0003_guard_trial_and_storage_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796075078437,
+      "tag": "0004_security_paid_access_guards",
+      "breakpoints": true
     }
   ]
 }

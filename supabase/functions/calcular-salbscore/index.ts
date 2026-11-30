@@ -61,6 +61,14 @@ serve(async (req) => {
 
     const admin = createClient(supabaseUrl, supabaseService);
 
+    const { data: paid } = await admin.rpc("has_active_paid_plan", { _user_id: user.id });
+    if (!paid) {
+      return new Response(JSON.stringify({ error: "plan_required" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Carrega dados base em paralelo
     const [profileR, apptsR, transR, histR] = await Promise.all([
       admin.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
