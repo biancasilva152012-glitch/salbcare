@@ -15,6 +15,24 @@ import imgPrecoMinimo from "@/assets/blog/preco-minimo-consulta.jpg";
 
 const POSTS = [
   {
+    slug: "organizacao-financeira-mentora",
+    category: "Finanças",
+    title: "Organização Financeira para Profissionais de Saúde com uma Mentora Financeira",
+    excerpt: "Imposto separado todo mês, preço de consulta certo e reserva de emergência, com uma mentora financeira que lê seus números reais.",
+    date: "30 de novembro de 2026",
+    image: imgFinanceira,
+    alt: "Organização financeira do consultório",
+  },
+  {
+    slug: "prontuario-eletronico",
+    category: "Prontuário",
+    title: "Prontuário Eletrônico: O Que É, O Que a Lei Exige e Como Escolher",
+    excerpt: "Lei 13.787, LGPD, conteúdo mínimo e o que avaliar antes de escolher um sistema de prontuário.",
+    date: "30 de novembro de 2026",
+    image: imgDentista,
+    alt: "Prontuário eletrônico em tablet",
+  },
+  {
     slug: "preco-minimo-consulta",
     category: "Finanças",
     title: "Como Calcular o Preço Mínimo da Sua Consulta",
@@ -100,7 +118,6 @@ const POSTS = [
 const BlogIndex = () => (
   <>
     <SEOHead
-      noindex={true}
       title="Blog SalbCare | Sistema para Profissional de Saúde"
       description="Guias sobre sistema para consultório médico, prontuário eletrônico, agenda online, teleconsulta e prescrição digital. Conteúdo prático para profissionais de saúde autônomos."
       canonical="/journal"

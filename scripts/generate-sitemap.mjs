@@ -16,6 +16,7 @@ const EXTRA = [
   { path: "/academy", changefreq: "monthly", priority: "0.7" },
   { path: "/experimente", changefreq: "monthly", priority: "0.7" },
   ...[
+    "prontuario-eletronico", "organizacao-financeira-mentora",
     "agenda-medica-digital", "como-abrir-cnpj-medico", "consulta-online-psicologo",
     "gestao-financeira-profissional-saude", "nutricionista-online", "preco-minimo-consulta",
     "prontuario-digital-dentista", "receituario-digital", "teleconsulta-medica",

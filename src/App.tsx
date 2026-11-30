@@ -144,6 +144,8 @@ const BlogIndex = lazyWithRetry(() => import("./pages/blog/BlogIndex"), "BlogInd
 const BlogConsultaPsicologo = lazyWithRetry(() => import("./pages/blog/BlogConsultaPsicologo"), "BlogConsultaPsicologo");
 const BlogProntuarioDentista = lazyWithRetry(() => import("./pages/blog/BlogProntuarioDentista"), "BlogProntuarioDentista");
 const BlogTeleconsultaMedica = lazyWithRetry(() => import("./pages/blog/BlogTeleconsultaMedica"), "BlogTeleconsultaMedica");
+const BlogProntuarioEletronico = lazyWithRetry(() => import("./pages/blog/BlogProntuarioEletronico"), "BlogProntuarioEletronico");
+const BlogMentoraFinanceira = lazyWithRetry(() => import("./pages/blog/BlogMentoraFinanceira"), "BlogMentoraFinanceira");
 const BlogGestaoFinanceira = lazyWithRetry(() => import("./pages/blog/BlogGestaoFinanceira"), "BlogGestaoFinanceira");
 const BlogNutricionistaOnline = lazyWithRetry(() => import("./pages/blog/BlogNutricionistaOnline"), "BlogNutricionistaOnline");
 const BlogAgendaMedica = lazyWithRetry(() => import("./pages/blog/BlogAgendaMedica"), "BlogAgendaMedica");
@@ -273,6 +275,8 @@ const App = () => (
               <Route path="/journal/prontuario-digital-dentista" element={<BlogProntuarioDentista />} />
               <Route path="/journal/teleconsulta-medica" element={<BlogTeleconsultaMedica />} />
               <Route path="/journal/gestao-financeira-profissional-saude" element={<BlogGestaoFinanceira />} />
+              <Route path="/journal/prontuario-eletronico" element={<BlogProntuarioEletronico />} />
+              <Route path="/journal/organizacao-financeira-mentora" element={<BlogMentoraFinanceira />} />
               <Route path="/journal/nutricionista-online" element={<BlogNutricionistaOnline />} />
               <Route path="/journal/agenda-medica-digital" element={<BlogAgendaMedica />} />
               <Route path="/journal/receituario-digital" element={<BlogReceituarioDigital />} />

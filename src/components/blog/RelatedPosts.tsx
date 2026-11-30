@@ -13,6 +13,8 @@ export interface RelatedPost {
  * src/pages/blog/BlogIndex.tsx.
  */
 export const ALL_POSTS: RelatedPost[] = [
+  { slug: "prontuario-eletronico", category: "Prontuário", title: "Prontuário Eletrônico: O Que É, O Que a Lei Exige e Como Escolher" },
+  { slug: "organizacao-financeira-mentora", category: "Finanças", title: "Organização Financeira para Profissionais de Saúde com uma Mentora Financeira" },
   { slug: "preco-minimo-consulta", category: "Finanças", title: "Como Calcular o Preço Mínimo da Sua Consulta" },
   { slug: "consulta-online-psicologo", category: "Saúde Mental", title: "Consulta Online com Psicólogo: Como Funciona, Benefícios e Como Agendar" },
   { slug: "prontuario-digital-dentista", category: "Odontologia", title: "Prontuário Digital para Dentista: Organize Pacientes, HOF e Receituários" },
