@@ -233,6 +233,23 @@ const FEATURES = [
   { t: "Gestão do consultório", d: "Impostos estimados, metas e orientação para crescer com segurança." },
 ];
 
+const HERO_CALM_CSS = `
+  .pro-hero-calm { background: #F4F0E8; position: relative; padding-top: 72px !important; padding-bottom: 72px !important; }
+  .pro-hero-calm::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: linear-gradient(to bottom, rgba(244,240,232,0), rgba(138,123,104,0.08)); pointer-events: none; }
+  .pro-hero-calm .pro-eyebrow { color: #8A7B68; letter-spacing: 0.26em; }
+  .pro-hero-calm .pro-h1 { font-size: clamp(32px, 4.6vw, 58px) !important; font-weight: 400 !important; letter-spacing: -0.02em; line-height: 1.12; }
+  .pro-hero-calm .hero-l1 { display: block; color: #0F1E3A; }
+  .pro-hero-calm .hero-l2 { display: block; color: #1F6B73; margin-top: 0.32em; }
+  .pro-hero-calm .pro-lead { color: #3B4658; font-weight: 400; line-height: 1.8; }
+  .pro-hero-calm .pro-primary { background: #0F1E3A; border-radius: 14px; box-shadow: 0 1px 2px rgba(15,30,58,0.08); }
+  .pro-hero-calm .pro-secondary { color: #1F6B73; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pro-hero-calm .pro-note { color: #8A7B68; font-size: 12.5px; }
+  @media (max-width: 640px) {
+    .pro-hero-calm { padding: 64px 24px 64px !important; }
+    .pro-hero-calm .pro-h1 { font-size: 31px !important; max-width: 300px !important; }
+  }
+`;
+
 const Pro = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -327,12 +344,13 @@ const Pro = () => {
         </div>
       </header>
 
-      <section className="pro-wrap pro-section pro-hero">
+      <section className="pro-wrap pro-section pro-hero pro-hero-calm">
+        <style>{HERO_CALM_CSS}</style>
         <div className="pro-hero-copy">
           <span className="pro-eyebrow">Para dentistas e fisioterapeutas</span>
           <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 16 }}>
-            A tecnologia organiza.<br />
-            <em style={{ color: "#B86F52", fontStyle: "italic" }}>A experiência transforma.</em>
+            <span className="hero-l1">A tecnologia organiza.</span>
+            <span className="hero-l2">A experiência transforma.</span>
           </h1>
           <p className="pro-lead" style={{ marginTop: 20, maxWidth: 480 }}>
             Agenda, pacientes, prontuário e financeiro em um só lugar, com sua própria página de agendamento e lembretes pelo WhatsApp. Sem comissão por consulta.
