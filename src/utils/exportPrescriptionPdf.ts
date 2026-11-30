@@ -323,7 +323,7 @@ export async function generatePrescriptionPdf(data: PrescriptionPdfData): Promis
   // ── QR Code ──
   let qrDataUrl: string | null = null;
   if (data.hashCode) {
-    const qrContent = data.validationUrl || `https://salbcare.lovable.app/verificar?hash=${data.hashCode}`;
+    const qrContent = data.validationUrl || `https://salbcare.com/verificar?hash=${data.hashCode}`;
     try {
       qrDataUrl = await QRCode.toDataURL(qrContent, { width: 200, margin: 1, color: { dark: "#0F172A" } });
     } catch {

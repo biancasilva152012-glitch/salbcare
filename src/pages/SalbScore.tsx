@@ -151,7 +151,7 @@ const SalbScore = () => {
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       toast.dismiss(loadingId);
-      toast.success("Comprovante emitido.", { description: `Verificável em /verificar/${r.hash}` });
+      toast.success("Comprovante emitido.", { description: `Código ${r.hash}` });
     } catch (err) {
       toast.dismiss(loadingId);
       const msg = err instanceof Error ? err.message : "Erro desconhecido.";

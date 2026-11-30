@@ -86,15 +86,9 @@ const VerifyDocument = () => {
     setErrorMsg("");
     try {
       if (target.startsWith("SALB-")) {
-        const { data, error } = await supabase.rpc("verify_salbscore_document_by_hash", { _hash: target });
-        if (error) throw error;
-        const row = (Array.isArray(data) ? data[0] ?? null : data) as SalbScoreDocResult | null;
         setVerifiedHash(target);
-        if (!row) setStatus("not_found");
-        else {
-          setSalbResult(row);
-          setStatus(row.is_valid ? "valid" : "expired");
-        }
+        setStatus("error");
+        setErrorMsg("Comprovantes do SalbScore são de uso pessoal e não podem ser verificados publicamente.");
       } else {
         const { data, error } = await supabase.rpc("verify_document_by_hash", { _hash: target });
         if (error) throw error;
