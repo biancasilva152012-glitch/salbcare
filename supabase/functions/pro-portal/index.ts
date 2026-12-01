@@ -25,6 +25,7 @@ serve(async (req) => {
     const { data: userData } = await supabase.auth.getUser(authHeader.replace("Bearer ", ""));
     const user = userData.user;
     if (!user?.email) throw new Error("unauthenticated");
+    if (!user.email_confirmed_at) throw new Error("email_not_confirmed");
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",

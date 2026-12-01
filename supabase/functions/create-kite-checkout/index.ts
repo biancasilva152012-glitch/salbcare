@@ -48,7 +48,6 @@ const ALLOWED_ORIGINS = [
 function pickOrigin(req: Request): string {
   const origin = req.headers.get("origin") || "";
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
-  if (origin.endsWith(".lovable.app")) return origin;
   return "https://salbcare.com";
 }
 

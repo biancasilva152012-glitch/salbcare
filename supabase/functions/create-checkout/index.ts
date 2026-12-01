@@ -40,7 +40,7 @@ serve(async (req) => {
     const user = data.user;
     if (!user?.email) throw new Error("User not authenticated");
 
-    logStep("Iniciando checkout", { userId: user.id, email: user.email });
+    logStep("Iniciando checkout", { userId: user.id });
 
     let body: any = {};
     try { body = await req.json(); } catch { /* empty body is ok */ }

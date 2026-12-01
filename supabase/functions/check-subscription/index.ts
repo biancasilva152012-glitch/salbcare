@@ -84,7 +84,7 @@ serve(async (req) => {
     if (!user?.email) {
       return fallbackResponse("NO_USER", "User not authenticated or email not available");
     }
-    logEvent("info", "user_authenticated", { req_id: reqId, email: user.email });
+    logEvent("info", "user_authenticated", { req_id: reqId, user_id: user.id });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 

@@ -61,15 +61,6 @@ const Register = () => {
     setLoading(true);
 
     try {
-      const { data: existingType, error: rpcError } = await supabase.rpc("check_email_user_type", { check_email: form.email });
-      if (rpcError) console.error("[Register] RPC error:", rpcError);
-      if (existingType) {
-        const typeLabel = existingType === "professional" ? "profissional" : "paciente";
-        toast.error(`Este e-mail já possui uma conta como ${typeLabel}. Tente entrar ou recupere sua senha.`);
-        setLoading(false);
-        return;
-      }
-
       const metadata: Record<string, string> = {
         name: form.name,
         user_type: "professional",

@@ -42,7 +42,7 @@ serve(async (req) => {
     );
     const { data: userData } = await admin.auth.getUser(authHeader.replace("Bearer ", ""));
     const user = userData?.user;
-    if (!user?.email) return json({ access: false, source: null });
+    if (!user?.email || !user.email_confirmed_at) return json({ access: false, source: null });
 
     // 1) Assinatura Pro
     const { data: sub } = await admin

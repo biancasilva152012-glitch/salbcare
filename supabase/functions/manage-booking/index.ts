@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
           .select("user_id, email")
           .eq("id", appt.patient_id)
           .maybeSingle();
-        if (pat && (pat.user_id === user.id || pat.email?.toLowerCase() === user.email?.toLowerCase())) {
+        if (pat && (pat.user_id === user.id || (!!user.email_confirmed_at && pat.email?.toLowerCase() === user.email?.toLowerCase()))) {
           isPatient = true;
         }
       }

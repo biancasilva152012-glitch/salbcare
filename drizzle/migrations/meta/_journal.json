@@ -36,6 +36,13 @@
       "when": 1796075078437,
       "tag": "0004_security_paid_access_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796128083226,
+      "tag": "0005_security_warnings_round2",
+      "breakpoints": true
     }
   ]
 }

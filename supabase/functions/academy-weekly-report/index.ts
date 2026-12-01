@@ -36,6 +36,24 @@ serve(async (req) => {
       status,
     });
 
+  // SECURITY: only the scheduler (CRON_SECRET / service key) or an admin may run this.
+  {
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const bearer = (req.headers.get("authorization") || "").replace("Bearer ", "");
+    const provided = req.headers.get("x-cron-secret") || bearer;
+    let ok = (!!cronSecret && provided === cronSecret) || (!!serviceKey && provided === serviceKey);
+    if (!ok && bearer) {
+      const sb = createClient(Deno.env.get("SUPABASE_URL") ?? "", serviceKey ?? "", { auth: { persistSession: false } });
+      const { data: u } = await sb.auth.getUser(bearer);
+      if (u?.user) {
+        const { data: isAdmin } = await sb.rpc("has_role", { _user_id: u.user.id, _role: "admin" });
+        ok = isAdmin === true;
+      }
+    }
+    if (!ok) return json({ error: "Forbidden" }, 403);
+  }
+
   try {
     const admin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
