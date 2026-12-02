@@ -43,6 +43,13 @@
       "when": 1796128083226,
       "tag": "0005_security_warnings_round2",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796216649878,
+      "tag": "0006_profiles_work_modes",
+      "breakpoints": true
     }
   ]
 }

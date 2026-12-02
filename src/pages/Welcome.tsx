@@ -1,226 +1,122 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import BookingLinkBlock from "@/components/BookingLinkBlock";
-import { PROFESSION_CONFIG, ProfessionalType } from "@/config/professions";
-import { PRO_PLANS, brl } from "@/components/pro/brand";
+import { cn } from "@/lib/utils";
 
-const TYPES = Object.keys(PROFESSION_CONFIG) as ProfessionalType[];
+export const WORK_MODES = [
+  { key: "autonomo", label: "Sou autônomo(a)" },
+  { key: "clinica", label: "Trabalho em clínica" },
+  { key: "domiciliar", label: "Faço atendimentos domiciliares" },
+  { key: "multilocal", label: "Trabalho em mais de um local" },
+  { key: "estudante", label: "Sou estudante ou estou começando" },
+  { key: "outra", label: "Outra modalidade" },
+] as const;
 
-/**
- * Primeiros passos logo após o primeiro acesso: completar o perfil e
- * pegar o link de agendamento. Não altera regras de assinatura nem RLS.
- */
+const START_OPTIONS = [
+  { label: "Adicionar meu primeiro compromisso", hint: "Leva poucos segundos.", to: "/dashboard/agenda?novo=1" },
+  { label: "Cadastrar meu primeiro paciente", hint: "Só o nome já basta.", to: "/dashboard/pacientes?novo=1" },
+  { label: "Conhecer minha agenda primeiro", hint: "Veja como tudo se organiza.", to: "/dashboard/agenda" },
+];
+
+/** Primeiro acesso em 2 etapas curtas. Tudo é opcional. */
 const Welcome = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState<1 | 2>(1);
+  const [modes, setModes] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
-  const [slug, setSlug] = useState<string | null>(null);
-  const [paying, setPaying] = useState<string | null>(null);
-
-  const choosePlan = async (key: "essencial" | "completo") => {
-    setPaying(key);
-    try { sessionStorage.removeItem("salbcare_onboarding_pending"); } catch { /* ignore */ }
-    const { data, error } = await supabase.functions.invoke("pro-checkout", { body: { priceId: PRO_PLANS[key].id } });
-    if (error || !data?.url) {
-      setPaying(null);
-      toast.error("Não foi possível abrir o pagamento agora. Tente de novo.");
-      return;
-    }
-    window.location.href = data.url;
-  };
-  const [form, setForm] = useState({
-    name: "",
-    professional_type: "medico" as ProfessionalType,
-    council_number: "",
-    council_state: "",
-    phone: "",
-  });
 
   useEffect(() => {
     if (!user) return;
-    supabase
-      .from("profiles")
-      .select("name, professional_type, council_number, council_state, phone, profile_slug")
-      .eq("user_id", user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!data) return;
-        setSlug(data.profile_slug ?? null);
-        setForm({
-          name: data.name ?? "",
-          professional_type: (data.professional_type as ProfessionalType) ?? "medico",
-          council_number: data.council_number ?? "",
-          council_state: data.council_state ?? "",
-          phone: data.phone ?? "",
-        });
-      });
+    supabase.from("profiles").select("work_modes").eq("user_id", user.id).maybeSingle()
+      .then(({ data }) => { if (data?.work_modes?.length) setModes(data.work_modes); });
   }, [user]);
 
-  const save = async () => {
-    if (!user) return;
-    if (!form.name.trim()) {
-      toast.error("Informe o nome que os pacientes vão ver.");
-      return;
+  const clearPending = () => { try { sessionStorage.removeItem("salbcare_onboarding_pending"); } catch { /* ignore */ } };
+  const go = (to: string) => { clearPending(); navigate(to, { replace: true }); };
+
+  const toggle = (k: string) => setModes((m) => (m.includes(k) ? m.filter((x) => x !== k) : [...m, k]));
+
+  const next = async () => {
+    if (user && modes.length) {
+      setSaving(true);
+      const { error } = await supabase.from("profiles").update({ work_modes: modes }).eq("user_id", user.id);
+      setSaving(false);
+      if (error) toast.error("Não foi possível salvar agora. Você pode ajustar depois.");
     }
-    setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        name: form.name.trim(),
-        professional_type: form.professional_type,
-        council_number: form.council_number.trim() || null,
-        council_state: form.council_state.trim().toUpperCase() || null,
-        phone: form.phone.trim() || null,
-      } as never)
-      .eq("user_id", user.id);
-    setSaving(false);
-    if (error) {
-      toast.error("Não foi possível salvar seus dados agora.");
-      return;
-    }
-    toast.success("Perfil salvo.");
     setStep(2);
   };
 
-  const council = PROFESSION_CONFIG[form.professional_type].councilPrefix;
-
   return (
-    <div className="admin-theme min-h-screen bg-background px-5 py-8">
+    <div className="admin-theme min-h-screen bg-background px-6 py-10">
       <Helmet>
         <title>Primeiros passos | SalbCare</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-
-      <div className="mx-auto w-full max-w-md space-y-6">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-            Passo {step} de 2
-          </p>
-          <h1 className="mt-2 text-2xl font-bold leading-tight">
-            {step === 1 ? "Complete seu perfil" : "Seu link de agendamento"}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {step === 1
-              ? "Leva menos de um minuto. Você pode ajustar depois no seu perfil."
-              : "Compartilhe com seus pacientes para receber pedidos de horário."}
-          </p>
-        </div>
-
-        <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className="h-full bg-primary transition-all"
-            style={{ width: step === 1 ? "50%" : "100%" }}
-          />
-        </div>
+      <div className="mx-auto w-full max-w-md space-y-8">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Etapa {step} de 2</p>
 
         {step === 1 && (
-          <div className="space-y-4 rounded-xl border border-border bg-card p-5">
-            <div className="space-y-1.5">
-              <Label>Nome que aparece para os pacientes</Label>
-              <Input
-                value={form.name}
-                placeholder="Dra. Maria Silva"
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-              />
+          <>
+            <div>
+              <h1 className="text-[28px] font-semibold leading-tight text-foreground">Vamos organizar sua rotina?</h1>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                A SalbCare acompanha a forma como você trabalha. Comece do seu jeito.
+              </p>
             </div>
-            <div className="space-y-1.5">
-              <Label>Profissão</Label>
-              <select
-                className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
-                value={form.professional_type}
-                onChange={(e) => setForm({ ...form, professional_type: e.target.value as ProfessionalType })}
-              >
-                {TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {PROFESSION_CONFIG[t].label}
-                  </option>
-                ))}
-              </select>
+            <div className="space-y-2.5" role="group" aria-label="Como você trabalha">
+              <p className="text-xs text-muted-foreground">Escolha uma ou mais opções.</p>
+              {WORK_MODES.map((m) => {
+                const on = modes.includes(m.key);
+                return (
+                  <button key={m.key} type="button" aria-pressed={on} onClick={() => toggle(m.key)}
+                    className={cn("flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-4 text-left text-[15px] transition-colors",
+                      on ? "border-primary bg-primary/5 text-foreground" : "border-border bg-card text-foreground hover:border-primary/40")}>
+                    {m.label}
+                    <span className={cn("h-4 w-4 shrink-0 rounded-full border", on ? "border-primary bg-primary" : "border-muted-foreground/40")} />
+                  </button>
+                );
+              })}
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label>{council}</Label>
-                <Input
-                  value={form.council_number}
-                  placeholder="000000"
-                  onChange={(e) => setForm({ ...form, council_number: e.target.value })}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label>Estado</Label>
-                <Input
-                  value={form.council_state}
-                  placeholder="CE"
-                  maxLength={2}
-                  onChange={(e) => setForm({ ...form, council_state: e.target.value })}
-                />
-              </div>
+            <div className="space-y-2">
+              <Button className="h-12 w-full rounded-xl font-semibold" disabled={saving} onClick={next}>
+                {saving ? "Salvando" : "Continuar"}
+              </Button>
+              <button type="button" className="h-12 w-full text-sm text-muted-foreground" onClick={() => setStep(2)}>
+                Pular esta etapa
+              </button>
             </div>
-            <div className="space-y-1.5">
-              <Label>WhatsApp de contato</Label>
-              <Input
-                value={form.phone}
-                placeholder="88999999999"
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              />
-            </div>
-
-            <Button className="h-12 w-full font-semibold" disabled={saving} onClick={save}>
-              {saving ? "Salvando" : "Salvar e continuar"}
-            </Button>
-            <button
-              type="button"
-              className="w-full text-xs text-muted-foreground"
-              onClick={() => { try { sessionStorage.removeItem("salbcare_onboarding_pending"); } catch { /* ignore */ } navigate("/dashboard", { replace: true }); }}
-            >
-              Fazer isso depois
-            </button>
-          </div>
+          </>
         )}
 
         {step === 2 && (
-          <div className="space-y-4">
-            {user && (
-              <BookingLinkBlock userId={user.id} profileName={form.name} profileSlug={slug} />
-            )}
-            <div className="space-y-3 pt-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Passo final</p>
-              <h2 className="text-lg font-bold text-foreground">Escolha seu plano</h2>
-              <p className="text-sm text-muted-foreground">7 dias grátis. Cancele quando quiser.</p>
-              {(["essencial", "completo"] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={!!paying}
-                  onClick={() => choosePlan(k)}
-                  className="flex min-h-[64px] w-full items-center justify-between rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary disabled:opacity-60"
-                >
-                  <span>
-                    <span className="block font-semibold text-foreground">{PRO_PLANS[k].label}</span>
-                    <span className="block text-xs text-muted-foreground">{PRO_PLANS[k].tagline}</span>
-                  </span>
-                  <span className="shrink-0 pl-3 font-mono text-sm text-foreground">
-                    {paying === k ? "Abrindo..." : `${brl(PRO_PLANS[k].amount)}/mês`}
-                  </span>
+          <>
+            <div>
+              <h1 className="text-[28px] font-semibold leading-tight text-foreground">Pronto. Vamos começar?</h1>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Escolha por onde começar. Nada aqui é obrigatório.</p>
+            </div>
+            <div className="space-y-2.5">
+              {START_OPTIONS.map((o) => (
+                <button key={o.to} type="button" onClick={() => go(o.to)}
+                  className="w-full rounded-2xl border border-border bg-card px-4 py-4 text-left transition-colors hover:border-primary/40">
+                  <span className="block text-[15px] font-medium text-foreground">{o.label}</span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">{o.hint}</span>
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="w-full py-3 text-xs text-muted-foreground"
-              onClick={() => { try { sessionStorage.removeItem("salbcare_onboarding_pending"); } catch { /* ignore */ } navigate("/dashboard", { replace: true }); }}
-            >
-              Escolher depois e ir para o painel
-            </button>
-          </div>
+            <div className="space-y-2 text-center">
+              <button type="button" className="h-12 w-full text-sm text-muted-foreground" onClick={() => go("/dashboard")}>
+                Ir direto para o painel
+              </button>
+              <Link to="/upgrade" onClick={clearPending} className="inline-block py-2 text-xs text-muted-foreground underline underline-offset-4">
+                Ver planos quando quiser
+              </Link>
+            </div>
+          </>
         )}
       </div>
     </div>

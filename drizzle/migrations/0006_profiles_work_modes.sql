@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS work_modes text[] NOT NULL DEFAULT '{}';

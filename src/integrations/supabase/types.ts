@@ -2405,6 +2405,7 @@ export type Database = {
           user_id: string
           user_type: string
           verification_status: string
+          work_modes: string[]
         }
         ComputedFields: never
         Insert: {
@@ -2445,6 +2446,7 @@ export type Database = {
           user_id: string
           user_type?: string
           verification_status?: string
+          work_modes?: string[]
         }
         Update: {
           acquisition_source?: string | null
@@ -2484,6 +2486,7 @@ export type Database = {
           user_id?: string
           user_type?: string
           verification_status?: string
+          work_modes?: string[]
         }
         Relationships: []
       }
