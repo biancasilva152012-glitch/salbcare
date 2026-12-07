@@ -57,6 +57,13 @@
       "when": 1796302789137,
       "tag": "0007_pro_appointments_allow_pro_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796644184578,
+      "tag": "0008_paid_plan_includes_pro",
+      "breakpoints": true
     }
   ]
 }
