@@ -13,7 +13,8 @@ const PESOS = {
   tempo_atividade: 15,
   consistencia_atendimentos: 20,
   volume_pacientes: 15,
-  recebimentos_comprovados: 20,
+  // Valores digitados pela propria profissional: so informativo, nao entra na nota.
+  recebimentos_comprovados: 0,
   conformidade_regulatoria: 10,
   organizacao_financeira: 10,
   retencao_pacientes: 10,
@@ -200,9 +201,9 @@ serve(async (req) => {
       score: Math.round(recebNorm * 100),
       peso: PESOS.recebimentos_comprovados,
       teto: 100,
-      detalhe: `Média mensal de R$ ${mediaMensal12m.toFixed(0)} nos últimos 12 meses`,
+      detalhe: `Média mensal de R$ ${mediaMensal12m.toFixed(0)} nos últimos 12 meses (informativo, não conta na nota)`,
       sugestao: mediaMensal12m < 15000
-        ? "Registre todos os recebimentos no Financeiro. Cada Pix/cartão informado conta para seu score."
+        ? "Registre seus recebimentos no Financeiro para acompanhar sua média mensal."
         : "Faturamento de alta consistência.",
     };
 

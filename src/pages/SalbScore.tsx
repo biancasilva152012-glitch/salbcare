@@ -31,7 +31,7 @@ const COMPONENT_LABELS: Record<string, string> = {
   tempo_atividade: "Tempo de atividade verificada",
   consistencia_atendimentos: "Consistência de atendimentos (12 meses)",
   volume_pacientes: "Volume de pacientes únicos",
-  recebimentos_comprovados: "Recebimentos comprovados",
+  recebimentos_comprovados: "Recebimentos registrados (informativo)",
   conformidade_regulatoria: "Conformidade regulatória",
   organizacao_financeira: "Organização financeira",
   retencao_pacientes: "Retenção de pacientes",

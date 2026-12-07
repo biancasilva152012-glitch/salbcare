@@ -118,6 +118,11 @@ serve(async (req) => {
     });
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     if (session.payment_status !== "paid") return json({ access: false, reason: "unpaid" }, 402);
+    // O link de confirmacao so vale logo depois do pagamento; depois disso, use o codigo de acesso.
+    const SESSION_WINDOW_MS = 2 * 60 * 60 * 1000;
+    if (!session.created || Date.now() - session.created * 1000 > SESSION_WINDOW_MS) {
+      return json({ access: false, reason: "session_expired" }, 410);
+    }
 
     const slug = String(session.metadata?.academy_slug ?? "");
     if (!slug) return json({ access: false, reason: "unknown_product" }, 400);
@@ -139,6 +144,17 @@ serve(async (req) => {
         .single();
       if (error) throw error;
       purchase = inserted;
+    } else {
+      if (new Date(purchase.expires_at).getTime() < Date.now()) {
+        return json({ access: false, reason: "expired" }, 410);
+      }
+      if (purchase.downloads >= purchase.max_downloads) {
+        return json({ access: false, reason: "limit" }, 429);
+      }
+      await admin
+        .from("academy_purchases")
+        .update({ downloads: purchase.downloads + 1 })
+        .eq("id", purchase.id);
     }
 
     const downloads = await signedList(purchase.slug);
