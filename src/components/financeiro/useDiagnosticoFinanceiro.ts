@@ -158,7 +158,8 @@ export function useDiagnosticoFinanceiro() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(DIAGNOSTIC_STORAGE_KEY, JSON.stringify(data));
+      if (data.updatedAt) window.localStorage.setItem(DIAGNOSTIC_STORAGE_KEY, JSON.stringify(data));
+      else window.localStorage.removeItem(DIAGNOSTIC_STORAGE_KEY);
     } catch {
       // The diagnosis still works when storage is unavailable.
     }

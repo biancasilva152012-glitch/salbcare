@@ -59,6 +59,7 @@ const DashboardFinanceiro = lazyWithRetry(() => import("./pages/DashboardFinance
 const DashboardMentoria = lazyWithRetry(() => import("./pages/DashboardMentoria"), "DashboardMentoria");
 const DashboardTeleconsulta = lazyWithRetry(() => import("./pages/DashboardTeleconsulta"), "DashboardTeleconsulta");
 const Financial = lazyWithRetry(() => import("./pages/Financial"), "Financial");
+const FinanceiroPublico = lazyWithRetry(() => import("./pages/Financeiro"), "FinanceiroPublico");
 const Accounting = lazyWithRetry(() => import("./pages/Accounting"), "Accounting");
 const Agenda = lazyWithRetry(() => import("./pages/Agenda"), "Agenda");
 const Agendamentos = lazyWithRetry(() => import("./pages/Agendamentos"), "Agendamentos");
@@ -387,7 +388,7 @@ const App = () => (
               <Route path="/patients" element={<Navigate to="/dashboard/pacientes" replace />} />
               <Route path="/pacientes" element={<Navigate to="/dashboard/pacientes" replace />} />
               <Route path="/financial" element={<Navigate to="/dashboard/financial" replace />} />
-              <Route path="/financeiro" element={<Navigate to="/dashboard/financial" replace />} />
+              <Route path="/financeiro" element={<FinanceiroPublico />} />
               <Route path="/dashboard/agendamentos" element={<ProfessionalRoute><Agendamentos /></ProfessionalRoute>} />
               <Route path="/dashboard/agenda" element={<ProfessionalRoute allowGuest><Agenda /></ProfessionalRoute>} />
               <Route path="/dashboard/pacientes" element={<ProfessionalRoute allowGuest><Patients /></ProfessionalRoute>} />

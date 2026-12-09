@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -356,9 +357,9 @@ const Pro = () => {
             Agenda, pacientes, prontuário e financeiro em um só lugar, com sua própria página de agendamento e lembretes pelo WhatsApp. Sem comissão por consulta.
           </p>
           <div className="pro-hero-actions" style={{ marginTop: 28 }}>
-            <button className="pro-primary" onClick={startTrial}>
-              {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
-            </button>
+            <Button className="pro-primary h-auto whitespace-normal" onClick={() => navigate("/financeiro")}>
+              Descubra sua reserva de emergência
+            </Button>
             <a href="#planos" className="pro-link pro-secondary">Ver planos</a>
           </div>
           <p className="pro-note" style={{ marginTop: 14 }}>

@@ -11,6 +11,7 @@ const OUT = resolve(__dirname, "..", "public", "sitemap.xml");
 
 // Public pages that are not prerendered but should still be discoverable.
 const EXTRA = [
+  { path: "/financeiro", changefreq: "monthly", priority: "0.8" },
   { path: "/cadastro", changefreq: "monthly", priority: "0.8" },
   { path: "/login", changefreq: "yearly", priority: "0.3" },
   { path: "/academy", changefreq: "monthly", priority: "0.7" },

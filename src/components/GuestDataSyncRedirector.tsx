@@ -18,6 +18,7 @@ import {
  *  - admin paths
  */
 const SKIP_PREFIXES = [
+  "/financeiro",
   "/sync-guest-data",
   "/login",
   "/register",

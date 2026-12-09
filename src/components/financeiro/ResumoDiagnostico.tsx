@@ -15,7 +15,7 @@ export type InsightKey = "negative" | "debt" | "reserve" | "goals" | "long_term"
 export function getInsightKey(result: FinancialDiagnosticResult): InsightKey {
   if (!result.hasEstimate) return "incomplete";
   if (result.signedMonthlyCapacity < 0) return "negative";
-  return result.priority;
+  return result.priority === "none" ? "incomplete" : result.priority;
 }
 
 export default function ResumoDiagnostico({ result, copy, language, compact = false }: Props) {
