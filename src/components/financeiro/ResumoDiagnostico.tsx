@@ -56,6 +56,8 @@ export default function ResumoDiagnostico({ result, copy, language, compact = fa
           </div>
 
           <div className="fd-result-grid">
+            <div><span>{copy.reserveCurrent}</span><strong>{formatDiagnosticMoney(result.liquidAssets, language)}</strong></div>
+            <div><span>{copy.reserveRemaining}</span><strong>{formatDiagnosticMoney(result.reserveGap, language)}</strong></div>
             <div>
               <span>{copy.monthlyCapacity}</span>
               <strong>{formatDiagnosticMoney(result.monthlyCapacity, language)}</strong>

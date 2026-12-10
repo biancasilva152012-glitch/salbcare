@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import { useAuth } from "@/contexts/AuthContext";
+import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 import CampoMoeda from "@/components/financeiro/CampoMoeda";
 import GraficosFinanceiros from "@/components/financeiro/GraficosFinanceiros";
 import ResumoDiagnostico from "@/components/financeiro/ResumoDiagnostico";
@@ -20,6 +21,7 @@ function trackMilestone(event: string, step?: number) {
 
 export default function Financeiro() {
   const { user } = useAuth();
+  const attributedLink = useFunnelAttribution();
   const { data, update, clear, result } = useDiagnosticoFinanceiro();
   const [language, setLanguage] = useState<DiagnosticLanguage>("pt");
   const [step, setStep] = useState(0);
@@ -73,16 +75,16 @@ export default function Financeiro() {
       <SEOHead title={copy.metaTitle} description={copy.metaDescription} canonical="/financeiro" />
       <Helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;500&display=swap" /></Helmet>
       <header className="fd-header"><div className="fd-header-inner">
-        <Link className="fd-brand" to="/pro">SalbCare</Link>
+        <Link className="fd-brand" to={attributedLink("/pro")}>SalbCare</Link>
         <div className="fd-header-controls">
-          <Button variant="link" asChild className="fd-button fd-header-platform"><Link to="/pro">{copy.platform}</Link></Button>
+          <Button variant="link" asChild className="fd-button fd-header-platform"><Link to={attributedLink("/pro")}>{copy.platform}</Link></Button>
           {(["pt", "en", "es"] as const).map(lang => <Button key={lang} className="fd-language" variant={language === lang ? "secondary" : "ghost"} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</Button>)}
         </div>
       </div></header>
       {result.hasEstimate && <div className="fd-mobile-summary"><ResumoDiagnostico compact result={result} copy={copy} language={language} /></div>}
       <main className="fd-container">
         <div className="fd-intro">
-          <p className="fd-eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span className="fd-local">{copy.localBadge}</span>
+          <p className="fd-eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span className="fd-local">{copy.localBadge}</span><p className="fd-disclaimer">{copy.disclaimer}</p>
         </div>
         <div className="fd-layout">
           <section className="fd-form-column" aria-label={copy.steps[step]}>
@@ -131,10 +133,14 @@ export default function Financeiro() {
             <GraficosFinanceiros data={data} result={result} copy={copy} language={language} />
             <div className="fd-final">
               <Button className="fd-button" disabled={!result.hasEstimate} onClick={download}>{copy.download}</Button>
-              <Button variant="outline" className="fd-button" asChild onClick={() => trackMilestone("financial_diagnostic_save_clicked")}><Link to={user ? "/dashboard" : "/cadastro?next=%2Ffinanceiro"}>{copy.save}</Link></Button>
+              {finished && result.hasEstimate && <>
+              <Button variant="outline" className="fd-button" asChild onClick={() => trackMilestone("financial_diagnostic_save_clicked")}><Link to={attributedLink(user ? "/dashboard" : "/cadastro?next=%2Ffinanceiro")}>{copy.save}</Link></Button>
+              {!user && <Button className="fd-button" asChild><Link to={attributedLink("/cadastro?next=%2Ffinanceiro")}>{copy.tryPlatform}</Link></Button>}
+              <p className="fd-disclaimer">{copy.disclaimer}</p>
+              {!user && <Button variant="link" className="fd-button" asChild><Link to={attributedLink("/login?next=%2Ffinanceiro")}>{copy.login}</Link></Button>}
+              <Button variant="link" className="fd-button" asChild><Link to={attributedLink("/pro")}>{copy.platform}</Link></Button>
+              </>}
               <p>{copy.savedLocal}</p>
-              {!user && <Button variant="link" className="fd-button" asChild><Link to="/login?next=%2Ffinanceiro">{copy.login}</Link></Button>}
-              <Button variant="link" className="fd-button" asChild><Link to="/pro">{copy.platform}</Link></Button>
               <Button variant="ghost" className="fd-button" onClick={() => { if (window.confirm(copy.clearConfirm)) { clear(); setStep(0); setFinished(false); started.current = false; completedSteps.current.clear(); } }}>{copy.clear}</Button>
             </div>
           </aside>

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProSubscription } from "@/hooks/useProSubscription";
+import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 import heroImg from "@/assets/editorial/hero_professional.jpg";
 import deskImg from "@/assets/editorial/desk_workspace.jpg";
 import ProScreensCarousel, { PhoneMockup, proScreensStyles } from "@/components/pro/ProScreensCarousel";
@@ -253,6 +254,7 @@ const HERO_CALM_CSS = `
 
 const Pro = () => {
   const navigate = useNavigate();
+  const attributedLink = useFunnelAttribution();
   const { user } = useAuth();
   const { isActive } = useProSubscription();
   const [plan, setPlan] = useState<ProPlanKey>("completo");
@@ -273,7 +275,7 @@ const Pro = () => {
       navigate("/pro/painel");
       return;
     }
-    navigate(user ? "/primeiros-passos" : "/cadastro?next=%2Fprimeiros-passos");
+    navigate(attributedLink(user ? "/primeiros-passos" : "/cadastro?next=%2Fprimeiros-passos"));
   };
 
   const selectPlan = (key: ProPlanKey) => {
@@ -322,10 +324,10 @@ const Pro = () => {
   return (
     <div style={{ background: NAVY, minHeight: "100vh", color: CREAM, fontFamily: SANS }}>
       <Helmet>
-        <title>SalbCare | Educação e inteligência financeira para profissionais da saúde</title>
+        <title>SalbCare | Diagnóstico financeiro gratuito para profissionais da saúde</title>
         <meta
           name="description"
-          content="Educação e inteligência financeira para profissionais da saúde. Organize seus números, construa sua reserva e conte com uma mentora financeira com IA, integrada à gestão do consultório."
+          content="Descubra sua reserva de emergência e quanto guardar por mês em cerca de 3 minutos. Diagnóstico financeiro gratuito para profissionais da saúde, sem login ou cadastro."
         />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" />
       </Helmet>
@@ -338,7 +340,7 @@ const Pro = () => {
             <Link to={isActive ? "/dashboard" : "/login"} className="pro-link pro-login">
               Entrar
             </Link>
-            <Link to="/cadastro?next=%2Fprimeiros-passos" className="pro-mini-cta">
+            <Link to={attributedLink("/cadastro?next=%2Fprimeiros-passos")} className="pro-mini-cta">
               Testar grátis
             </Link>
           </div>
@@ -349,21 +351,22 @@ const Pro = () => {
         <style>{HERO_CALM_CSS}</style>
         <div className="pro-hero-copy">
           <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 16 }}>
-            <span className="hero-l1">A tecnologia organiza.</span>
-            <span className="hero-l2">A experiência transforma.</span>
+            <span className="hero-l1">Descubra sua reserva</span>
+            <span className="hero-l2">de emergência.</span>
           </h1>
           <p className="pro-lead" style={{ marginTop: 20, maxWidth: 480 }}>
-            Educação e inteligência financeira para profissionais da saúde. Organize seus números, construa sua reserva e conte com uma mentora financeira com IA para tomar decisões mais conscientes. Tudo integrado à gestão do seu consultório.
+            Em cerca de 3 minutos, descubra quanto precisa guardar e quanto separar por mês. Diagnóstico financeiro gratuito para profissionais da saúde, sem login ou cadastro.
           </p>
           <div className="pro-hero-actions" style={{ marginTop: 28 }}>
-            <Button className="pro-primary h-auto whitespace-normal" onClick={() => navigate("/financeiro")}>
+            <Button className="pro-primary h-auto whitespace-normal" onClick={() => { track("financial_diagnostic_cta_clicked", {}); navigate(attributedLink("/financeiro")); }}>
               Descubra sua reserva de emergência
             </Button>
             <a href="#planos" className="pro-link pro-secondary">Ver planos</a>
           </div>
           <p className="pro-note" style={{ marginTop: 14 }}>
-            7 dias grátis, sem cartão de crédito. Planos a partir de R$ 49 por mês.
+            Gratuito, sem login ou cadastro. Cerca de 3 minutos.
           </p>
+          <p className="pro-note" style={{ marginTop: 10 }}>O diagnóstico é uma simulação educativa. Os valores são estimativas e não substituem orientação profissional.</p>
         </div>
         <div className="pro-photo">
           <img src={heroImg} alt="Profissional da saúde organizando a rotina em uma mesa de madeira com luz natural" width={1920} height={1088} fetchPriority="high" />
@@ -398,7 +401,7 @@ const Pro = () => {
           <span className="pro-eyebrow">Mais leve, mais humano</span>
           <h2 className="pro-h2" style={{ marginTop: 16 }}>Menos planilha. Mais tempo com quem você atende.</h2>
           <p className="pro-body" style={{ marginTop: 20, maxWidth: 480 }}>
-            Saúde, tecnologia e gestão podem ser mais leves, inteligentes e humanas. A SalbCare cuida da rotina para você cuidar das pessoas.
+            Depois do diagnóstico, acompanhe sua organização financeira com uma mentora com IA e mantenha agenda, pacientes e prontuário no mesmo lugar. A SalbCare cuida da rotina para você cuidar das pessoas.
           </p>
         </div>
       </section>
@@ -569,9 +572,9 @@ const Pro = () => {
 
       <div className="pro-mobile-spacer" aria-hidden />
       <div className={`pro-mobile-cta ${showMobileCta ? "is-visible" : ""}`}>
-        <button className="pro-cta" onClick={startTrial}>
-          {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
-        </button>
+        <Button className="pro-cta h-auto whitespace-normal" onClick={() => navigate(attributedLink("/financeiro"))}>
+          Descubra sua reserva de emergência
+        </Button>
       </div>
     </div>
   );

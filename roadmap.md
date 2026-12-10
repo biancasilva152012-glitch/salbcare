@@ -1,4 +1,5 @@
 # Evolução SalbCare (prompt mestre), em etapas
+- [ ] Priorizar o segundo documento: diagnóstico gratuito na primeira dobra, resultado antes do cadastro, aviso educativo e preservação dos parâmetros do Instagram
 - [ ] Ajuste pontual da home para profissionais da saúde em geral e orientações educativas da mentora sobre investimentos; preservar a landing e o armazenamento local do diagnóstico
 - [ ] Diagnóstico financeiro público em /financeiro, sem login, com PDF, persistência apenas local mesmo após cadastro e CTA principal da home; validar fluxo completo no celular
 - [x] 1. Experiência: primeiros passos em 2 etapas (formas de trabalho, por onde começar), tudo opcional

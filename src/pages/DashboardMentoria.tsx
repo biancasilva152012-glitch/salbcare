@@ -25,11 +25,11 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mentoria-cha
 
 const EMPTY_STATE_MSG: Msg = {
   role: "assistant",
-  content: `Oi! Sou sua mentora financeira 👋
+  content: `Vamos organizar suas finanças? Posso explicar reserva de emergência, Tesouro Selic e outras alternativas, comparando liquidez, riscos e custos.
 
-Para te dar respostas personalizadas, preciso que você registre pelo menos um recebimento primeiro.
+Para analisar seus números, registre receitas e despesas no Financeiro. Você já pode tirar dúvidas educativas por aqui, mesmo sem registros.
 
-Vai lá no Financeiro e volta aqui — prometo que vai valer a pena 😊`,
+As orientações são educativas, sem promessa de rentabilidade ou indicação individual de compra e venda.`,
 };
 
 /** Highlight R$ values in markdown content */
@@ -351,7 +351,7 @@ const DashboardMentoriaInner = () => {
             <div>
               <h1 className="text-xl font-bold">Sua Mentora Financeira</h1>
               <p className="text-[11px] text-muted-foreground">
-                Ela já conhece seus números. Só pergunte.
+                Organização financeira e educação sobre investimentos.
               </p>
             </div>
           </div>
@@ -467,7 +467,7 @@ const DashboardMentoriaInner = () => {
           )}
 
           {/* Input */}
-          {!isEmptyState && (
+          {(
             <div className="flex gap-2 items-end">
               <Textarea
                 placeholder="Pergunte sobre suas finanças..."
