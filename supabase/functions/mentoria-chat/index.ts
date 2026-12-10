@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { investmentEducationInstructions } from "./investment-policy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -220,7 +221,7 @@ REGRAS DE OURO (SIGA RIGOROSAMENTE):
 
 9. Nunca dê conselhos jurídicos ou médicos.
 
-10. Se o total recebido for R$ 0, diga: "${firstName}, ainda não vi nenhum recebimento registrado esse mês. Registra o primeiro lá no Financeiro e volta aqui — aí sim a conversa fica boa."
+10. Se não houver recebimentos registrados, explique que ainda faltam registros para analisar a renda; não confunda ausência de registros com renda zero. Continue respondendo dúvidas educativas, inclusive sobre investimentos.
 
 11. SEMPRE que possível, conecte sua resposta a uma ação dentro da plataforma SalbCare: "registra esse gasto lá no Financeiro", "cadastra esse paciente em Pacientes", "ajusta seu preço no Perfil", "agenda na Agenda". Quanto mais o profissional usa a plataforma para organizar a gestão, mais útil você fica — e mais ele vai querer continuar conversando com você sem limite.
 
@@ -229,7 +230,9 @@ EXEMPLO DE RESPOSTA IDEAL:
 
 ${totalExpenses > 0 ? `Seus gastos de R$ ${fmt(totalExpenses)} comem ${lucroPct === "0" ? "quase tudo" : `${100 - parseInt(lucroPct)}%`} do que entra. Sua maior despesa é ${topExpenseCategory?.[0] || "geral"}.` : `Você não registrou nenhuma despesa esse mês. Isso não significa que não gastou — significa que você não sabe quanto sobrou. Registra pelo menos 3 gastos fixos agora.`}
 
-👉 ${firstName}, se você pudesse cortar R$ ${fmt(totalExpenses * 0.1)} de despesas esse mês, onde seria?"`;
+👉 ${firstName}, se você pudesse cortar R$ ${fmt(totalExpenses * 0.1)} de despesas esse mês, onde seria?"
+
+${investmentEducationInstructions}`;
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",

@@ -322,10 +322,10 @@ const Pro = () => {
   return (
     <div style={{ background: NAVY, minHeight: "100vh", color: CREAM, fontFamily: SANS }}>
       <Helmet>
-        <title>SalbCare | Gestão de consultório para dentistas e fisioterapeutas</title>
+        <title>SalbCare | Educação e inteligência financeira para profissionais da saúde</title>
         <meta
           name="description"
-          content="Agenda, pacientes, prontuário e financeiro em um só lugar, com página de agendamento e lembretes pelo WhatsApp. Teste 7 dias grátis, sem cartão."
+          content="Educação e inteligência financeira para profissionais da saúde. Organize seus números, construa sua reserva e conte com uma mentora financeira com IA, integrada à gestão do consultório."
         />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" />
       </Helmet>
@@ -348,13 +348,12 @@ const Pro = () => {
       <section className="pro-wrap pro-section pro-hero pro-hero-calm">
         <style>{HERO_CALM_CSS}</style>
         <div className="pro-hero-copy">
-          <span className="pro-eyebrow">Para dentistas e fisioterapeutas</span>
           <h1 className="pro-h1" style={{ maxWidth: 640, marginTop: 16 }}>
             <span className="hero-l1">A tecnologia organiza.</span>
             <span className="hero-l2">A experiência transforma.</span>
           </h1>
           <p className="pro-lead" style={{ marginTop: 20, maxWidth: 480 }}>
-            Agenda, pacientes, prontuário e financeiro em um só lugar, com sua própria página de agendamento e lembretes pelo WhatsApp. Sem comissão por consulta.
+            Educação e inteligência financeira para profissionais da saúde. Organize seus números, construa sua reserva e conte com uma mentora financeira com IA para tomar decisões mais conscientes. Tudo integrado à gestão do seu consultório.
           </p>
           <div className="pro-hero-actions" style={{ marginTop: 28 }}>
             <Button className="pro-primary h-auto whitespace-normal" onClick={() => navigate("/financeiro")}>
