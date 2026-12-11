@@ -26,6 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import GuestDashboard from "@/components/guest/GuestDashboard";
 import GuestSyncReminderBanner from "@/components/GuestSyncReminderBanner";
 import AdminQuickDrawer from "@/components/admin/AdminQuickDrawer";
+import InstallPrompt from "@/components/pro/InstallPrompt";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { toast } from "sonner";
 
@@ -260,6 +261,10 @@ const Dashboard = () => {
             )}
           </div>
         </motion.header>
+
+        <motion.div variants={item} className="empty:hidden">
+          <InstallPrompt />
+        </motion.div>
 
         {isSupported && !isSubscribed && (
           <motion.div variants={item} className="rounded-2xl border border-border bg-card p-3 shadow-sm">

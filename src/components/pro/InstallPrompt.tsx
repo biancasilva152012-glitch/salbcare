@@ -1,8 +1,6 @@
 import { forwardRef, useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-
-const INSTALL_PATHS = ["/cadastro", "/register", "/primeiros-passos"];
-import { CREAM_BG, MONO, NAVY_INK, SANS } from "./brand";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -19,11 +17,15 @@ export const isStandalone = () =>
 export const isIos = () => /iphone|ipad|ipod/i.test(window.navigator.userAgent);
 
 const recentlyDismissed = () => {
-  const raw = localStorage.getItem(DISMISS_KEY);
-  if (!raw) return false;
-  const at = Number(raw);
-  if (!at) return false;
-  return Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  try {
+    const raw = localStorage.getItem(DISMISS_KEY);
+    if (!raw) return false;
+    const at = Number(raw);
+    if (!at) return false;
+    return Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  } catch {
+    return false;
+  }
 };
 
 /** Captura o evento de instalação do Chrome/Edge e expõe o disparo. */
@@ -50,108 +52,68 @@ export function useInstallPrompt() {
   return { canInstall: !!event, install };
 }
 
-/** Banner discreto de instalação. Não aparece no app já instalado. */
+/** Orientação de instalação exibida somente dentro da área autenticada. */
 const InstallPrompt = forwardRef<HTMLDivElement>((_, ref) => {
   const { canInstall, install } = useInstallPrompt();
-  const [visible, setVisible] = useState(false);
-  const [ios, setIos] = useState(false);
-  const { pathname } = useLocation();
-  const allowed = INSTALL_PATHS.includes(pathname);
+  const [dismissed, setDismissed] = useState(recentlyDismissed);
+  const [installing, setInstalling] = useState(false);
 
-  useEffect(() => {
-    if (!allowed) { setVisible(false); return; }
-    if (isStandalone() || recentlyDismissed()) return;
-    setIos(isIos());
-    const t = window.setTimeout(() => setVisible(true), 2500);
-    return () => window.clearTimeout(t);
-  }, [allowed]);
+  if (dismissed || isStandalone()) return null;
+
+  const ios = isIos();
 
   const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    setVisible(false);
+    try {
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    } catch {
+      // A orientação ainda pode ser dispensada durante esta sessão.
+    }
+    setDismissed(true);
   };
 
-  if (!visible || !allowed) return null;
-  if (!canInstall && !ios) return null;
+  const handleInstall = async () => {
+    setInstalling(true);
+    try {
+      if (await install()) setDismissed(true);
+    } finally {
+      setInstalling(false);
+    }
+  };
 
   return (
     <div
       ref={ref}
       role="region"
-      aria-label="Instalar o app SalbCare"
-      style={{
-        position: "fixed",
-        left: 12,
-        right: 12,
-        bottom: "calc(12px + env(safe-area-inset-bottom))",
-        zIndex: 60,
-        background: NAVY_INK,
-        color: CREAM_BG,
-        borderRadius: 14,
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        fontFamily: SANS,
-        boxShadow: "0 14px 34px rgba(10,22,40,0.28)",
-      }}
+      aria-label="Como colocar a SalbCare no menu do celular"
+      className="rounded-2xl border border-border bg-card p-4 shadow-sm"
     >
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em" }}>SALBCARE</div>
-        <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.45 }}>
-          {ios && !canInstall
-            ? "Toque em Compartilhar e escolha Adicionar à Tela de Início."
-            : "Instale o app para abrir sem navegador e usar offline."}
-        </p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        Acesso rápido no celular
+      </p>
+      <h2 className="mt-1 text-lg font-bold leading-snug text-foreground">
+        Coloque a SalbCare no menu do seu celular
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        {ios
+          ? "No Safari, toque em Compartilhar, escolha Adicionar à Tela de Início e confirme em Adicionar."
+          : "No Chrome ou Edge, abra o menu do navegador e escolha Instalar app ou Adicionar à tela inicial."}
+      </p>
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        Depois, é só tocar no ícone da SalbCare no menu de aplicativos para abrir seu painel.
+      </p>
+      <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+        {canInstall && (
+          <Button className="min-h-12 w-full sm:w-auto" disabled={installing} onClick={() => void handleInstall()}>
+            {installing ? "Abrindo instalação" : "Instalar agora"}
+          </Button>
+        )}
+        <Button asChild variant={canInstall ? "outline" : "default"} className="min-h-12 w-full sm:w-auto">
+          <Link to="/instalar">Ver passo a passo</Link>
+        </Button>
+        <Button variant="ghost" className="min-h-12 w-full sm:w-auto" onClick={dismiss}>
+          Agora não
+        </Button>
       </div>
-      {canInstall ? (
-        <button
-          type="button"
-          onClick={() => void install()}
-          style={{
-            background: CREAM_BG,
-            color: NAVY_INK,
-            border: "none",
-            borderRadius: 999,
-            padding: "10px 16px",
-            fontFamily: SANS,
-            fontWeight: 500,
-            fontSize: 14,
-            cursor: "pointer",
-            flex: "none",
-          }}
-        >
-          Instalar
-        </button>
-      ) : (
-        <Link
-          to="/instalar"
-          style={{
-            color: CREAM_BG,
-            fontSize: 13,
-            textDecoration: "underline",
-            flex: "none",
-          }}
-        >
-          Como fazer
-        </Link>
-      )}
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Dispensar aviso de instalação"
-        style={{
-          background: "none",
-          border: "none",
-          color: CREAM_BG,
-          fontSize: 20,
-          lineHeight: 1,
-          cursor: "pointer",
-          flex: "none",
-        }}
-      >
-        ×
-      </button>
     </div>
   );
 });

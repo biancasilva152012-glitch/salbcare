@@ -24,7 +24,6 @@ import {
   TEAL_DEEP,
   proStyles,
 } from "@/components/pro/brand";
-import InstallPrompt from "@/components/pro/InstallPrompt";
 import { useAcademyAccess } from "@/hooks/useAcademyAccess";
 import { cacheAcademyPdf, saveAcademyToken } from "@/lib/academyAccess";
 import { supabase } from "@/integrations/supabase/client";
@@ -372,9 +371,6 @@ const QuickCard = () => {
               </p>
             </div>
 
-            <div style={{ marginTop: 30 }}>
-              <InstallPrompt />
-            </div>
           </>
         )}
 

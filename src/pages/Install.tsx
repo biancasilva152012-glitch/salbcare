@@ -34,7 +34,7 @@ const Install = () => {
       </header>
 
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:py-12">
-        <section><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Smartphone className="h-6 w-6" /></span><p className="admin-eyebrow mt-5">Instalar</p><h1 className="mt-1 max-w-xl text-3xl sm:text-4xl">Tenha o SalbCare como app no seu celular.</h1><p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">Depois de instalado, o SalbCare abre em tela cheia. Administradores podem entrar diretamente em Operação pelo atalho do app.</p>
+        <section><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Smartphone className="h-6 w-6" /></span><p className="admin-eyebrow mt-5">Instalar</p><h1 className="mt-1 max-w-xl text-3xl sm:text-4xl">Tenha o SalbCare como app no seu celular.</h1><p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">Depois de instalado, o ícone da SalbCare fica no menu de aplicativos do celular. Toque nele para abrir seu painel em tela cheia, sem procurar o site no navegador.</p>
 
         {canInstall && (
           <Button className="mt-6 min-h-12 w-full gap-2 sm:w-auto" onClick={() => void install()}><Download className="h-4 w-4" /> Instalar agora</Button>

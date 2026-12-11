@@ -1,4 +1,5 @@
 # Evolução SalbCare (prompt mestre), em etapas
+- [x] Ensinar instalação no celular após entrar na plataforma: primeiro acesso, painel logado e passo a passo para iPhone/Android; sem aviso nas páginas públicas
 - [ ] Priorizar o segundo documento: diagnóstico gratuito na primeira dobra, resultado antes do cadastro, aviso educativo e preservação dos parâmetros do Instagram
 - [ ] Ajuste pontual da home para profissionais da saúde em geral e orientações educativas da mentora sobre investimentos; preservar a landing e o armazenamento local do diagnóstico
 - [ ] Diagnóstico financeiro público em /financeiro, sem login, com PDF, persistência apenas local mesmo após cadastro e CTA principal da home; validar fluxo completo no celular

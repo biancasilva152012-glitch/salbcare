@@ -112,6 +112,14 @@ const Welcome = () => {
               <button type="button" className="h-12 w-full text-sm text-muted-foreground" onClick={() => go("/dashboard")}>
                 Ir direto para o painel
               </button>
+              <div className="space-y-1">
+                <Link to="/instalar" onClick={clearPending} className="inline-block py-2 text-sm text-foreground underline underline-offset-4">
+                  Colocar a SalbCare no menu do celular
+                </Link>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Veja o passo a passo para iPhone e Android e abra seu painel pelo ícone do app.
+                </p>
+              </div>
               <Link to="/upgrade" onClick={clearPending} className="inline-block py-2 text-xs text-muted-foreground underline underline-offset-4">
                 Ver planos quando quiser
               </Link>
