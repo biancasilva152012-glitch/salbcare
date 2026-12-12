@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useProSubscription } from "@/hooks/useProSubscription";
 import { MONO, ProWordmark } from "./brand";
+import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 
 type NavItem = { label: string; to: string };
 
@@ -14,12 +15,14 @@ const NAV: NavItem[] = [
   { label: "PRO", to: "/pro" },
   { label: "Academy", to: "/academy" },
   { label: "Quick Card", to: "/quick-card" },
+  { label: "Blog", to: "/blog" },
   { label: "Recursos", to: "/journal" },
   { label: "Preços", to: "/pro#planos" },
 ];
 
 
 export function SiteHeader() {
+  const attributedLink = useFunnelAttribution();
   const { isActive } = useProSubscription();
   const [open, setOpen] = useState(false);
   const accountTo = isActive ? "/pro/painel" : "/login";
@@ -44,7 +47,7 @@ export function SiteHeader() {
 
         <nav className="pro-nav-desktop" style={{ alignItems: "center", gap: 22 }}>
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} className="pro-link">
+            <Link key={item.to} to={attributedLink(item.to)} className="pro-link">
               {item.label}
             </Link>
           ))}
@@ -70,7 +73,7 @@ export function SiteHeader() {
           {NAV.map((item) => (
             <Link
               key={item.to}
-              to={item.to}
+              to={attributedLink(item.to)}
               className="pro-link pro-block"
               style={{ display: "block" }}
               onClick={() => setOpen(false)}

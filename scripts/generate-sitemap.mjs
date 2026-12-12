@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates public/sitemap.xml from the SEO route manifest.
 // Runs on predev and prebuild; safe to run offline (no network calls).
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, SITE } from "./seo-routes.mjs";
@@ -10,7 +10,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "..", "public", "sitemap.xml");
 
 // Public pages that are not prerendered but should still be discoverable.
+const BLOG_POSTS = JSON.parse(readFileSync(resolve(__dirname, "..", "src/content/financial-blog.json"), "utf8"));
 const EXTRA = [
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  ...BLOG_POSTS.map(post => ({ path: `/blog/${post.slug}`, changefreq: "monthly", priority: "0.7" })),
   { path: "/financeiro", changefreq: "monthly", priority: "0.8" },
   { path: "/cadastro", changefreq: "monthly", priority: "0.8" },
   { path: "/login", changefreq: "yearly", priority: "0.3" },

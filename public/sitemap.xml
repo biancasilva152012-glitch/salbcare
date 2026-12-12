@@ -56,6 +56,66 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://salbcare.com/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/plano-12-meses-reserva-emergencia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/assessor-financeiro-profissional-saude</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/erros-financeiros-consultorio-reserva</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/reserva-de-emergencia-dentista</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/reserva-de-emergencia-fisioterapeuta</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/quanto-guardar-por-mes-reserva</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/onde-deixar-reserva-de-emergencia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/assessor-consultor-contador-diferenca</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/renda-variavel-profissional-saude</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/separar-conta-pessoal-consultorio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/financeiro</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://salbcare.com/cadastro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

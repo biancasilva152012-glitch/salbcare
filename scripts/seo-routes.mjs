@@ -72,7 +72,7 @@ export const ROUTES = [
     path: "/diagnostico",
     title: "Diagnóstico Financeiro Gratuito para Profissionais de Saúde | SalbCare",
     description:
-      "Descubra em 2 minutos se você está pagando imposto correto. Gratuito, sem cadastro. Para médicos, psicólogos, nutricionistas e mais.",
+      "Descubra sua reserva de emergência e quanto guardar por mês em cerca de 3 minutos. Gratuito, sem login ou cadastro.",
     canonical: `${SITE}/diagnostico`,
     ogUrl: `${SITE}/diagnostico`,
     changefreq: "weekly",

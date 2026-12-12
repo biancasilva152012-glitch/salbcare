@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProSubscription } from "@/hooks/useProSubscription";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
+import { HomeBlogSection, HomeDiagnosticExample, HomeFounderSection } from "@/components/blog/FinancialBlogShared";
 import heroImg from "@/assets/editorial/hero_professional.jpg";
 import deskImg from "@/assets/editorial/desk_workspace.jpg";
 import ProScreensCarousel, { PhoneMockup, proScreensStyles } from "@/components/pro/ProScreensCarousel";
@@ -337,6 +338,7 @@ const Pro = () => {
         <div className="pro-wrap pro-header-inner">
           <ProWordmark size={30} />
           <div className="pro-header-actions">
+            <Link to={attributedLink("/blog")} className="pro-link pro-login">Blog</Link>
             <Link to={isActive ? "/dashboard" : "/login"} className="pro-link pro-login">
               Entrar
             </Link>
@@ -358,8 +360,8 @@ const Pro = () => {
             Em cerca de 3 minutos, descubra quanto precisa guardar e quanto separar por mês. Diagnóstico financeiro gratuito para profissionais da saúde, sem login ou cadastro.
           </p>
           <div className="pro-hero-actions" style={{ marginTop: 28 }}>
-            <Button className="pro-primary h-auto whitespace-normal" onClick={() => { track("financial_diagnostic_cta_clicked", {}); navigate(attributedLink("/financeiro")); }}>
-              Descubra sua reserva de emergência
+            <Button className="pro-primary h-auto whitespace-normal" onClick={() => { track("financial_diagnostic_cta_clicked", {}); navigate(attributedLink("/diagnostico")); }}>
+              Fazer diagnóstico gratuito
             </Button>
             <a href="#planos" className="pro-link pro-secondary">Ver planos</a>
           </div>
@@ -373,13 +375,9 @@ const Pro = () => {
         </div>
       </section>
 
-      <section className="pro-trust" aria-label="Garantias">
-        <ul className="pro-wrap">
-          <li>Estrutura pensada para LGPD</li>
-          <li>Pagamento seguro pelo Stripe</li>
-          <li>Cancele pelo painel, sem fidelidade</li>
-        </ul>
-      </section>
+      <HomeDiagnosticExample />
+      <HomeFounderSection />
+      <HomeBlogSection />
 
       <div className="pro-sand">
       <section id="produto" className="pro-wrap pro-section" style={{ scrollMarginTop: 88 }}>
@@ -420,6 +418,15 @@ const Pro = () => {
           </ul>
         </div>
       </section>
+
+      <section className="pro-trust" aria-label="Garantias">
+        <ul className="pro-wrap">
+          <li>Estrutura pensada para LGPD</li>
+          <li>Pagamento seguro pelo Stripe</li>
+          <li>Cancele pelo painel, sem fidelidade</li>
+        </ul>
+      </section>
+
 
       <hr className="pro-rule" />
 
@@ -559,6 +566,7 @@ const Pro = () => {
         <div className="pro-wrap" style={{ paddingTop: 80, paddingBottom: 72, textAlign: "center" }}>
           <p className="pro-eyebrow" style={{ color: "#C9A227", marginBottom: 28 }}>SalbCare</p>
           <div className="pro-final-footer" style={{ fontFamily: MONO, fontSize: 12 }}>
+            <Link to={attributedLink("/blog")} className="pro-link">Blog</Link>
             <Link to="/terms" className="pro-link">Termos de uso</Link>
             <Link to="/privacy" className="pro-link">Política de privacidade</Link>
             <Link to="/contact" className="pro-link">Contato</Link>
@@ -572,8 +580,8 @@ const Pro = () => {
 
       <div className="pro-mobile-spacer" aria-hidden />
       <div className={`pro-mobile-cta ${showMobileCta ? "is-visible" : ""}`}>
-        <Button className="pro-cta h-auto whitespace-normal" onClick={() => navigate(attributedLink("/financeiro"))}>
-          Descubra sua reserva de emergência
+        <Button className="pro-cta h-auto whitespace-normal" onClick={() => navigate(attributedLink("/diagnostico"))}>
+          Fazer diagnóstico gratuito
         </Button>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
@@ -21,6 +21,7 @@ function trackMilestone(event: string, step?: number) {
 
 export default function Financeiro() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
   const attributedLink = useFunnelAttribution();
   const { data, update, clear, result } = useDiagnosticoFinanceiro();
   const [language, setLanguage] = useState<DiagnosticLanguage>("pt");
@@ -72,7 +73,7 @@ export default function Financeiro() {
 
   return (
     <div className="fd-page" lang={language}>
-      <SEOHead title={copy.metaTitle} description={copy.metaDescription} canonical="/financeiro" />
+      <SEOHead title={copy.metaTitle} description={copy.metaDescription} canonical={pathname === "/diagnostico" ? "/diagnostico" : "/financeiro"} />
       <Helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;500&display=swap" /></Helmet>
       <header className="fd-header"><div className="fd-header-inner">
         <Link className="fd-brand" to={attributedLink("/pro")}>SalbCare</Link>

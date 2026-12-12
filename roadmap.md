@@ -9,3 +9,9 @@
 - [ ] 4. Ecossistema: Academy como biblioteca (capas, categorias, busca, progresso)
 - [ ] 5. Identidade: refinamento visual e comunicação humana
 - [ ] Segurança: 2 graves abertos (nota de profissional, link da Academy) e resumo diário por e-mail (pedido anterior)
+
+## Pedido atual: blog e campanha
+- [ ] Blog /blog, modelo /blog/:slug, capas e categorias, autoria Bianca, SEO e sitemap
+- [ ] Home: diagnóstico em /diagnostico, exemplo fictício, fundadora, Do blog e menu; preservar funcionalidades
+- [ ] Testar celular e UTMs no percurso home, blog, artigo e diagnóstico
+- [ ] Campanha: completar briefing com público, praça, ação e orçamento antes de pesquisa e escolha do canal

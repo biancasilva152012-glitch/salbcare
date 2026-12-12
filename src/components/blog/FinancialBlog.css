@@ -1,0 +1,60 @@
+.financial-blog, .home-editorial-band { color: hsl(var(--foreground)); background: hsl(var(--background)); font-family: 'Figtree', sans-serif; letter-spacing: 0; }
+.financial-blog h1, .financial-blog h2, .financial-blog h3, .home-editorial-band h2, .home-editorial-band h3 { font-family: 'Gloock', Georgia, serif; font-weight: 400; letter-spacing: 0; }
+.fb-wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+.fb-header { border-bottom: 1px solid hsl(var(--border)); }
+.fb-header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 14px; }
+.fb-brand { font-size: 26px; font-weight: 600; text-decoration: none; }
+.fb-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+.fb-navigation a { display: inline-flex; align-items: center; }
+.fb-navigation a[aria-current='page'] { color: hsl(var(--success)); text-decoration: underline; text-underline-offset: 6px; }
+.fb-intro { padding-block: 64px 32px; max-width: 780px; }
+.fb-eyebrow { color: hsl(var(--success)); font-size: 12px; margin-bottom: 14px; }
+.fb-intro h1 { font-size: 42px; line-height: 1.2; margin-bottom: 20px; }
+.fb-description { font-size: 17px; line-height: 1.8; color: hsl(var(--muted-foreground)); max-width: 640px; }
+.fb-categories { display: flex; gap: 8px 16px; flex-wrap: wrap; border-block: 1px solid hsl(var(--border)); padding-block: 14px; margin-bottom: 36px; }
+.fb-categories .fb-filter { font-size: 13px; white-space: normal; height: auto; border-radius: 4px; }
+.fb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.fb-card { min-width: 0; }
+.fb-card a { display: block; text-decoration: none; }
+.fb-card-image { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 20px; background: hsl(var(--muted)); border-radius: 4px; }
+.fb-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.fb-card-category { font-size: 12px; color: hsl(var(--success)); margin-bottom: 10px; }
+.fb-card h3 { font-size: 24px; line-height: 1.35; margin-bottom: 12px; }
+.fb-card a:hover h3 { color: hsl(var(--success)); }
+.fb-card-description { font-size: 15px; color: hsl(var(--muted-foreground)); line-height: 1.7; margin-bottom: 14px; }
+.fb-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; color: hsl(var(--muted-foreground)); font-size: 12px; line-height: 1.7; }
+.fb-read-link { display: inline-block; margin-top: 14px; color: hsl(var(--success)); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.fb-list { padding-bottom: 80px; }
+.fb-footer { margin-top: 64px; padding-block: 32px; border-top: 1px solid hsl(var(--border)); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.fb-article { max-width: 760px; margin-inline: auto; padding: 48px 24px 0; }
+.fb-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: hsl(var(--muted-foreground)); margin-bottom: 36px; }
+.fb-article h1 { font-size: 40px; line-height: 1.25; margin-block: 14px 24px; }
+.fb-author { margin-block: 24px 10px; font-size: 14px; line-height: 1.6; }
+.fb-article-cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-block: 36px 12px; border-radius: 4px; }
+.fb-body { font-size: 17px; line-height: 1.85; }
+.fb-body h2 { font-size: 28px; line-height: 1.35; margin-block: 40px 18px; }
+.fb-body p { margin-bottom: 20px; }
+.fb-body a { color: hsl(var(--success)); text-decoration: underline; }
+.fb-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fb-body th, .fb-body td { padding: 12px 8px; border-bottom: 1px solid hsl(var(--border)); text-align: left; overflow-wrap: anywhere; }
+.fb-cta { margin-top: 48px; padding: 28px; border-radius: 6px; background: hsl(var(--accent)); border-top: 2px solid hsl(var(--kite-gold)); }
+.fb-cta h2 { font-size: 27px; line-height: 1.4; margin-bottom: 20px; }
+.fb-cta .fb-button { white-space: normal; height: auto; min-height: 48px; text-align: center; border-radius: 6px; }
+.fb-notice { font-size: 13px; color: hsl(var(--muted-foreground)); line-height: 1.75; margin-top: 16px; }
+.fb-related { margin-top: 64px; padding-top: 36px; border-top: 1px solid hsl(var(--border)); }
+.fb-related h2 { font-size: 28px; margin-bottom: 28px; }
+.home-editorial-band { padding-block: 64px; border-bottom: 1px solid hsl(var(--border)); }
+.home-editorial-band h2 { font-size: 36px; line-height: 1.3; }
+.fb-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
+.fb-home-link { color: hsl(var(--success)); text-decoration: underline; text-underline-offset: 4px; }
+.home-example-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.home-example-result { background: hsl(var(--accent)); padding: 28px; border-radius: 6px; border-top: 2px solid hsl(var(--kite-gold)); }
+.home-example-result dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.home-example-result dt { font-size: 13px; color: hsl(var(--muted-foreground)); }
+.home-example-result dd { font-size: 26px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.home-founder { max-width: 780px; }
+.home-founder p { margin-top: 20px; line-height: 1.8; color: hsl(var(--muted-foreground)); }
+.home-founder .founder-name { color: hsl(var(--foreground)); }
+@media (min-width: 900px) { .home-editorial-band { padding-block: 88px; } }
+@media (max-width: 899px) { .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .fb-grid { grid-template-columns: 1fr; gap: 36px; } .fb-intro { padding-top: 44px; } .fb-intro h1 { font-size: 34px; } .fb-article h1 { font-size: 32px; } .fb-body h2 { font-size: 25px; } .fb-cta { padding: 22px; } .fb-header-inner { align-items: flex-start; } .fb-navigation { gap: 12px; font-size: 13px; } .home-example-layout { grid-template-columns: 1fr; gap: 28px; } .home-editorial-band h2 { font-size: 30px; } .home-example-result { padding: 22px; } .home-example-result dd { font-size: 23px; } }

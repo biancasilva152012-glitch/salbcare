@@ -131,7 +131,8 @@ const Terms = lazyWithRetry(() => import("./pages/Terms"), "Terms");
 const Privacy = lazyWithRetry(() => import("./pages/Privacy"), "Privacy");
 // Index é eager (rota raiz)
 const BookingPublic = lazyWithRetry(() => import("./pages/BookingPublic"), "BookingPublic");
-const Diagnostico = lazyWithRetry(() => import("./pages/Diagnostico"), "Diagnostico");
+const FinancialBlogIndex = lazyWithRetry(() => import("./pages/blog/FinancialBlogIndex"), "FinancialBlogIndex");
+const FinancialBlogArticle = lazyWithRetry(() => import("./pages/blog/FinancialBlogArticle"), "FinancialBlogArticle");
 const Parcerias = lazyWithRetry(() => import("./pages/Parcerias"), "Parcerias");
 const Checkout = lazyWithRetry(() => import("./pages/Checkout"), "Checkout");
 const PaymentSuccess = lazyWithRetry(() => import("./pages/PaymentSuccess"), "PaymentSuccess");
@@ -248,7 +249,7 @@ const App = () => (
               <Route path="/agendar/:token" element={<BookingPublic />} />
               <Route path="/p/:slug" element={<SlugRedirect to={(s) => `/agendar/${s}`} />} />
               <Route path="/profissionais" element={<Navigate to="/" replace />} />
-              <Route path="/diagnostico" element={<Diagnostico />} />
+              <Route path="/diagnostico" element={<FinanceiroPublico />} />
               <Route path="/parcerias" element={<Parcerias />} />
               <Route path="/planos" element={<Pricing />} />
               <Route path="/precos" element={<Pricing />} />
@@ -317,7 +318,8 @@ const App = () => (
               {/* ============================================================ */}
               {/* 301-style redirects from old /blog/* paths → /journal/*       */}
               {/* ============================================================ */}
-              <Route path="/blog" element={<Navigate to="/journal" replace />} />
+              <Route path="/blog" element={<FinancialBlogIndex />} />
+              <Route path="/blog/:slug" element={<FinancialBlogArticle />} />
               <Route path="/pt/blog" element={<Navigate to="/pt/journal" replace />} />
               <Route path="/es/blog" element={<Navigate to="/es/journal" replace />} />
               <Route path="/en/blog" element={<Navigate to="/en/journal" replace />} />

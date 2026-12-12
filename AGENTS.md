@@ -6,3 +6,6 @@
 - Never send diagnostic values to analytics; track only funnel event names and step numbers. Why: financial inputs remain private to the device.
 - Keep the mentor's investment education boundaries in its server-side policy module and append them after general prompt examples. Why: educational questions must remain available without financial records, while trading advice and promised returns stay excluded.
 - Preserve only allowlisted UTM attribution in session storage and on public funnel links. Why: Instagram acquisition remains measurable without propagating financial inputs or changing authentication.
+
+- The financial education blog uses a static shared catalog and article template under /blog; preserve existing /journal routes. Why: one catalog keeps cards, dates, reading time and sitemap synchronized without changing the editorial journal.
+- /diagnostico and /financeiro render the same public reserve diagnostic, using a self-referencing canonical. Why: campaign links must reach the reserve tool without changing account finance or its calculations.
