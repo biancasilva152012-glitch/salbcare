@@ -15,3 +15,8 @@
 - [ ] Home: diagnóstico em /diagnostico, exemplo fictício, fundadora, Do blog e menu; preservar funcionalidades
 - [ ] Testar celular e UTMs no percurso home, blog, artigo e diagnóstico
 - [ ] Campanha: completar briefing com público, praça, ação e orçamento antes de pesquisa e escolha do canal
+
+## Ajuste prioritário recebido durante o trabalho
+- [ ] Restaurar a landing anterior e remover apenas o trecho circulado; FAQ para autônomos e inteligência financeira
+- [ ] Diagnóstico somente em português, mesma logo da landing, conclusão com entrada no app gratuito antes do cadastro
+- [ ] Campanha confirmada: conclusão do diagnóstico; autônomos iniciantes e profissionais com renda variável

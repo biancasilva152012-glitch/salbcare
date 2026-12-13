@@ -1,14 +1,15 @@
 import { forwardRef } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { allowsLocalGuest } from "@/lib/guestRouteAccess";
 import { Navigate, useLocation } from "react-router-dom";
 
 interface ProfessionalRouteProps {
   children: React.ReactNode;
-  /** Mantido por compatibilidade. Acesso sem login foi desativado: sempre exige login. */
+  /** Enables only explicitly allowlisted pages with local guest variants. */
   allowGuest?: boolean;
 }
 
-const ProfessionalRoute = forwardRef<HTMLDivElement, ProfessionalRouteProps>(({ children }, ref) => {
+const ProfessionalRoute = forwardRef<HTMLDivElement, ProfessionalRouteProps>(({ children, allowGuest = false }, ref) => {
   const { user, loading, userType, userTypeLoading } = useAuth();
   const location = useLocation();
 
@@ -20,6 +21,7 @@ const ProfessionalRoute = forwardRef<HTMLDivElement, ProfessionalRouteProps>(({ 
     );
   }
 
+  if (!user && allowsLocalGuest(location.pathname, allowGuest)) return <div ref={ref} className="contents">{children}</div>;
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
   if (userType === "patient") return <Navigate to="/patient-dashboard" replace />;
 

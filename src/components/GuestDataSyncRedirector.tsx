@@ -19,6 +19,8 @@ import {
  */
 const SKIP_PREFIXES = [
   "/financeiro",
+  "/diagnostico",
+  "/blog",
   "/sync-guest-data",
   "/login",
   "/register",

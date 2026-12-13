@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProSubscription } from "@/hooks/useProSubscription";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
-import { HomeBlogSection, HomeDiagnosticExample, HomeFounderSection } from "@/components/blog/FinancialBlogShared";
+import { HomeBlogSection } from "@/components/blog/FinancialBlogShared";
 import heroImg from "@/assets/editorial/hero_professional.jpg";
 import deskImg from "@/assets/editorial/desk_workspace.jpg";
 import ProScreensCarousel, { PhoneMockup, proScreensStyles } from "@/components/pro/ProScreensCarousel";
@@ -160,34 +160,13 @@ const LANDING_STYLES = `
 `;
 
 const FAQ = [
-  {
-    q: "Serve para fisioterapeutas?",
-    a: "Sim. A agenda, os pacientes, o prontuário e o financeiro funcionam para dentistas, fisioterapeutas e outros profissionais da saúde que atendem por conta própria.",
-  },
-  {
-    q: "Como funcionam os lembretes pelo WhatsApp?",
-    a: "Na agenda você vê as próximas consultas e, com um toque, abre o WhatsApp com a mensagem de confirmação ou lembrete pronta para enviar ao paciente.",
-  },
-  {
-    q: "O que acontece depois do teste?",
-    a: "Ao fim dos 7 dias você escolhe um plano para continuar. Se não escolher, nada é cobrado, porque o teste não pede cartão.",
-  },
-  {
-    q: "Como funciona o teste de 7 dias?",
-    a: "Você cria sua conta e usa o sistema por 7 dias, sem cartão de crédito. Depois escolhe se quer continuar em um plano pago.",
-  },
-  {
-    q: "Quanto custa e existe taxa por consulta?",
-    a: "O plano Essencial custa R$ 49 por mês e o Completo custa R$ 89 por mês. No Anual Fundador você paga R$ 797 por ano, o que equivale a R$ 66,42 por mês. A SalbCare não cobra comissão por consulta.",
-  },
-  {
-    q: "Meus dados ficam seguros?",
-    a: "Sim. Cada profissional acessa somente os próprios registros, com login protegido e estrutura pensada para LGPD.",
-  },
-  {
-    q: "Posso cancelar quando quiser?",
-    a: "Sim. O cancelamento é feito pelo painel, sem ligação e sem burocracia. Você mantém acesso até o fim do período já pago.",
-  },
+  { q: "A SalbCare serve para profissionais autônomos de diferentes áreas?", a: "Sim. A organização financeira e o diagnóstico de reserva atendem profissionais autônomos em diferentes momentos da carreira. A plataforma reúne ferramentas de rotina para quem trabalha na saúde, sem limitar o uso a uma única profissão." },
+  { q: "O que é inteligência financeira na SalbCare?", a: "É transformar registros em uma visão mais clara dos custos, da sobra do mês e das prioridades. O financeiro e a mentora com IA ajudam na organização e na educação financeira, sem prometer resultados ou recomendar investimentos." },
+  { q: "Como o diagnóstico calcula minha reserva de emergência?", a: "Ele considera os custos pessoais e profissionais, o dinheiro disponível e a oscilação da renda. A referência pode ser de 6, 9 ou 12 meses. O diagnóstico é uma simulação educativa. Os valores são estimativas e não substituem orientação profissional." },
+  { q: "Preciso me cadastrar para fazer o diagnóstico?", a: "Não. Você faz o diagnóstico gratuitamente, em português, sem login. Ao finalizar com dados suficientes, entra na experiência gratuita do app e pode criar sua conta depois. Os valores do diagnóstico continuam apenas neste dispositivo." },
+  { q: "A mentora pode me ajudar mesmo com renda variável?", a: "A mentora oferece explicações educativas sobre custos, reserva e planejamento. Na conta, ela pode apoiar a leitura dos registros informados. A análise depende da qualidade dos dados e não substitui um contador ou outro profissional habilitado." },
+  { q: "O que posso experimentar antes do cadastro?", a: "Você pode ver o resultado da reserva e experimentar a agenda e o cadastro de pacientes com os limites atuais do modo gratuito. Esses registros ficam no dispositivo. Recursos que exigem uma conta continuam protegidos." },
+  { q: "O diagnóstico indica onde investir ou garante rendimento?", a: "Não. O diagnóstico ajuda a organizar a reserva, sem indicar produtos ou investimentos e sem prometer rentabilidade. O diagnóstico é uma simulação educativa. Os valores são estimativas e não substituem orientação profissional." },
 ];
 
 type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
@@ -375,10 +354,6 @@ const Pro = () => {
         </div>
       </section>
 
-      <HomeDiagnosticExample />
-      <HomeFounderSection />
-      <HomeBlogSection />
-
       <div className="pro-sand">
       <section id="produto" className="pro-wrap pro-section" style={{ scrollMarginTop: 88 }}>
         <ProLabel>Por dentro do app</ProLabel>
@@ -419,14 +394,7 @@ const Pro = () => {
         </div>
       </section>
 
-      <section className="pro-trust" aria-label="Garantias">
-        <ul className="pro-wrap">
-          <li>Estrutura pensada para LGPD</li>
-          <li>Pagamento seguro pelo Stripe</li>
-          <li>Cancele pelo painel, sem fidelidade</li>
-        </ul>
-      </section>
-
+      <HomeBlogSection />
 
       <hr className="pro-rule" />
 

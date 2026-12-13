@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import { useAuth } from "@/contexts/AuthContext";
+import { ProWordmark } from "@/components/pro/brand";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 import CampoMoeda from "@/components/financeiro/CampoMoeda";
 import GraficosFinanceiros from "@/components/financeiro/GraficosFinanceiros";
@@ -22,9 +23,10 @@ function trackMilestone(event: string, step?: number) {
 export default function Financeiro() {
   const { user } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const attributedLink = useFunnelAttribution();
   const { data, update, clear, result } = useDiagnosticoFinanceiro();
-  const [language, setLanguage] = useState<DiagnosticLanguage>("pt");
+  const language: DiagnosticLanguage = "pt";
   const [step, setStep] = useState(0);
   const [finished, setFinished] = useState(false);
   const started = useRef(false);
@@ -51,9 +53,14 @@ export default function Financeiro() {
     }
     if (step < 3) setStep(step + 1);
     else {
+      if (!result.hasEstimate) {
+        setStep(0);
+        window.alert("Informe sua renda e os custos do mês para concluir o diagnóstico.");
+        return;
+      }
       if (!finished) trackMilestone("financial_diagnostic_completed");
       setFinished(true);
-      requestAnimationFrame(() => document.getElementById("resultado-diagnostico")?.scrollIntoView({ behavior: "auto", block: "start" }));
+      navigate(attributedLink("/dashboard?origem=diagnostico"));
     }
   };
 
@@ -76,10 +83,9 @@ export default function Financeiro() {
       <SEOHead title={copy.metaTitle} description={copy.metaDescription} canonical={pathname === "/diagnostico" ? "/diagnostico" : "/financeiro"} />
       <Helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;500&display=swap" /></Helmet>
       <header className="fd-header"><div className="fd-header-inner">
-        <Link className="fd-brand" to={attributedLink("/pro")}>SalbCare</Link>
+        <Link className="fd-brand" to={attributedLink("/pro")} aria-label="SalbCare, início"><ProWordmark size={30} /></Link>
         <div className="fd-header-controls">
           <Button variant="link" asChild className="fd-button fd-header-platform"><Link to={attributedLink("/pro")}>{copy.platform}</Link></Button>
-          {(["pt", "en", "es"] as const).map(lang => <Button key={lang} className="fd-language" variant={language === lang ? "secondary" : "ghost"} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</Button>)}
         </div>
       </div></header>
       {result.hasEstimate && <div className="fd-mobile-summary"><ResumoDiagnostico compact result={result} copy={copy} language={language} /></div>}

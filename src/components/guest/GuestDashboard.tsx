@@ -1,142 +1,24 @@
-import { useNavigate, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Calendar, Users, DollarSign, Sparkles, Video, BookOpen, Scale, ArrowRight, Bell } from "lucide-react";
-import PageContainer from "@/components/PageContainer";
-import GuestBanner from "@/components/GuestBanner";
-import { Button } from "@/components/ui/button";
+import { Link } from 'react-router-dom';
+import PageContainer from '@/components/PageContainer';
+import GuestBanner from '@/components/GuestBanner';
+import { Button } from '@/components/ui/button';
+import { useFunnelAttribution } from '@/hooks/useFunnelAttribution';
+import { useDiagnosticoFinanceiro } from '@/components/financeiro/useDiagnosticoFinanceiro';
+import { DIAGNOSTIC_COPY } from '@/components/financeiro/diagnosticoCopy';
+import ResumoDiagnostico from '@/components/financeiro/ResumoDiagnostico';
+import { ProWordmark } from '@/components/pro/brand';
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
-const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } };
-
-/**
- * Guest variant of the Dashboard home — no Supabase queries.
- * Surfaces:
- * - GuestBanner with remaining quota + sign-up CTA
- * - Same quick-access grid as the authenticated dashboard
- * - Premium modules (mentoria, teleconsulta, financeiro, contabilidade,
- *   jurídico) navigate to the respective page which renders the GuestPaywall.
- */
-const GuestDashboard = () => {
-  const navigate = useNavigate();
-
+export default function GuestDashboard() {
+  const link = useFunnelAttribution();
+  const { data, result } = useDiagnosticoFinanceiro();
+  const copy = DIAGNOSTIC_COPY.pt;
   const quickAccess = [
-    { icon: Users, label: "Pacientes", to: "/dashboard/pacientes", open: true },
-    { icon: Calendar, label: "Agenda", to: "/dashboard/agenda", open: true },
-    { icon: DollarSign, label: "Financeiro", to: "/dashboard/financial", open: false },
-    { icon: BookOpen, label: "Contabilidade", to: "/dashboard/contabilidade", open: false },
-    { icon: Video, label: "Teleconsulta", to: "/dashboard/teleconsulta", open: false },
-    { icon: Scale, label: "Jurídico", to: "/dashboard/juridico", open: false },
+    { label: 'Agenda', to: '/dashboard/agenda', description: 'Organize seus primeiros atendimentos.' },
+    { label: 'Pacientes', to: '/dashboard/pacientes', description: 'Experimente o cadastro e a sua rotina.' },
   ];
-
-  return (
-    <PageContainer>
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="space-y-4"
-        data-testid="guest-dashboard"
-      >
-        <motion.div variants={item}>
-          <GuestBanner />
-        </motion.div>
-
-        {/* Insight do dia (visitante) — leva para login */}
-        <motion.div variants={item}>
-          <button
-            onClick={() => navigate("/login?next=/dashboard")}
-            className="glass-card w-full p-3 text-left transition-all active:scale-[0.98] hover:border-primary/50 flex items-start gap-3 border-primary/20 bg-primary/5"
-          >
-            <span className="text-xl">🤖</span>
-            <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-semibold text-primary uppercase tracking-wider">Insight do dia</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Crie sua conta grátis para receber um diagnóstico financeiro personalizado da Mentora IA todos os dias.
-              </p>
-              <p className="text-[11px] font-semibold text-primary mt-1.5 inline-flex items-center gap-1">
-                Entrar para ver <Sparkles className="h-3 w-3" />
-              </p>
-            </div>
-          </button>
-        </motion.div>
-
-        {/* Ativar lembretes semanais (visitante) — leva para login */}
-        <motion.div variants={item}>
-          <div className="glass-card p-3 flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 shrink-0">
-              <Bell className="h-4 w-4 text-primary" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium">Ative lembretes semanais e insights do dia</p>
-              <p className="text-[10px] text-muted-foreground">Disponível para profissionais com conta na SalbCare.</p>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              className="shrink-0 text-xs"
-              onClick={() => navigate("/login?next=/dashboard")}
-            >
-              Ativar
-            </Button>
-          </div>
-        </motion.div>
-
-        <motion.div variants={item} className="space-y-0.5">
-          <p className="text-xs text-muted-foreground">Bem-vindo(a)</p>
-          <h1 className="text-xl font-bold sm:text-2xl">Visitante</h1>
-        </motion.div>
-
-        <motion.div variants={item}>
-          <button
-            onClick={() => navigate("/dashboard/mentoria")}
-            className="glass-card w-full p-4 text-left transition-all active:scale-[0.98] hover:border-primary/50 flex items-center gap-3"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-              <Sparkles className="h-5 w-5 text-primary" />
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-semibold">Mentora Financeira com IA</p>
-              <p className="text-xs text-muted-foreground">
-                Disponível após criar sua conta grátis
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground" />
-          </button>
-        </motion.div>
-
-        <motion.div variants={item}>
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-            Acesso rápido
-          </p>
-          <div className="grid grid-cols-3 gap-3">
-            {quickAccess.map(({ icon: Icon, label, to, open }) => (
-              <button
-                key={to}
-                onClick={() => navigate(to)}
-                className="glass-card relative p-4 flex flex-col items-center gap-2 transition-all active:scale-[0.97] hover:border-primary/50"
-              >
-                {!open && (
-                  <span className="absolute top-1.5 right-1.5 text-[9px] font-semibold text-primary uppercase tracking-wider">
-                    Conta
-                  </span>
-                )}
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <Icon className="h-5 w-5 text-primary" />
-                </div>
-                <span className="text-xs font-medium text-center">{label}</span>
-              </button>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div variants={item}>
-          <Button asChild variant="outline" className="w-full">
-            <Link to="/login">Já tenho conta — entrar</Link>
-          </Button>
-        </motion.div>
-      </motion.div>
-    </PageContainer>
-  );
-};
-
-export default GuestDashboard;
+  const download = async () => {
+    const { exportarDiagnosticoPdf } = await import('@/components/financeiro/exportarDiagnosticoPdf');
+    exportarDiagnosticoPdf(data, result, copy, 'pt');
+  };
+  return <PageContainer><div className="space-y-6" data-testid="guest-dashboard"><header className="space-y-3"><ProWordmark size={30} /><h1 className="text-2xl font-heading">Seu próximo passo começa aqui.</h1><p className="text-sm text-muted-foreground leading-relaxed">Experimente a sua rotina gratuita antes de criar uma conta. Os dados desta experiência ficam neste dispositivo.</p></header>{result.hasEstimate && <section aria-label="Seu diagnóstico financeiro" className="space-y-4"><ResumoDiagnostico result={result} copy={copy} language="pt" /><div className="flex flex-col sm:flex-row gap-3"><Button variant="outline" onClick={download}>Baixar meu diagnóstico em PDF</Button><Button variant="link" asChild><Link to={link('/diagnostico')}>Revisar meus dados</Link></Button></div><p className="text-xs text-muted-foreground leading-relaxed">{copy.disclaimer}</p></section>}<section className="space-y-4"><h2 className="text-lg font-heading">Comece a organizar sua rotina</h2><div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{quickAccess.map(item => <div key={item.to} className="border border-border bg-card rounded-md p-5 space-y-3"><h3 className="font-medium">{item.label}</h3><p className="text-sm text-muted-foreground">{item.description}</p><Button variant="outline" asChild className="w-full"><Link to={link(item.to)}>Abrir {item.label.toLowerCase()}</Link></Button></div>)}</div></section><section className="border-t border-border pt-6 space-y-3"><h2 className="text-lg font-heading">Inteligência financeira para a sua trajetória</h2><p className="text-sm text-muted-foreground leading-relaxed">A mentora com IA oferece educação financeira e apoio à organização na sua conta. Ela não recomenda investimentos, não promete rendimento e não substitui orientação profissional.</p><Button asChild variant="outline" className="whitespace-normal h-auto"><Link to={link('/cadastro?next=%2Fdashboard%2Fmentoria')}>Criar conta para conhecer a mentora</Link></Button></section><GuestBanner /><Button asChild variant="ghost" className="w-full"><Link to={link('/login?next=%2Fdashboard')}>Já tenho conta, entrar</Link></Button></div></PageContainer>;
+}

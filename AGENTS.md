@@ -9,3 +9,5 @@
 
 - The financial education blog uses a static shared catalog and article template under /blog; preserve existing /journal routes. Why: one catalog keeps cards, dates, reading time and sitemap synchronized without changing the editorial journal.
 - /diagnostico and /financeiro render the same public reserve diagnostic, using a self-referencing canonical. Why: campaign links must reach the reserve tool without changing account finance or its calculations.
+
+- Guest access is restricted to explicitly allowlisted pages with local guest variants; all account-backed pages keep sign-in protection. Why: the diagnostic can open a usable free experience without granting anonymous access to account records.
