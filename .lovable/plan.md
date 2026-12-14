@@ -24,7 +24,8 @@ Ao concluir o diagnóstico, a pessoa chega automaticamente a **/diagnostico/resu
 - Incluir **Conhecer a plataforma**, com um tour curto de financeiro, mentora, agenda e pacientes, sem abrir registros ou liberar ferramentas protegidas.
 - O cadastro mantém o caminho de volta ao resultado e os parâmetros de origem permitidos, sem colocar valores financeiros no endereço.
 - Verificar os controles existentes das áreas pagas. Corrigir somente lacunas relacionadas a esse acesso, sem ampliar permissões nem modificar outros problemas de segurança.
-- **Decisão pendente:** enviar os dados para a conta após cadastro depende da resposta sobre armazenamento. Até lá, manter no dispositivo, conforme a escolha anterior. Se autorizado, planejar armazenamento exclusivo do titular, sem pedir novamente as respostas.
+- Após o cadastro, salvar as respostas na conta, com acesso exclusivo do titular, sem pedir novamente os dados. A escolha foi confirmada pela usuária.
+- Antes do cadastro, manter as respostas no navegador. Após entrar na conta, permitir recuperar o diagnóstico em outros dispositivos, sem sobrescrever um diagnóstico existente silenciosamente.
 
 ## 4. Blog para profissionais com renda variável
 - Reutilizar `/blog` e o modelo `/blog/:slug` existentes, mantendo os artigos atuais e `/journal`.
@@ -72,7 +73,8 @@ Ao concluir o diagnóstico, a pessoa chega automaticamente a **/diagnostico/resu
 
 **Registro do trabalho**
 - `roadmap.md` e `AGENTS.md`
-- Migração de armazenamento e teste de acesso somente se o envio dos dados à conta for autorizado e necessário.
+- Nova migração para armazenamento do diagnóstico com acesso exclusivo do titular, após conferir as estruturas existentes.
+- Novo serviço de salvamento e recuperação do diagnóstico e testes de acesso do titular, bloqueio de terceiros e preservação dos dados após cadastro.
 
 ## Limites
 Não lançar anúncios, publicar automaticamente, refazer a identidade visual, mudar Stripe, alterar as fórmulas financeiras, liberar registros de outros usuários ou corrigir problemas não relacionados a este pedido.
