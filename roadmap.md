@@ -20,3 +20,12 @@
 - [ ] Restaurar a landing anterior e remover apenas o trecho circulado; FAQ para autônomos e inteligência financeira
 - [ ] Diagnóstico somente em português, mesma logo da landing, conclusão com entrada no app gratuito antes do cadastro
 - [ ] Campanha confirmada: conclusão do diagnóstico; autônomos iniciantes e profissionais com renda variável
+
+## Pedido de 14/12/2026: resultado gratuito dentro da plataforma
+- [ ] Mostrar plano e arquivos antes de alterar o site
+- [ ] Restaurar a landing conforme as imagens, retirar Do blog da home e manter /blog
+- [ ] Retirar PDF do diagnóstico e encaminhar a conclusão para /diagnostico/resultado com respostas locais preservadas
+- [ ] Liberar somente diagnóstico e resultado sem conta; demais módulos com convite ao cadastro e tour curto
+- [ ] Confirmar armazenamento após cadastro e verificar proteção das áreas pagas sem enfraquecer regras existentes
+- [ ] Completar os cinco temas do blog para renda variável e pré-renderizar conteúdo e SEO
+- [ ] Testar em 375px e 390px: diagnóstico, resultado, recarga, menu bloqueado, cadastro e blog
