@@ -18,6 +18,7 @@ import GlobalErrorBoundary from "@/components/GlobalErrorBoundary";
 import ScrollToTop from "@/components/ScrollToTop";
 import GlobalDemoMigration from "@/components/GlobalDemoMigration";
 import GuestDataSyncRedirector from "@/components/GuestDataSyncRedirector";
+import DiagnosticAccountSync from "@/components/financeiro/DiagnosticAccountSync";
 import GlobalStatusBanner from "@/components/GlobalStatusBanner";
 import FreemiumDebugPanel from "@/components/FreemiumDebugPanel";
 import { lazyWithRetry } from "@/utils/lazyWithRetry";
@@ -131,6 +132,7 @@ const Terms = lazyWithRetry(() => import("./pages/Terms"), "Terms");
 const Privacy = lazyWithRetry(() => import("./pages/Privacy"), "Privacy");
 // Index é eager (rota raiz)
 const BookingPublic = lazyWithRetry(() => import("./pages/BookingPublic"), "BookingPublic");
+const DiagnosticResult = lazyWithRetry(() => import("./pages/Financeiro/Resultado"), "DiagnosticResult");
 const FinancialBlogIndex = lazyWithRetry(() => import("./pages/blog/FinancialBlogIndex"), "FinancialBlogIndex");
 const FinancialBlogArticle = lazyWithRetry(() => import("./pages/blog/FinancialBlogArticle"), "FinancialBlogArticle");
 const Parcerias = lazyWithRetry(() => import("./pages/Parcerias"), "Parcerias");
@@ -210,6 +212,7 @@ const App = () => (
           <TrackingProvider />
           <GlobalDemoMigration />
           <GuestDataSyncRedirector />
+          <DiagnosticAccountSync />
           <GlobalStatusBanner />
           {/* FreemiumDebugPanelGate removed — debug widget no longer rendered globally */}
           <Suspense fallback={<LazyFallback />}>
@@ -250,6 +253,7 @@ const App = () => (
               <Route path="/p/:slug" element={<SlugRedirect to={(s) => `/agendar/${s}`} />} />
               <Route path="/profissionais" element={<Navigate to="/" replace />} />
               <Route path="/diagnostico" element={<FinanceiroPublico />} />
+              <Route path="/diagnostico/resultado" element={<DiagnosticResult />} />
               <Route path="/parcerias" element={<Parcerias />} />
               <Route path="/planos" element={<Pricing />} />
               <Route path="/precos" element={<Pricing />} />

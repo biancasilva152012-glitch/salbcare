@@ -1097,6 +1097,28 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_diagnostics: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: NonNullable<Json>
+          created_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       financial_transactions: {
         Row: {
           amount: number

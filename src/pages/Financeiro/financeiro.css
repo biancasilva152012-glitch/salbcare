@@ -97,3 +97,12 @@
  .fd-primary-result>strong { font-size:32px; }
  .fd-page #resultado-diagnostico { scroll-margin-top:135px; }
 }
+.dr-heading { margin-bottom:24px; }
+.dr-page h1 { font-family:Outfit,sans-serif; font-weight:500; }
+.dr-menu { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:16px 0; margin:0 0 16px; border-top:1px solid hsl(var(--border)); border-bottom:1px solid hsl(var(--border)); }
+.dr-menu .dr-current { padding:10px 12px; font-size:14px; font-weight:600; color:hsl(var(--secondary)); }
+.dr-results { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; margin-top:32px; }
+.dr-results>* { min-width:0; }
+.dr-save { padding:20px 0; font-size:14px; line-height:1.6; }
+.dr-save p { margin-bottom:12px; }
+@media(max-width:767px) { .dr-results { grid-template-columns:minmax(0,1fr); gap:20px; } .dr-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .dr-menu .dr-current { grid-column:1/-1; } .dr-menu button { justify-content:space-between; font-size:12px; white-space:normal; } }

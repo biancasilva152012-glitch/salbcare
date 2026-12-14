@@ -7,7 +7,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProSubscription } from "@/hooks/useProSubscription";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
-import { HomeBlogSection } from "@/components/blog/FinancialBlogShared";
 import heroImg from "@/assets/editorial/hero_professional.jpg";
 import deskImg from "@/assets/editorial/desk_workspace.jpg";
 import ProScreensCarousel, { PhoneMockup, proScreensStyles } from "@/components/pro/ProScreensCarousel";
@@ -340,7 +339,7 @@ const Pro = () => {
           </p>
           <div className="pro-hero-actions" style={{ marginTop: 28 }}>
             <Button className="pro-primary h-auto whitespace-normal" onClick={() => { track("financial_diagnostic_cta_clicked", {}); navigate(attributedLink("/diagnostico")); }}>
-              Fazer diagnóstico gratuito
+              Descubra sua reserva de emergência
             </Button>
             <a href="#planos" className="pro-link pro-secondary">Ver planos</a>
           </div>
@@ -393,8 +392,6 @@ const Pro = () => {
           </ul>
         </div>
       </section>
-
-      <HomeBlogSection />
 
       <hr className="pro-rule" />
 
@@ -549,7 +546,7 @@ const Pro = () => {
       <div className="pro-mobile-spacer" aria-hidden />
       <div className={`pro-mobile-cta ${showMobileCta ? "is-visible" : ""}`}>
         <Button className="pro-cta h-auto whitespace-normal" onClick={() => navigate(attributedLink("/diagnostico"))}>
-          Fazer diagnóstico gratuito
+          Descubra sua reserva de emergência
         </Button>
       </div>
     </div>

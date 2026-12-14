@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
-import { useAuth } from "@/contexts/AuthContext";
+import { DIAGNOSTIC_PENDING_KEY, DIAGNOSTIC_OWNER_KEY, DIAGNOSTIC_RESULT_PATH } from "@/components/financeiro/diagnosticAccount";
 import { ProWordmark } from "@/components/pro/brand";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 import CampoMoeda from "@/components/financeiro/CampoMoeda";
@@ -21,14 +21,12 @@ function trackMilestone(event: string, step?: number) {
 }
 
 export default function Financeiro() {
-  const { user } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const attributedLink = useFunnelAttribution();
   const { data, update, clear, result } = useDiagnosticoFinanceiro();
   const language: DiagnosticLanguage = "pt";
   const [step, setStep] = useState(0);
-  const [finished, setFinished] = useState(false);
   const started = useRef(false);
   const completedSteps = useRef(new Set<number>());
   const copy = DIAGNOSTIC_COPY[language];
@@ -58,9 +56,9 @@ export default function Financeiro() {
         window.alert("Informe sua renda e os custos do mês para concluir o diagnóstico.");
         return;
       }
-      if (!finished) trackMilestone("financial_diagnostic_completed");
-      setFinished(true);
-      navigate(attributedLink("/dashboard?origem=diagnostico"));
+      trackMilestone("financial_diagnostic_completed");
+      try { localStorage.setItem(DIAGNOSTIC_PENDING_KEY, "1"); localStorage.removeItem(DIAGNOSTIC_OWNER_KEY); } catch { /* Result still uses the current navigation state. */ }
+      navigate(attributedLink(DIAGNOSTIC_RESULT_PATH));
     }
   };
 
@@ -73,25 +71,20 @@ export default function Financeiro() {
     </div>
   );
 
-  const download = async () => {
-    const { exportarDiagnosticoPdf } = await import("@/components/financeiro/exportarDiagnosticoPdf");
-    exportarDiagnosticoPdf(data, result, copy, language);
-  };
-
   return (
     <div className="fd-page" lang={language}>
       <SEOHead title={copy.metaTitle} description={copy.metaDescription} canonical={pathname === "/diagnostico" ? "/diagnostico" : "/financeiro"} />
       <Helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;500&display=swap" /></Helmet>
       <header className="fd-header"><div className="fd-header-inner">
-        <Link className="fd-brand" to={attributedLink("/pro")} aria-label="SalbCare, início"><ProWordmark size={30} /></Link>
+        <Link className="fd-brand" to={attributedLink("/")} aria-label="SalbCare, início"><ProWordmark size={30} /></Link>
         <div className="fd-header-controls">
-          <Button variant="link" asChild className="fd-button fd-header-platform"><Link to={attributedLink("/pro")}>{copy.platform}</Link></Button>
+          <Button variant="link" asChild className="fd-button fd-header-platform"><Link to={attributedLink("/")}>{copy.platform}</Link></Button>
         </div>
       </div></header>
       {result.hasEstimate && <div className="fd-mobile-summary"><ResumoDiagnostico compact result={result} copy={copy} language={language} /></div>}
       <main className="fd-container">
         <div className="fd-intro">
-          <p className="fd-eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span className="fd-local">{copy.localBadge}</span><p className="fd-disclaimer">{copy.disclaimer}</p>
+          <p className="fd-eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span className="fd-local">{copy.localBadge}</span><p className="fd-disclaimer">{copy.disclaimer}</p><p className="fd-hint">Suas respostas ficam neste navegador até você entrar na conta. Após o cadastro, o diagnóstico pode ser salvo com acesso exclusivo do titular. Não enviamos valores financeiros aos serviços de medição de tráfego. <Link to="/privacy">Política de privacidade</Link>.</p>
         </div>
         <div className="fd-layout">
           <section className="fd-form-column" aria-label={copy.steps[step]}>
@@ -139,16 +132,8 @@ export default function Financeiro() {
             <ResumoDiagnostico result={result} copy={copy} language={language} />
             <GraficosFinanceiros data={data} result={result} copy={copy} language={language} />
             <div className="fd-final">
-              <Button className="fd-button" disabled={!result.hasEstimate} onClick={download}>{copy.download}</Button>
-              {finished && result.hasEstimate && <>
-              <Button variant="outline" className="fd-button" asChild onClick={() => trackMilestone("financial_diagnostic_save_clicked")}><Link to={attributedLink(user ? "/dashboard" : "/cadastro?next=%2Ffinanceiro")}>{copy.save}</Link></Button>
-              {!user && <Button className="fd-button" asChild><Link to={attributedLink("/cadastro?next=%2Ffinanceiro")}>{copy.tryPlatform}</Link></Button>}
-              <p className="fd-disclaimer">{copy.disclaimer}</p>
-              {!user && <Button variant="link" className="fd-button" asChild><Link to={attributedLink("/login?next=%2Ffinanceiro")}>{copy.login}</Link></Button>}
-              <Button variant="link" className="fd-button" asChild><Link to={attributedLink("/pro")}>{copy.platform}</Link></Button>
-              </>}
               <p>{copy.savedLocal}</p>
-              <Button variant="ghost" className="fd-button" onClick={() => { if (window.confirm(copy.clearConfirm)) { clear(); setStep(0); setFinished(false); started.current = false; completedSteps.current.clear(); } }}>{copy.clear}</Button>
+              <Button variant="ghost" className="fd-button" onClick={() => { if (window.confirm(copy.clearConfirm)) { clear(); setStep(0); started.current = false; completedSteps.current.clear(); } }}>{copy.clear}</Button>
             </div>
           </aside>
         </div>

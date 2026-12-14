@@ -64,6 +64,13 @@
       "when": 1796644184578,
       "tag": "0008_paid_plan_includes_pro",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797247124923,
+      "tag": "0009_financial_diagnostic_account_storage",
+      "breakpoints": true
     }
   ]
 }
