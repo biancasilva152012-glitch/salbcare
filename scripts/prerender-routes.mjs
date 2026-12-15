@@ -33,6 +33,15 @@ function replaceOrInsert(html, regex, replacement) {
 function rewriteHead(html, route) {
   let out = html;
 
+  // Static article text for crawlers without JavaScript. createRoot() clears
+  // #root when the app boots, so people never see this copy.
+  if (route.bodyHtml) {
+    out = out.replace(
+      /<div id="root"><\/div>/i,
+      `<div id="root">${route.bodyHtml}</div>`,
+    );
+  }
+
   // <html lang="...">
   if (route.htmlLang) {
     out = out.replace(/<html\s+lang=(["'])[^"']*\1/i, `<html lang="${escape(route.htmlLang)}"`);

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import SyncGuestDataDone from "@/pages/SyncGuestDataDone";
 import {
   writeGuestSyncSummary,
@@ -10,12 +11,14 @@ import {
 
 const renderAt = (path = "/sync-guest-data/done?next=/dashboard") =>
   render(
-    <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/sync-guest-data/done" element={<SyncGuestDataDone />} />
-        <Route path="/dashboard" element={<div>DASH</div>} />
-      </Routes>
-    </MemoryRouter>,
+    <HelmetProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/sync-guest-data/done" element={<SyncGuestDataDone />} />
+          <Route path="/dashboard" element={<div>DASH</div>} />
+        </Routes>
+      </MemoryRouter>
+    </HelmetProvider>,
   );
 
 const mergedSummary: GuestSyncSummary = {

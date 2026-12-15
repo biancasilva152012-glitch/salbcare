@@ -55,6 +55,15 @@ vi.mock("@tanstack/react-query", async () => {
     ...actual,
     useQuery: () => ({ data: undefined, isLoading: false, refetch: vi.fn() }),
     useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false }),
+    // Pages call useQueryClient() to invalidate lists after a write; the guest
+    // branches never reach a real cache, so a no-op client is enough here.
+    useQueryClient: () => ({
+      invalidateQueries: vi.fn(),
+      setQueryData: vi.fn(),
+      getQueryData: () => undefined,
+      refetchQueries: vi.fn(),
+      fetchQuery: vi.fn(),
+    }),
   };
 });
 
@@ -127,9 +136,11 @@ describe("guest mode — core pages render localStorage variant when !user", () 
     expect(screen.getByTestId("guest-agenda")).toBeInTheDocument();
   });
 
-  it("Financial shows the guest paywall (premium feature)", async () => {
+  it("Financial shows the guest demo preview with a signup invite", async () => {
     await renderPage(() => import("@/pages/Financial"));
-    expect(screen.getByTestId("guest-paywall")).toBeInTheDocument();
+    // Guests see illustrative numbers, never their own records, plus the invite.
+    expect(screen.getByText("Modo demonstração")).toBeInTheDocument();
+    expect(screen.getByText("Criar conta grátis")).toBeInTheDocument();
   });
 });
 

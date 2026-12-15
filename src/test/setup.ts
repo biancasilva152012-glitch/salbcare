@@ -18,3 +18,16 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// framer-motion's whileInView needs a viewport observer that jsdom does not
+// provide. A no-op observer keeps animations inert without hiding content.
+class NoopIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+(globalThis as any).IntersectionObserver =
+  (globalThis as any).IntersectionObserver ?? NoopIntersectionObserver;
