@@ -26,6 +26,7 @@ export interface FinancialDiagnosticResult {
   liquidAssets: number;
   currentCoverageMonths: number;
   reserveGap: number;
+  reserveProgress: number;
   signedMonthlyCapacity: number;
   monthlyCapacity: number;
   monthlyDirection: number;
@@ -42,18 +43,38 @@ export interface FinancialDiagnosticResult {
 const amount = (value: number | null | undefined) =>
   typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
 
+/** Official SalbCare rule: the ideal reserve covers six months of monthly costs. */
+export const RESERVE_MONTHS = 6;
+
 /**
- * Coverage follows the product rule: autonomous professionals with highly
- * variable income need 12 months, slightly variable income 9, and stable
- * income or a structured clinic 6. The base includes personal and fixed
- * professional costs, excluding debt installments.
+ * The reserve always covers RESERVE_MONTHS of personal plus fixed professional
+ * costs, excluding debt installments. Income variation only shapes the
+ * educational guidance, never the target.
  */
-export function getReserveMonths(data: FinancialDiagnosticData): number {
-  if (data.profile.workProfile === "autonomo") {
-    if (data.profile.incomeVariation === "oscila_muito") return 12;
-    if (data.profile.incomeVariation === "oscila_pouco") return 9;
-  }
-  return 6;
+export function getReserveMonths(_data?: FinancialDiagnosticData): number {
+  return RESERVE_MONTHS;
+}
+
+export interface ReserveSimulation {
+  months: number | null;
+  projection: Array<{ month: number; value: number }>;
+}
+
+/** Linear reserve projection without returns: months until the gap is covered. */
+export function simulateReserve(current: number, target: number, monthlyContribution: number): ReserveSimulation {
+  const start = amount(current);
+  const goal = amount(target);
+  const monthly = amount(monthlyContribution);
+  const gap = Math.max(0, goal - start);
+  if (gap === 0) return { months: 0, projection: [{ month: 0, value: start }] };
+  if (monthly === 0) return { months: null, projection: [] };
+  const months = Math.ceil(gap / monthly);
+  const length = Math.min(months, 600);
+  const projection = Array.from({ length: length + 1 }, (_, month) => ({
+    month,
+    value: Math.min(goal, start + monthly * month),
+  }));
+  return { months, projection };
 }
 
 /** Linear goal contribution: remaining amount divided by the desired term. */
@@ -129,6 +150,7 @@ export function calculateDiagnostic(dataInput: FinancialDiagnosticData): Financi
     liquidAssets,
     currentCoverageMonths: monthlyNeeds > 0 ? liquidAssets / monthlyNeeds : 0,
     reserveGap,
+    reserveProgress: reserveTarget > 0 ? Math.min(100, Math.round((liquidAssets / reserveTarget) * 100)) : 0,
     signedMonthlyCapacity: monthlyFlow,
     monthlyCapacity,
     monthlyDirection: monthlyCapacity,
