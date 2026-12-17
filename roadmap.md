@@ -29,3 +29,7 @@
 - [x] Salvar diagnóstico na conta após cadastro, sem novo preenchimento e com acesso exclusivo do titular
 - [x] Completar os cinco temas do blog para renda variável e pré-renderizar conteúdo e SEO
 - [x] Testar em 375px e 390px: diagnóstico, resultado, recarga, menu bloqueado, cadastro e blog
+
+## Correções priorizadas em 17/12/2026
+- [ ] Impedir o aviso falso de falha quando o diagnóstico é salvo simultaneamente após cadastro ou login
+- [ ] Permitir o teste Essencial de 7 dias sem pedir cartão no início, conforme escolha da Bianca
