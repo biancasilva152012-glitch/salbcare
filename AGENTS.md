@@ -13,3 +13,4 @@
 - Only the public diagnostic and its dedicated result route bypass account protection in the main platform flow; other modules require authentication. Why: visitors can inspect their own result without opening account records.
 
 - Completed guest diagnostics are imported after validated authentication into owner-scoped financial_diagnostics; existing account answers require an explicit replacement choice. Why: cross-device recovery must not overwrite prior data or trust a caller-supplied owner.
+- Pro checkout and the verified Stripe webhook use the shared server-side Pro price allowlist. Why: trial activation and cancellation must recognize the same current and legacy subscriptions without changing prices.

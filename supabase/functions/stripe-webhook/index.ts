@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { PRO_PRICES } from "../_shared/proPrices.ts";
 
 const IMPORT_URLS = {
   stripe: "https://esm.sh/stripe@18.5.0",
@@ -30,17 +31,6 @@ const PLAN_MAP: Record<string, { plan: string; billing: string }> = {
   // Clínica
   "price_1TBcgQBUEEEAHx2hwimX7ktu": { plan: "clinica", billing: "monthly" },
   "price_1TFfcWBUEEEAHx2hTMq5L9dc": { plan: "clinica", billing: "annual" },
-};
-
-// SalbCare Pro (assinatura self-service da rota /pro)
-const PRO_PRICES: Record<string, string> = {
-  // Atuais: R$ 99/mês e R$ 897/ano
-  "price_1U6GvUBUEEEAHx2hAkDxAQbF": "monthly",
-  "price_1U6GvoBUEEEAHx2hmyZMqKCo": "annual",
-  // Legado
-  "price_1TyX6lBUEEEAHx2hGeIMZ9W1": "monthly",
-  "price_1TyCJdBUEEEAHx2hYIvZ6EOH": "monthly",
-  "price_1TyCJeBUEEEAHx2hvxyCs0Dz": "annual",
 };
 
 async function upsertProSubscription(

@@ -25,6 +25,14 @@ export async function saveAccountDiagnostic(answers: FinancialDiagnosticData, re
   const response = replace
     ? await supabase.from('financial_diagnostics').upsert(payload, { onConflict: 'user_id' })
     : await supabase.from('financial_diagnostics').insert(payload);
-  if (response.error) throw response.error;
+  if (response.error) {
+    // The global importer and result page can insert the same answers together.
+    // Recover only that confirmed duplicate; never overwrite an existing result.
+    if (!replace && response.error.code === '23505') {
+      const saved = await readAccountDiagnostic();
+      if (saved && JSON.stringify(saved) === JSON.stringify(clean)) return owner;
+    }
+    throw response.error;
+  }
   return owner;
 }

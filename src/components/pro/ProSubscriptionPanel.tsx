@@ -79,7 +79,7 @@ const ProSubscriptionPanel = ({ onManage }: { onManage: () => void }) => {
       alerts.push("O último pagamento não foi confirmado. Atualize o cartão para não perder o acesso.");
     }
     if (current.status === "trialing" && days !== null && days <= 3) {
-      alerts.push(`Seu teste termina em ${days} dia(s). Depois disso a cobrança começa automaticamente.`);
+      alerts.push(`Seu teste termina em ${days} dia(s). Para continuar, adicione um meio de pagamento em Gerenciar pagamento. Sem ele, o teste será encerrado sem cobrança.`);
     }
     if (current.status === "active" && days !== null && days >= 0 && days <= 7) {
       alerts.push(`Renovação em ${days} dia(s), no dia ${fmt(current.current_period_end)}.`);
