@@ -12,17 +12,17 @@ const base = () => {
 };
 
 describe("diagnóstico financeiro público", () => {
-  it("usa 12 meses para autônomo com renda que oscila muito", () => {
+  it("usa 6 meses para autônomo com renda que oscila muito", () => {
     const data = base();
     data.profile.incomeVariation = "oscila_muito";
-    expect(getReserveMonths(data)).toBe(12);
-    expect(calculateDiagnostic(data).reserveTarget).toBe(36000);
+    expect(getReserveMonths(data)).toBe(6);
+    expect(calculateDiagnostic(data).reserveTarget).toBe(18000);
   });
 
-  it("usa 9 meses para autônomo com renda que oscila pouco", () => {
+  it("usa 6 meses para autônomo com renda que oscila pouco", () => {
     const data = base();
     data.profile.incomeVariation = "oscila_pouco";
-    expect(getReserveMonths(data)).toBe(9);
+    expect(getReserveMonths(data)).toBe(6);
   });
 
   it("usa 6 meses para renda estável ou clínica estruturada", () => {

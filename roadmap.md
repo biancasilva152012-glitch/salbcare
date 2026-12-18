@@ -31,5 +31,5 @@
 - [x] Testar em 375px e 390px: diagnóstico, resultado, recarga, menu bloqueado, cadastro e blog
 
 ## Correções priorizadas em 17/12/2026
-- [ ] Impedir o aviso falso de falha quando o diagnóstico é salvo simultaneamente após cadastro ou login
-- [ ] Permitir o teste Essencial de 7 dias sem pedir cartão no início, conforme escolha da Bianca
+- [x] Impedir o aviso falso de falha quando o diagnóstico é salvo simultaneamente após cadastro ou login; teste da tela com respostas fictícias e testes automatizados
+- [ ] Aplicar o teste Essencial de 7 dias sem cartão: código e testes preparados; publicação das funções e verificação real aguardam a retomada do Lovable Cloud, atualmente pausado
