@@ -67,6 +67,7 @@ function blogArticleBody(post) {
     `<p>Por Bianca, dentista e fundadora da SalbCare</p>` +
     `<time datetime="${escapeHtml(post.date)}">${escapeHtml(formatBlogDate(post.date))}</time>` +
     `${sections}<p>Para visualizar sua situação, <a href="${SITE}/diagnostico">faça o diagnóstico gratuito de reserva de emergência</a>.</p>` +
+    `<p>Para continuar organizando a rotina, <a href="${SITE}/cadastro?next=%2Fprimeiros-passos">crie sua conta gratuita</a>, sem cartão e dentro dos limites do plano. O teste Pro é opcional: sete dias com cartão e cobrança após o teste se não houver cancelamento.</p>` +
     `<p>${escapeHtml(DIAGNOSTIC_NOTICE)}</p></div>` +
     `<script type="application/ld+json">${jsonLd}</script>`
   );

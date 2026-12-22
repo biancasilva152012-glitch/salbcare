@@ -19,7 +19,7 @@ export function FinancialPostCard({ post }: { post: FinancialBlogPost }) {
 }
 export function DiagnosticCallout() {
   const link = useFunnelAttribution();
-  return <aside className="fb-cta"><h2>Faça o diagnóstico gratuito em 3 minutos</h2><Button asChild className="fb-button"><Link to={link('/diagnostico')}>Fazer diagnóstico gratuito</Link></Button><p className="fb-notice">{DIAGNOSTIC_NOTICE}</p></aside>;
+  return <aside className="fb-cta"><h2>Seu próximo passo: entender e organizar</h2><p className="fb-notice">Veja sua reserva estimada sem conta e sem cartão. Para continuar organizando a rotina, crie sua conta gratuita, dentro dos limites do plano.</p><Button asChild className="fb-button"><Link to={link('/diagnostico')}>Fazer diagnóstico gratuito</Link></Button><Button asChild variant="outline" className="fb-button ml-0 mt-3 sm:ml-3 sm:mt-0"><Link to={link('/cadastro?next=%2Fprimeiros-passos')}>Criar conta gratuita</Link></Button><p className="fb-notice">O teste Pro é opcional: 7 dias com cartão, com cobrança após o teste se você não cancelar antes.</p><p className="fb-notice">{DIAGNOSTIC_NOTICE}</p></aside>;
 }
 export function HomeBlogSection() {
   const link = useFunnelAttribution();

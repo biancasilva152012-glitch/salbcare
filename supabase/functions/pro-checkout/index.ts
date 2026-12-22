@@ -59,6 +59,7 @@ serve(async (req) => {
       customer: customerId,
       customer_email: customerId ? undefined : user.email,
       mode: "subscription",
+      payment_method_types: trial.payment_method_types,
       payment_method_collection: trial.payment_method_collection,
       line_items: [{ price: priceId, quantity: 1 }],
       allow_promotion_codes: true,

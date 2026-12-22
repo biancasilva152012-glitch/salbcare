@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { proTrialSettings } from '../../supabase/functions/pro-checkout/trialPolicy';
 import { PRO_PRICES } from '../../supabase/functions/_shared/proPrices';
 
-describe('teste do Pro sem cartão', () => {
+describe('teste do Pro com cartão', () => {
   it.each([
     ['price_1UDSWjBUEEEAHx2hFUrls8HR', 'monthly'],
     ['price_1UDSXKBUEEEAHx2hNK74eScH', 'monthly'],
@@ -10,8 +10,11 @@ describe('teste do Pro sem cartão', () => {
   ])('reconhece o preço atual %s na confirmação do Pro', (price, period) => {
     expect(PRO_PRICES[price]).toBe(period);
   });
-  it('não exige cartão para começar o teste', () => {
-    expect(proTrialSettings().payment_method_collection).toBe('if_required');
+  it('exige cartão desde o início do teste', () => {
+    expect(proTrialSettings().payment_method_collection).toBe('always');
+  });
+  it('oferece cartão como meio de pagamento para o teste', () => {
+    expect(proTrialSettings().payment_method_types).toEqual(['card']);
   });
   it('mantém a duração escolhida de sete dias', () => {
     expect(proTrialSettings().subscription_data.trial_period_days).toBe(7);

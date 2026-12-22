@@ -88,13 +88,13 @@ const BlogMentoraFinanceira = () => (
 
           <p>Agenda, pacientes, <Link to="/journal/prontuario-eletronico" className="text-primary hover:underline">prontuário eletrônico</Link>, financeiro, impostos e mentora financeira ficam no mesmo aplicativo, no celular. Sem comissão por consulta: o que você cobra é seu.</p>
 
-          <p><strong>Comece hoje:</strong> são 7 dias grátis, sem cartão de crédito. Depois, planos a partir de R$ 49 por mês.</p>
+          <p><strong>Comece hoje:</strong> crie sua conta gratuita sem cartão. Para experimentar o Pro, escolha um plano e informe o cartão: o teste dura 7 dias, com cobrança após esse período se você não cancelar antes. Confira os valores atuais na página de planos.</p>
         </div>
 
         <div className="border-t border-border pt-8 flex flex-col sm:flex-row gap-3">
           <Button asChild className="gradient-primary font-semibold gap-2">
             <Link to="/cadastro">
-              Testar 7 dias grátis <ArrowRight className="h-4 w-4" />
+              Criar conta gratuita <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
           <Button asChild variant="outline">

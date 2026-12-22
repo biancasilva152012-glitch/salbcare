@@ -245,20 +245,30 @@ const Register = () => {
           </div>
         </motion.div>
 
+        <div className="space-y-2 text-center">
+          <h1 className="text-2xl font-semibold text-foreground">Crie sua conta gratuita</h1>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Sem cartão para se cadastrar. Comece pelos recursos gratuitos, dentro dos limites do plano.
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            O teste Pro é opcional: 7 dias com cartão, com cobrança após o teste se você não cancelar antes.
+          </p>
+        </div>
+
         <AnimatePresence mode="wait">
           <motion.div key="form" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
             <div className="glass-card p-5 space-y-3">
               <div className="space-y-1.5">
-                <Label>Nome completo *</Label>
-                <Input placeholder="Seu nome completo" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-background/50 border-border/60" />
+                <Label htmlFor="signup-name">Nome completo *</Label>
+                <Input id="signup-name" autoComplete="name" placeholder="Seu nome completo" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-background/50 border-border/60" />
               </div>
               <div className="space-y-1.5">
-                <Label>E-mail *</Label>
-                <Input type="email" placeholder="seu@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-background/50 border-border/60" />
+                <Label htmlFor="signup-email">E-mail *</Label>
+                <Input id="signup-email" autoComplete="email" type="email" placeholder="seu@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-background/50 border-border/60" />
               </div>
               <div className="space-y-1.5">
-                <Label>Senha *</Label>
-                <Input type="password" placeholder="••••••••" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="bg-background/50 border-border/60" minLength={6} />
+                <Label htmlFor="signup-password">Senha *</Label>
+                <Input id="signup-password" autoComplete="new-password" type="password" placeholder="••••••••" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="bg-background/50 border-border/60" minLength={6} />
                 <p className="text-[10px] text-muted-foreground">Mínimo 6 caracteres</p>
               </div>
 
@@ -281,7 +291,7 @@ const Register = () => {
               <Link to="/privacy" className="text-primary hover:underline" target="_blank">Política de Privacidade</Link>.
             </p>
             <p className="text-[11px] text-muted-foreground text-center">
-              CRM/CRP, especialidade e dados de cobrança você completa depois — leva 30 segundos.
+              Seu registro profissional e a especialidade podem ser preenchidos depois, no perfil.
             </p>
           </motion.div>
         </AnimatePresence>
@@ -294,7 +304,7 @@ const Register = () => {
         >
           {loading ? (
             <motion.span animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 1.2, repeat: Infinity }}>Abrindo seu consultório...</motion.span>
-          ) : "Entrar no SalbCare em 20s"}
+          ) : "Criar conta gratuita"}
         </Button>
 
 

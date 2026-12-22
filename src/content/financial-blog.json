@@ -174,7 +174,7 @@
         "title": "Seis meses são uma referência, não uma regra universal",
         "paragraphs": [
           "Seis meses de custos podem ser usados como ponto de partida ilustrativo para uma rotina estável. Quem tem renda muito irregular pode precisar considerar um horizonte maior. A decisão depende da previsibilidade dos recebimentos, das obrigações e da estrutura de apoio disponível.",
-          "No diagnóstico da SalbCare, a referência varia entre 6, 9 e 12 meses conforme o perfil e a oscilação informada. O exemplo deste artigo usa seis meses para explicar a conta, sem substituir o resultado do diagnóstico ou uma avaliação individual."
+          "No diagnóstico da SalbCare, a referência é de seis meses de custos pessoais e fixos profissionais, independentemente da oscilação informada. Essa convenção educativa não substitui uma avaliação individual."
         ]
       },
       {
@@ -226,7 +226,7 @@
         "title": "Escolha uma referência coerente com a variação",
         "paragraphs": [
           "Seis meses podem ilustrar uma situação de maior estabilidade. Uma renda que oscila muito pode pedir uma reserva maior e um planejamento mais cuidadoso. A referência não é uma obrigação igual para todas as pessoas.",
-          "O diagnóstico da SalbCare considera 6, 9 ou 12 meses, conforme o perfil e a oscilação da renda. Use o número adequado ao seu cenário e reveja a conta quando os custos ou o formato de trabalho mudarem."
+          "O diagnóstico da SalbCare usa seis meses de custos pessoais e fixos profissionais como referência educativa. Essa referência não muda com a oscilação informada. Reveja os custos quando o formato de trabalho mudar e procure orientação individual quando necessário."
         ]
       },
       {
@@ -667,6 +667,110 @@
         "paragraphs": [
           "Exemplo fictício: com custos pessoais de R$ 4.000 e uma meta de nove meses, a reserva necessária seria de R$ 36.000. Se R$ 9.000 já estiverem separados, faltariam R$ 27.000.",
           "Exemplo fictício: separando 15 por cento de uma média de R$ 8.000 recebidos por mês, seriam R$ 1.200 mensais, o que levaria cerca de 23 meses para completar a diferença, sem considerar rendimentos. Ajustar o percentual ou o prazo é uma decisão sua."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gestao-financeira-psicologos-autonomos",
+    "title": "Gestão financeira para psicólogos autônomos: organize sessões, recebimentos e reserva",
+    "description": "Um roteiro para separar sessões realizadas de pagamentos recebidos, planejar a retirada pessoal e começar uma reserva sem depender de uma agenda cheia.",
+    "category": "Gestão do consultório",
+    "date": "2026-12-22",
+    "image": "workspace",
+    "sections": [
+      {
+        "title": "Comece pelo dinheiro que entrou, não pela agenda cheia",
+        "paragraphs": [
+          "Para organizar as finanças da sua prática, separe três informações: sessões marcadas, sessões realizadas e pagamentos recebidos. Um horário na agenda representa uma previsão de trabalho. Uma sessão realizada pode gerar um valor a receber. Só o pagamento confirmado aumenta o dinheiro disponível para pagar as contas. Essa distinção evita planejar a retirada pessoal com um saldo que ainda não existe.",
+          "Faça uma lista dos valores a receber com data prevista e situação do pagamento. Mantenha essa lista separada das entradas confirmadas. Ao conferir o extrato, atualize o recebimento e evite registrar a mesma sessão como uma entrada nova outra vez. Não é necessário incluir detalhes clínicos em um controle financeiro: use apenas a identificação necessária para conferir o registro."
+        ]
+      },
+      {
+        "title": "Separe os custos de atender dos gastos da sua vida",
+        "paragraphs": [
+          "Liste os compromissos profissionais que fazem parte da sua rotina, como sala de atendimento, ferramentas de trabalho e supervisão, quando houver. Em outro grupo, registre moradia, alimentação e demais despesas pessoais. Se um gasto atende às duas finalidades, explique como ele foi dividido e mantenha o mesmo critério nas revisões.",
+          "Essa separação não é uma orientação sobre dedução de impostos. O tratamento fiscal de cada despesa depende da sua situação e deve ser confirmado com o contador. Para a organização do mês, a finalidade é enxergar quanto custa manter o trabalho e quanto precisa sair dele para sustentar sua vida."
+        ]
+      },
+      {
+        "title": "Defina uma retirada que caiba também no mês mais fraco",
+        "paragraphs": [
+          "Não escolha sua retirada usando apenas o melhor mês. Compare os recebimentos de vários períodos, as despesas e as contas que ainda vão vencer. Uma média ajuda a entender o histórico, mas não garante o mês seguinte. Se a retirada planejada deixar o consultório sem recursos para compromissos próximos, revise o valor antes de transferir.",
+          "Exemplo fictício: em um mês com R$ 7.000 recebidos e R$ 2.000 de despesas profissionais pagas, restam R$ 5.000 antes de outras obrigações. Se R$ 800 forem separados para compromissos previstos e R$ 3.500 forem retirados para a vida pessoal, sobram R$ 700. Esse valor não é automaticamente livre: confira o saldo inicial e os vencimentos seguintes."
+        ]
+      },
+      {
+        "title": "Planeje férias e faltas sem contar com recebimentos incertos",
+        "paragraphs": [
+          "Observe os períodos em que você pretende atender menos e registre os compromissos que continuarão vencendo. Férias planejadas merecem uma provisão própria, diferente da reserva para imprevistos. Não trate todos os horários disponíveis como sessões que certamente serão realizadas e pagas.",
+          "Se o mês ficar abaixo do esperado, ajuste as retiradas e os aportes conforme o dinheiro realmente disponível. A prioridade é preservar despesas essenciais. Uma meta de poupança não justifica uma dívida só para manter o calendário. Se o desequilíbrio se repetir, a rotina de atendimento e os custos merecem uma revisão mais ampla."
+        ]
+      },
+      {
+        "title": "Calcule um ponto de partida para sua reserva",
+        "paragraphs": [
+          "O diagnóstico da SalbCare usa seis meses de custos pessoais e fixos profissionais como referência educativa. É uma convenção da ferramenta, não uma determinação universal para todo psicólogo. Sua situação pode precisar de uma análise individual, especialmente quando existem dívidas ou compromissos pouco previsíveis.",
+          "Exemplo fictício: R$ 3.000 de custos pessoais mais R$ 1.000 de custos fixos profissionais resultam em R$ 4.000 por mês. Multiplicados por seis, indicam uma reserva de referência de R$ 24.000. Com R$ 6.000 já separados e disponíveis, faltam R$ 18.000. Em 24 meses, seriam R$ 750 mensais, sem considerar rendimentos, uso da reserva ou mudanças nos custos."
+        ]
+      },
+      {
+        "title": "Uma revisão semanal e um primeiro passo possível",
+        "paragraphs": [
+          "Escolha um momento da semana para conferir pagamentos, despesas e vencimentos próximos. No fechamento do mês, revise a retirada e o saldo da reserva. Se um registro não bater com o extrato, esclareça a diferença antes de tomar uma decisão. Você pode começar com um controle simples e melhorar aos poucos.",
+          "Na SalbCare, comece pelo diagnóstico gratuito para visualizar a referência da reserva. Depois, crie uma conta gratuita para organizar sua rotina dentro dos limites do plano. A plataforma reúne agenda, pacientes e financeiro; a mentora com IA oferece apoio educativo, não substitui acompanhamento contábil ou aconselhamento financeiro individual. O teste Pro é opcional e separado do cadastro gratuito."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "fluxo-de-caixa-consultorio-autonomo",
+    "title": "Fluxo de caixa do consultório: como organizar entradas, saídas e vencimentos",
+    "description": "Aprenda a conferir o dinheiro disponível e as contas próximas com um exemplo fictício e uma rotina prática para profissionais da saúde autônomos.",
+    "category": "Gestão do consultório",
+    "date": "2026-12-22",
+    "image": "finance",
+    "sections": [
+      {
+        "title": "Fluxo de caixa responde quando o dinheiro entra e sai",
+        "paragraphs": [
+          "Fluxo de caixa é o acompanhamento das movimentações de dinheiro ao longo de um período. No consultório, ele ajuda a responder uma pergunta concreta: haverá saldo para pagar as contas nas datas em que elas vencem? Faturamento, lucro e saldo bancário não são a mesma coisa. Você pode ter atendimentos realizados e ainda aguardar os pagamentos.",
+          "Comece pelo saldo disponível no início do período. Some as entradas confirmadas e subtraia as saídas pagas. Em uma previsão separada, liste recebimentos esperados e despesas futuras por data. Identifique claramente o que aconteceu e o que ainda é uma hipótese, para não transformar uma previsão em dinheiro disponível."
+        ]
+      },
+      {
+        "title": "Monte um registro simples com cinco informações",
+        "paragraphs": [
+          "Para cada movimento, anote data, descrição, entrada, saída e saldo depois da movimentação. Uma descrição como aluguel da sala ou recebimento de atendimento já ajuda a conferir o extrato. Use categorias consistentes para comparar períodos sem precisar reconstruir o histórico todos os meses.",
+          "Acrescente uma lista de contas futuras com vencimento e situação do pagamento. Para valores a receber, anote a previsão e atualize quando o pagamento chegar. Se você transferir dinheiro entre suas próprias contas, identifique como transferência, não como receita de um novo atendimento. Não inclua informações clínicas desnecessárias no controle."
+        ]
+      },
+      {
+        "title": "Um exemplo de fechamento sem confundir saldo com lucro",
+        "paragraphs": [
+          "Exemplo fictício: o período começa com R$ 2.000 disponíveis. Entram R$ 6.000 de pagamentos confirmados e saem R$ 2.500 de despesas profissionais. O saldo passa a R$ 5.500. Uma retirada pessoal de R$ 3.000 reduz esse saldo para R$ 2.500. A conta acompanha movimentações e não calcula, sozinha, o lucro contábil do negócio.",
+          "Exemplo fictício: se R$ 1.000 desse saldo estiverem destinados a uma conta que vencerá na semana seguinte, apenas R$ 1.500 estarão sem esse compromisso específico. Isso ainda não autoriza gastar todo o valor. Confira outras obrigações, provisões e a necessidade de manter o caixa funcionando até os próximos recebimentos."
+        ]
+      },
+      {
+        "title": "Olhe os vencimentos antes de fazer uma retirada",
+        "paragraphs": [
+          "Organize a previsão em ordem de data. Um total mensal positivo pode esconder uma semana em que as contas vencem antes de os pagamentos chegarem. Marque os recebimentos incertos e faça uma segunda leitura sem contar com eles. Assim, você enxerga quais compromissos dependem de uma entrada ainda não confirmada.",
+          "Quando identificar um intervalo difícil, revise gastos e retiradas e procure conversar antecipadamente sobre obrigações que não conseguirá cumprir. Não inclua um novo empréstimo como se fosse receita de atendimento. Crédito cria uma obrigação adicional e precisa de avaliação própria, especialmente se a diferença de caixa estiver se repetindo."
+        ]
+      },
+      {
+        "title": "Separe caixa da operação, provisões e reserva de emergência",
+        "paragraphs": [
+          "O caixa da operação sustenta os compromissos próximos do consultório. Provisões atendem despesas conhecidas, como uma manutenção programada ou uma obrigação fiscal estimada com o contador. A reserva de emergência serve para imprevistos. Dar nomes diferentes a essas finalidades evita usar o mesmo dinheiro como resposta para todas elas.",
+          "No diagnóstico gratuito da SalbCare, a referência de reserva corresponde a seis meses de custos pessoais e fixos profissionais. Conte apenas o valor disponível e realmente destinado à reserva. Um dinheiro separado para a próxima conta não deve entrar novamente como proteção livre para emergências. A referência é educativa e não substitui análise individual."
+        ]
+      },
+      {
+        "title": "Transforme o controle em uma rotina, não em uma cobrança",
+        "paragraphs": [
+          "Confira as movimentações com regularidade e faça um fechamento mensal. Comece por um período recente em que você consegue reunir extratos e comprovantes. Uma revisão útil termina com uma decisão pequena: corrigir um registro, ajustar uma retirada ou reservar uma quantia possível. Não é preciso resolver todo o histórico para dar o primeiro passo.",
+          "Use o diagnóstico gratuito da SalbCare para visualizar sua reserva antes de criar uma conta. Se quiser continuar organizando a rotina, o cadastro gratuito dá acesso aos recursos dentro dos limites do plano. O teste Pro é opcional, exige cartão e tem cobrança após os sete dias se não houver cancelamento. A mentora com IA apoia a educação financeira, sem prometer resultado ou substituir seu contador."
         ]
       }
     ]

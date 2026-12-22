@@ -246,7 +246,7 @@ const ProSandbox = ({ onTrial }: { onTrial: () => void }) => {
               Gostou? Seu painel real leva cerca de 10 minutos para configurar.
             </p>
             <button type="button" className="pro-cta" onClick={onTrial} style={{ justifySelf: "start" }}>
-              Testar 7 dias grátis, sem cartão de crédito
+              Testar 7 dias com cartão
             </button>
           </div>
         )}

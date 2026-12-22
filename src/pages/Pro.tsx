@@ -250,11 +250,7 @@ const Pro = () => {
   }, []);
 
   const startTrial = () => {
-    if (isActive) {
-      navigate("/pro/painel");
-      return;
-    }
-    navigate(attributedLink(user ? "/primeiros-passos" : "/cadastro?next=%2Fprimeiros-passos"));
+    void handleSubscribe();
   };
 
   const selectPlan = (key: ProPlanKey) => {
@@ -278,7 +274,7 @@ const Pro = () => {
       items: [{ item_id: selected.id, item_name: selected.label, price: selected.amount }],
     });
     if (!user) {
-      navigate("/cadastro?next=%2Fprimeiros-passos");
+      navigate(attributedLink("/cadastro?next=%2Fpro"));
       return;
     }
     setLoading(true);
@@ -321,7 +317,7 @@ const Pro = () => {
               Entrar
             </Link>
             <Link to={attributedLink("/cadastro?next=%2Fprimeiros-passos")} className="pro-mini-cta">
-              Testar grátis
+              Criar conta grátis
             </Link>
           </div>
         </div>
@@ -401,7 +397,7 @@ const Pro = () => {
           Escolha o seu plano.
         </h2>
         <p className="pro-body" style={{ marginTop: 14, maxWidth: 560 }}>
-          Toque no plano para selecionar. Você confirma o pagamento na tela seguinte.
+          Toque no plano para selecionar. O teste dura 7 dias e exige cartão. A assinatura será cobrada após esse período se você não cancelar antes.
         </p>
 
         <div className="pro-plans" role="radiogroup" aria-label="Planos SalbCare" style={{ marginTop: 28 }}>
@@ -518,11 +514,11 @@ const Pro = () => {
       <section className="pro-wrap pro-section" style={{ textAlign: "center" }}>
         <h2 className="pro-h2">Comece hoje a organizar seu consultório.</h2>
         <p className="pro-body" style={{ margin: "18px auto 0", maxWidth: 460 }}>
-          Teste o sistema completo por 7 dias, sem cartão de crédito.
+          Teste por 7 dias com cartão de crédito. A cobrança do plano escolhido começa depois do teste, se você não cancelar antes. O diagnóstico e a conta gratuita continuam sem cartão.
         </p>
         <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
-          <button className="pro-primary" onClick={startTrial}>
-            {isActive ? "Ir para o painel" : "Testar 7 dias grátis"}
+          <button className="pro-primary" onClick={startTrial} disabled={loading}>
+            {isActive ? "Ir para o painel" : loading ? "Abrindo pagamento..." : "Testar 7 dias com cartão"}
           </button>
         </div>
       </section>

@@ -32,4 +32,11 @@
 
 ## Correções priorizadas em 17/12/2026
 - [x] Impedir o aviso falso de falha quando o diagnóstico é salvo simultaneamente após cadastro ou login; teste da tela com respostas fictícias e testes automatizados
-- [ ] Aplicar o teste Essencial de 7 dias sem cartão: código e testes preparados; publicação das funções e verificação real aguardam a retomada do Lovable Cloud, atualmente pausado
+- [x] Pedido de teste sem cartão substituído pela escolha de teste com cartão em 22/12/2026.
+
+## Pedido de 22/12/2026: cartão e cadastros
+- [ ] Exigir cartão no teste Pro de sete dias e alinhar convites, sem mudar preços
+- [ ] Melhorar clareza do cadastro e dos dois primeiros passos opcionais
+- [ ] Pesquisar e escrever novos artigos para profissionais da saúde, com caminho para diagnóstico e cadastro
+- [ ] Conferir testes e percurso no celular e desktop
+- [ ] Aplicar e verificar o checkout real quando Lovable Cloud estiver ativo

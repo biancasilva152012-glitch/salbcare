@@ -126,6 +126,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://salbcare.com/blog/gestao-financeira-psicologos-autonomos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salbcare.com/blog/fluxo-de-caixa-consultorio-autonomo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://salbcare.com/financeiro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

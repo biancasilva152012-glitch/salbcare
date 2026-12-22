@@ -195,7 +195,7 @@ const Home = () => (
     <section className="pro-wrap pro-section" style={{ textAlign: "center" }}>
       <h2 className="pro-h2">Comece pelo que você precisa hoje.</h2>
       <p className="pro-body" style={{ margin: "18px auto 0", maxWidth: 470 }}>
-        Teste o sistema completo por 7 dias, sem cartão de crédito, ou comece pelos materiais da Academy.
+        Conheça os planos e teste por 7 dias com cartão. A cobrança começa após o teste se você não cancelar antes. Ou comece pelos materiais da Academy.
 
       </p>
       <div className="home-ctas" style={{ marginTop: 28, justifyContent: "center" }}>

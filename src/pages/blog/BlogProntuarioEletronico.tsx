@@ -90,13 +90,13 @@ const BlogProntuarioEletronico = () => (
 
           <p><strong>Posso usar planilha como prontuário?</strong> Não é recomendado: planilhas não controlam acesso, não registram quem alterou o quê e dificultam cumprir a LGPD.</p>
 
-          <p><strong>Quanto custa?</strong> Na SalbCare, os planos começam em R$ 49 por mês, com 7 dias grátis e sem cartão de crédito.</p>
+          <p><strong>Quanto custa?</strong> Confira os valores atuais na página de planos. O teste do Pro dura 7 dias e exige cartão, com cobrança após esse período se você não cancelar antes. Criar uma conta gratuita não exige cartão.</p>
         </div>
 
         <div className="border-t border-border pt-8 flex flex-col sm:flex-row gap-3">
           <Button asChild className="gradient-primary font-semibold gap-2">
             <Link to="/cadastro">
-              Testar 7 dias grátis <ArrowRight className="h-4 w-4" />
+              Criar conta gratuita <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
           <Button asChild variant="outline">

@@ -65,9 +65,12 @@ const Welcome = () => {
             <div>
               <h1 className="text-[28px] font-semibold leading-tight text-foreground">Vamos organizar sua rotina?</h1>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                A SalbCare acompanha a forma como você trabalha. Comece do seu jeito.
+                Sua conta está pronta. Estas duas etapas são opcionais e você pode completar seu perfil depois.
               </p>
             </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Começar pelos recursos gratuitos não exige cartão. O teste Pro é uma escolha separada: 7 dias com cartão, com cobrança após o teste se você não cancelar antes.
+            </p>
             <div className="space-y-2.5" role="group" aria-label="Como você trabalha">
               <p className="text-xs text-muted-foreground">Escolha uma ou mais opções.</p>
               {WORK_MODES.map((m) => {
@@ -97,7 +100,7 @@ const Welcome = () => {
           <>
             <div>
               <h1 className="text-[28px] font-semibold leading-tight text-foreground">Pronto. Vamos começar?</h1>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Escolha por onde começar. Nada aqui é obrigatório.</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Escolha uma primeira ação ou vá direto ao painel. Nada aqui é obrigatório.</p>
             </div>
             <div className="space-y-2.5">
               {START_OPTIONS.map((o) => (
