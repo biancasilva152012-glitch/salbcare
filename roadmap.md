@@ -35,8 +35,8 @@
 - [x] Pedido de teste sem cartão substituído pela escolha de teste com cartão em 22/12/2026.
 
 ## Pedido de 22/12/2026: cartão e cadastros
-- [ ] Exigir cartão no teste Pro de sete dias e alinhar convites, sem mudar preços
-- [ ] Melhorar clareza do cadastro e dos dois primeiros passos opcionais
-- [ ] Pesquisar e escrever novos artigos para profissionais da saúde, com caminho para diagnóstico e cadastro
-- [ ] Conferir testes e percurso no celular e desktop
-- [ ] Aplicar e verificar o checkout real quando Lovable Cloud estiver ativo
+- [x] Preparar o teste Pro de sete dias com cartão e alinhar convites, sem mudar preços; ativação real registrada abaixo
+- [x] Melhorar clareza do cadastro e dos dois primeiros passos opcionais; manter entrada gratuita sem cartão
+- [x] Pesquisar e escrever dois novos artigos: gestão financeira para psicólogos e fluxo de caixa do consultório; caminhos para diagnóstico e cadastro
+- [x] Conferir 226 testes e percurso dos artigos, cadastro e convite Pro em 375px e 1280px; dados fictícios, sem criar conta nem cobrar
+- [ ] Aplicar e verificar o checkout real: reativação autorizada, mas recusada por falta de créditos de Cloud; aguarda reposição de créditos.

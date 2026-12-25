@@ -35,7 +35,7 @@ describe('entrada no teste Pro com cartão', () => {
 
   it('leva o visitante ao cadastro com retorno aos planos, sem iniciar cobrança', () => {
     openPro();
-    fireEvent.click(screen.getByRole('button', { name: 'Testar 7 dias com cartão', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Testar 7 dias com cartão$/ }));
     expect(screen.getByTestId('destination').textContent).toBe('/cadastro?next=%2Fpro');
     expect(state.invoke).not.toHaveBeenCalled();
   });
@@ -45,7 +45,7 @@ describe('entrada no teste Pro com cartão', () => {
     // A failed response avoids navigating jsdom to an external payment site.
     state.invoke.mockResolvedValue({ data: null, error: new Error('test unavailable') });
     openPro();
-    fireEvent.click(screen.getByRole('button', { name: 'Testar 7 dias com cartão', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Testar 7 dias com cartão$/ }));
     await waitFor(() => expect(state.invoke).toHaveBeenCalledWith('pro-checkout', {
       body: { priceId: 'price_1UDSXKBUEEEAHx2hNK74eScH' },
     }));
