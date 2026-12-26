@@ -40,3 +40,14 @@
 - [x] Pesquisar e escrever dois novos artigos: gestão financeira para psicólogos e fluxo de caixa do consultório; caminhos para diagnóstico e cadastro
 - [x] Conferir 226 testes e percurso dos artigos, cadastro e convite Pro em 375px e 1280px; dados fictícios, sem criar conta nem cobrar
 - [ ] Aplicar e verificar o checkout real: reativação autorizada, mas recusada por falta de créditos de Cloud; aguarda reposição de créditos.
+
+
+## Pedido de 26/12/2026: diagnóstico, mentora e Essencial
+- [ ] Apresentar o plano antes das alterações e obter aprovação
+- [ ] Corrigir página inicial e menu em 320, 360, 375, 390, 412 e 430px, incluindo navegador do Instagram
+- [ ] Abrir o resultado público em /app/diagnostico com layout interno, compatibilidade do endereço antigo e vínculo posterior à conta
+- [ ] Aplicar 70% da sobra, prazo arredondado para cima e orientação para sobra não positiva
+- [ ] Criar convite com três perguntas e abrir a mentora com o diagnóstico autenticado como contexto
+- [ ] Preparar Essencial a R$ 49 somente para novos assinantes, com aviso separado antes de alterar o Stripe e preservação das assinaturas atuais
+- [ ] Aplicar 50 perguntas por mês no Essencial e no teste, com validação no servidor
+- [ ] Testar o percurso completo no celular e rodar os testes automatizados
