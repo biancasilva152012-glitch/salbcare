@@ -4,7 +4,7 @@ import type { Json } from '@/integrations/supabase/types';
 
 export const DIAGNOSTIC_PENDING_KEY = 'salbcare_diagnostic_pending';
 export const DIAGNOSTIC_OWNER_KEY = 'salbcare_diagnostic_local_owner';
-export const DIAGNOSTIC_RESULT_PATH = '/diagnostico/resultado';
+export const DIAGNOSTIC_RESULT_PATH = '/app/diagnostico';
 
 async function authenticatedOwner() {
   const { data, error } = await supabase.auth.getUser();

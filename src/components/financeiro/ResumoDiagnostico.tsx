@@ -63,20 +63,21 @@ export default function ResumoDiagnostico({ result, copy, language, compact = fa
               <strong>{formatDiagnosticMoney(result.monthlyCapacity, language)}</strong>
               <small>{copy.capacityHint}</small>
             </div>
-            <div>
+            {result.monthlyDirection > 0 && <div>
               <span>{copy.monthlyDirection}</span>
               <strong>{formatDiagnosticMoney(result.monthlyDirection, language)}</strong>
+              <small>Guarde 70% da sua sobra e mantenha 30% para imprevistos do mês.</small>
               <small>{copy.priorities[result.priority]}</small>
-            </div>
+            </div>}
           </div>
 
-          <p className="fd-reserve-time">
+          {result.monthlyDirection <= 0 ? <p className="fd-reserve-time">Sua sobra está zerada ou negativa. Revise os custos e organize o mês com a mentora antes de definir quanto guardar.</p> : <p className="fd-reserve-time">
             {result.reserveCompletionMonths === 0
               ? copy.reserveComplete
               : result.reserveCompletionMonths === null
                 ? copy.reserveNoCapacity
                 : copy.reserveCompletion.replace("{count}", String(result.reserveCompletionMonths))}
-          </p>
+          </p>}
 
           <div className="fd-interpretation">
             <div><h3>{copy.situation}</h3><p>{copy.situations[status]}</p></div>

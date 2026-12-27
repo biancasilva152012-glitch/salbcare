@@ -253,6 +253,7 @@ const App = () => (
               <Route path="/p/:slug" element={<SlugRedirect to={(s) => `/agendar/${s}`} />} />
               <Route path="/profissionais" element={<Navigate to="/" replace />} />
               <Route path="/diagnostico" element={<FinanceiroPublico />} />
+              <Route path="/app/diagnostico" element={<DiagnosticResult />} />
               <Route path="/diagnostico/resultado" element={<DiagnosticResult />} />
               <Route path="/parcerias" element={<Parcerias />} />
               <Route path="/planos" element={<Pricing />} />

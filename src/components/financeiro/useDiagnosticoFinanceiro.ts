@@ -92,8 +92,8 @@ export function calculateGoal(goal: FinancialGoal): GoalCalculation {
 
 /**
  * All formulas live here so the UI, PDF and a future AI mentor share the same
- * result. Monthly capacity is income minus all monthly costs. Direction uses
- * that real capacity, never an arbitrary income percentage. Allocation follows
+ * result. Monthly capacity is income minus all monthly costs. Direction preserves 30% of
+ * that real surplus for monthly contingencies. Allocation follows
  * high-interest debt, reserve, goals and long-term wealth, in this order.
  */
 export function calculateDiagnostic(dataInput: FinancialDiagnosticData): FinancialDiagnosticResult {
@@ -127,12 +127,10 @@ export function calculateDiagnostic(dataInput: FinancialDiagnosticData): Financi
         : "long_term";
 
   const hasEstimate = income > 0 && (data.costs.personalMonthly !== null || data.costs.fixedProfessionalMonthly !== null);
-  const debtMonths = hasHighInterestDebt && monthlyCapacity > 0 ? Math.ceil(debtBalance / monthlyCapacity) : 0;
-  const reserveCompletionMonths = reserveGap === 0
-    ? 0
-    : monthlyCapacity > 0
-      ? debtMonths + Math.ceil(reserveGap / monthlyCapacity)
-      : null;
+  const monthlyDirection = monthlyCapacity * 0.7;
+  const reserveCompletionMonths = monthlyDirection <= 0
+    ? null
+    : Math.ceil(reserveGap / monthlyDirection);
 
   const status: DiagnosticStatus = !hasEstimate
     ? "incomplete"
@@ -153,7 +151,7 @@ export function calculateDiagnostic(dataInput: FinancialDiagnosticData): Financi
     reserveProgress: reserveTarget > 0 ? Math.min(100, Math.round((liquidAssets / reserveTarget) * 100)) : 0,
     signedMonthlyCapacity: monthlyFlow,
     monthlyCapacity,
-    monthlyDirection: monthlyCapacity,
+    monthlyDirection,
     priority: hasEstimate ? priority : "none",
     status,
     reserveCompletionMonths,

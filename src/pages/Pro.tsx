@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Menu } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -35,6 +37,8 @@ const LANDING_STYLES = `
   .pro-header-inner {
     min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
   }
+  .pro-mobile-menu { display:none; }
+  @media(max-width:767px) { .pro-header-actions .pro-desktop-action { display:none; } .pro-mobile-menu { display:inline-flex; min-width:48px; min-height:48px; } .pro-header-inner { padding-inline:20px; gap:8px; } }
   .pro-header-actions { display: flex; align-items: center; gap: 8px; }
   .pro-header-actions .pro-login {
     display: inline-flex; align-items: center; justify-content: center;
@@ -226,17 +230,25 @@ const HERO_CALM_CSS = `
   .pro-hero-calm .pro-secondary { color: #1F6B73; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .pro-hero-calm .pro-note { color: #8A7B68; font-size: 12.5px; }
   @media (max-width: 640px) {
-    .pro-hero-calm { padding: 64px 24px 64px !important; }
-    .pro-hero-calm .pro-h1 { font-size: 31px !important; max-width: 300px !important; }
+    .pro-hero-calm { padding: 48px 20px !important; text-align:center; }
+    .pro-hero-calm .pro-h1 { font-size: clamp(28px,8.5vw,38px) !important; max-width:100% !important; }
+    .pro-hero-calm .pro-lead { margin-inline:auto; font-size:clamp(15px,4vw,18px); }
+    .pro-hero-calm .pro-note { text-align:center; }
+    .pro-hero-calm .pro-primary,.pro-hero-calm .pro-secondary { width:100%; min-height:48px; }
+    .pro-hero-calm .pro-primary { padding:12px 16px; }
+    .pro-hero-calm .pro-photo { margin-inline:0; width:100%; }
   }
 `;
 
 const Pro = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const mentorIndex = searchParams.get("mentora");
+  const mentorReturn = mentorIndex !== null && /^[0-2]$/.test(mentorIndex) ? `/dashboard/mentoria?pergunta=${mentorIndex}` : null;
   const attributedLink = useFunnelAttribution();
   const { user } = useAuth();
   const { isActive } = useProSubscription();
-  const [plan, setPlan] = useState<ProPlanKey>("completo");
+  const [plan, setPlan] = useState<ProPlanKey>(mentorReturn ? "essencial" : "completo");
   const [loading, setLoading] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [showMobileCta, setShowMobileCta] = useState(false);
@@ -264,7 +276,7 @@ const Pro = () => {
 
   const handleSubscribe = async () => {
     if (isActive) {
-      navigate("/pro/painel");
+      navigate(mentorReturn ?? "/pro/painel");
       return;
     }
     const selected = PRO_PLANS[plan];
@@ -274,13 +286,13 @@ const Pro = () => {
       items: [{ item_id: selected.id, item_name: selected.label, price: selected.amount }],
     });
     if (!user) {
-      navigate(attributedLink("/cadastro?next=%2Fpro"));
+      navigate(attributedLink(`/cadastro?next=${encodeURIComponent(mentorReturn ? `/pro?mentora=${mentorIndex}` : "/pro")}`));
       return;
     }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("pro-checkout", {
-        body: { priceId: selected.id },
+        body: { priceId: selected.id, ...(mentorReturn ? { mentorQuestion: Number(mentorIndex) } : {}) },
       });
       if (error || !data?.url) throw error ?? new Error("sem url");
       window.location.href = data.url;
@@ -312,13 +324,21 @@ const Pro = () => {
         <div className="pro-wrap pro-header-inner">
           <ProWordmark size={30} />
           <div className="pro-header-actions">
-            <Link to={attributedLink("/blog")} className="pro-link pro-login">Blog</Link>
+            <Link to={attributedLink("/blog")} className="pro-link pro-login pro-desktop-action">Blog</Link>
             <Link to={isActive ? "/dashboard" : "/login"} className="pro-link pro-login">
               Entrar
             </Link>
-            <Link to={attributedLink("/cadastro?next=%2Fprimeiros-passos")} className="pro-mini-cta">
+            <Link to={attributedLink("/cadastro?next=%2Fprimeiros-passos")} className="pro-mini-cta pro-desktop-action">
               Criar conta grátis
             </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button variant="ghost" className="pro-mobile-menu" aria-label="Abrir menu"><Menu aria-hidden="true" /></Button></DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild><Link to={attributedLink("/blog")}>Blog</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><a href="#planos">Ver planos</a></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to={attributedLink("/cadastro?next=%2Fprimeiros-passos")}>Criar conta grátis</Link></DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>

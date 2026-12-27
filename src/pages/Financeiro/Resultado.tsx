@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import DiagnosticMentorInvite from '@/components/financeiro/DiagnosticMentorInvite';
 import { Button } from '@/components/ui/button';
 import SEOHead from '@/components/SEOHead';
 import { ProWordmark } from '@/components/pro/brand';
@@ -16,6 +17,11 @@ import './financeiro.css';
 
 export default function Resultado() {
   const { user, loading } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (location.pathname === '/diagnostico/resultado') navigate(DIAGNOSTIC_RESULT_PATH + location.search, { replace: true });
+  }, [location.pathname, location.search, navigate]);
   const link = useFunnelAttribution();
   const { data, result, update, clear } = useDiagnosticoFinanceiro();
   const [status, setStatus] = useState('');
@@ -75,6 +81,7 @@ export default function Resultado() {
       {!ready ? <p role="status" className="py-8">Carregando seu diagnóstico...</p> : !result.hasEstimate ? <section className="py-10"><h2 className="text-xl font-medium">Vamos descobrir sua reserva?</h2><p className="my-4 text-muted-foreground">Preencha o diagnóstico gratuito para ver seu resultado aqui.</p><Button asChild><Link to={link('/diagnostico')}>Iniciar diagnóstico gratuito</Link></Button></section> : <>
         {status && <div className="dr-save" role="status"><p>{status}</p>{existing ? <div className="flex flex-wrap gap-3"><Button onClick={() => void choose(false)}>Usar diagnóstico da conta</Button><Button variant="outline" onClick={() => void choose(true)}>Salvar este novo diagnóstico</Button></div> : status.startsWith('Não') && <Button variant="outline" onClick={() => setRetry(value => value + 1)}>Tentar novamente</Button>}</div>}
         <div className="dr-results"><ResumoDiagnostico result={result} copy={copy} language="pt" /><GraficosFinanceiros data={data} result={result} copy={copy} language="pt" /></div>
+        <DiagnosticMentorInvite />
         <div className="fd-final">{!user && <><h2 className="text-xl font-medium">Continue acompanhando com a SalbCare</h2><p>Crie sua conta grátis para guardar este diagnóstico e recuperá-lo em outros dispositivos, sem preencher tudo de novo.</p><Button asChild><Link to={link(`/cadastro?next=${encodeURIComponent(DIAGNOSTIC_RESULT_PATH)}`)}>Criar conta e acompanhar</Link></Button><Button variant="link" asChild><Link to={link(`/login?next=${encodeURIComponent(DIAGNOSTIC_RESULT_PATH)}`)}>Já tenho conta</Link></Button></>}<Button variant="outline" asChild><Link to={link('/diagnostico')}>Revisar minhas respostas</Link></Button><p className="fd-disclaimer">{copy.disclaimer}</p><p>Antes do cadastro, suas respostas ficam neste navegador. Após entrar, são salvas com acesso exclusivo da sua conta. Não enviamos valores financeiros aos serviços de medição de tráfego.</p></div>
       </>}
     </main></div>;

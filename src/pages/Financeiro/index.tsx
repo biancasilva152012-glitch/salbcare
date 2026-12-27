@@ -7,8 +7,6 @@ import { DIAGNOSTIC_PENDING_KEY, DIAGNOSTIC_OWNER_KEY, DIAGNOSTIC_RESULT_PATH } 
 import { ProWordmark } from "@/components/pro/brand";
 import { useFunnelAttribution } from "@/hooks/useFunnelAttribution";
 import CampoMoeda from "@/components/financeiro/CampoMoeda";
-import GraficosFinanceiros from "@/components/financeiro/GraficosFinanceiros";
-import ResumoDiagnostico from "@/components/financeiro/ResumoDiagnostico";
 import { DIAGNOSTIC_COPY } from "@/components/financeiro/diagnosticoCopy";
 import { ASSET_TYPES, GOAL_TYPES, type DiagnosticLanguage, type FinancialDiagnosticData, type FinancialGoal } from "@/components/financeiro/diagnosticoTypes";
 import { useDiagnosticoFinanceiro } from "@/components/financeiro/useDiagnosticoFinanceiro";
@@ -81,7 +79,6 @@ export default function Financeiro() {
           <Button variant="link" asChild className="fd-button fd-header-platform"><Link to={attributedLink("/")}>{copy.platform}</Link></Button>
         </div>
       </div></header>
-      {result.hasEstimate && <div className="fd-mobile-summary"><ResumoDiagnostico compact result={result} copy={copy} language={language} /></div>}
       <main className="fd-container">
         <div className="fd-intro">
           <p className="fd-eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p><span className="fd-local">{copy.localBadge}</span><p className="fd-disclaimer">{copy.disclaimer}</p><p className="fd-hint">Suas respostas ficam neste navegador até você entrar na conta. Após o cadastro, o diagnóstico pode ser salvo com acesso exclusivo do titular. Não enviamos valores financeiros aos serviços de medição de tráfego. <Link to="/privacy">Política de privacidade</Link>.</p>
@@ -128,14 +125,10 @@ export default function Financeiro() {
             </div>
             {step >= 2 && <Button variant="link" className="fd-button" onClick={() => advance(true)}>{step === 2 ? copy.skipAssets : copy.skipGoals}</Button>}
           </section>
-          <aside className="fd-results">
-            <ResumoDiagnostico result={result} copy={copy} language={language} />
-            <GraficosFinanceiros data={data} result={result} copy={copy} language={language} />
-            <div className="fd-final">
-              <p>{copy.savedLocal}</p>
-              <Button variant="ghost" className="fd-button" onClick={() => { if (window.confirm(copy.clearConfirm)) { clear(); setStep(0); started.current = false; completedSteps.current.clear(); } }}>{copy.clear}</Button>
-            </div>
-          </aside>
+          <div className="fd-final">
+            <p>{copy.savedLocal}</p>
+            <Button variant="ghost" className="fd-button" onClick={() => { if (window.confirm(copy.clearConfirm)) { clear(); setStep(0); started.current = false; completedSteps.current.clear(); } }}>{copy.clear}</Button>
+          </div>
         </div>
       </main>
     </div>
