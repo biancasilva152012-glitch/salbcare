@@ -60,7 +60,7 @@ describe("diagnóstico financeiro público", () => {
     expect(result.reserveCompletionMonths).toBeNull();
   });
 
-  it("prioriza dívidas caras e calcula o prazo sequencial da reserva", () => {
+  it("prioriza dívidas caras e mostra a projeção linear da reserva", () => {
     const data = base();
     data.profile.monthlyIncome = 10000;
     data.costs.hasHighInterestDebt = true;
@@ -68,7 +68,7 @@ describe("diagnóstico financeiro público", () => {
     data.assets = { cash: 0 };
     const result = calculateDiagnostic(data);
     expect(result.priority).toBe("debt");
-    expect(result.monthlyDirection).toBe(7000);
+    expect(result.monthlyDirection).toBe(4900);
     expect(result.reserveCompletionMonths).toBe(4);
   });
 
@@ -78,7 +78,7 @@ describe("diagnóstico financeiro público", () => {
     data.costs.debtPaymentsMonthly = 1000;
     const result = calculateDiagnostic(data);
     expect(result.monthlyCapacity).toBe(4000);
-    expect(result.monthlyDirection).toBe(4000);
+    expect(result.monthlyDirection).toBe(2800);
     expect(result.priority).toBe("reserve");
   });
 

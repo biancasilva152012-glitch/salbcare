@@ -36,7 +36,7 @@ const Upgrade = () => {
     },
     mentorship: {
       title: "Você atingiu o limite da mentoria com IA",
-      subtitle: `No gratuito são ${limits.mentorshipLimit} mensagens/mês — no Essencial são ilimitadas.`,
+      subtitle: `No gratuito são ${limits.mentorshipLimit} mensagens/mês — no Essencial são até 50 perguntas por mês.`,
     },
     telehealth: {
       title: "Teleconsulta é exclusiva do plano Essencial",
@@ -107,7 +107,7 @@ const Upgrade = () => {
   const benefits = [
     { text: "Pacientes ilimitados", icon: Check },
     { text: "Lançamentos financeiros ilimitados", icon: Check },
-    { text: "Mentoria com IA ilimitada", icon: Sparkles, highlight: true },
+    { text: "Mentoria com IA: até 50 perguntas por mês", icon: Sparkles, highlight: true },
     { text: "Teleconsulta via Google Meet", icon: Check },
     { text: "100% do valor das consultas (sem comissão)", icon: Check },
     { text: "Suporte prioritário no WhatsApp", icon: Check },

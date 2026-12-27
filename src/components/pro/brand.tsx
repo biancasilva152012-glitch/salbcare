@@ -53,7 +53,7 @@ export const PRO_PLANS = {
     amount: 49,
     interval: "month" as const,
     tagline: "Para quem está começando a organizar o consultório.",
-    includes: ["Agenda", "Cadastro de pacientes", "Página própria de agendamento"],
+    includes: ["Agenda", "Cadastro de pacientes", "Página própria de agendamento", "Mentora Financeira IA: 50 perguntas por mês"],
     safety: "Cancele quando quiser.",
   },
   completo: {

@@ -14,7 +14,7 @@ describe("percurso do diagnóstico gratuito", () => {
   beforeEach(() => localStorage.clear());
 
   it("conclui levando ao resultado dentro da plataforma", () => {
-    expect(DIAGNOSTIC_RESULT_PATH).toBe("/diagnostico/resultado");
+    expect(DIAGNOSTIC_RESULT_PATH).toBe("/app/diagnostico");
   });
 
   it("mantém as respostas no navegador depois de recarregar", () => {

@@ -57,7 +57,7 @@ export function useFreemiumLimits() {
       const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
         .toISOString()
         .split("T")[0];
-      const monthStartIso = `${monthStart}T00:00:00`;
+      const monthStartIso = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 
       const [finRes, patRes, apptRes, teleRes, mentRes] = await Promise.all([
         supabase
@@ -95,7 +95,7 @@ export function useFreemiumLimits() {
         mentorship: mentRes.count ?? 0,
       };
     },
-    enabled: !!user && isFree,
+    enabled: !!user,
     refetchOnWindowFocus: false,
   });
 
@@ -121,7 +121,7 @@ export function useFreemiumLimits() {
     appointments: buildUsage(appointmentsCount, FREE_LIMITS.appointments),
     telehealth: buildUsage(telehealthCount, FREE_LIMITS.telehealthAttempts),
     financial: buildUsage(financialCount, FREE_LIMITS.financialTransactions),
-    mentorship: buildUsage(mentorshipCount, FREE_LIMITS.mentorshipMessages),
+    mentorship: { ...buildUsage(mentorshipCount, isFree ? FREE_LIMITS.mentorshipMessages : 50), blocked: mentorshipCount >= (isFree ? FREE_LIMITS.mentorshipMessages : 50) },
   };
 
   return {
@@ -145,7 +145,7 @@ export function useFreemiumLimits() {
     telehealthCount,
     telehealthLimit: FREE_LIMITS.telehealthAttempts,
     mentorshipCount,
-    mentorshipLimit: FREE_LIMITS.mentorshipMessages,
+    mentorshipLimit: isFree ? FREE_LIMITS.mentorshipMessages : 50,
     // Unified API for the contextual paywall + meters
     usageByModule,
   };

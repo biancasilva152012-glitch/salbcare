@@ -1,20 +1,17 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { streamChatCompletion, GatewayError } from "npm:@lovable.dev/ai-gateway@0.4.1";
+import type {} from "../_shared/ai-gateway/models.d.ts";
+import { z } from "npm:zod@4.4.3";
+import { diagnosticContext } from "./diagnostic-context.ts";
 import { investmentEducationInstructions } from "./investment-policy.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
-
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
@@ -37,13 +34,9 @@ serve(async (req) => {
       });
     }
 
-    const { messages } = await req.json();
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
-      return new Response(JSON.stringify({ error: "Messages required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const parsed = z.object({ messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(4000) })).min(1).max(200) }).safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return new Response(JSON.stringify({ error: 'invalid_messages' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const { messages } = parsed.data;
 
     // Sanitize: only the caller's own words are sent with the "user" role.
     // Client-supplied "assistant" turns cannot be trusted as real model output,
@@ -88,25 +81,13 @@ serve(async (req) => {
       supabaseUrl,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
-    const { data: hasPlan } = await admin.rpc("has_active_paid_plan", { _user_id: user.id });
-    if (!hasPlan) {
-      // Free tier: allow a small monthly quota matching FREE_LIMITS.mentorshipMessages (5).
-      const monthStart = new Date();
-      monthStart.setUTCDate(1);
-      monthStart.setUTCHours(0, 0, 0, 0);
-      const { count } = await admin
-        .from("mentorship_messages")
-        .select("id", { count: "exact", head: true })
-        .eq("professional_id", user.id)
-        .eq("role", "user")
-        .gte("created_at", monthStart.toISOString());
-      if ((count ?? 0) >= 5) {
-        return new Response(
-          JSON.stringify({ error: "plan_required", message: "Limite gratuito atingido. Faça upgrade para o plano Essencial." }),
-          { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-        );
-      }
-    }
+    const question = cleaned[lastUserIdx].content;
+    const { data: quota, error: quotaError } = await admin.rpc('claim_mentor_question', { p_user_id: user.id, p_content: question });
+    if (quotaError || !quota) return new Response(JSON.stringify({ error: 'quota_unavailable', message: 'Não foi possível conferir seu limite agora. Tente novamente.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    if (!quota.accepted) return new Response(JSON.stringify({ error: 'monthly_limit', message: `Você atingiu as ${quota.limit} perguntas deste mês. Seu limite renova no próximo mês.`, used: quota.used, limit: quota.limit }), { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const { data: savedDiagnostic, error: diagnosticError } = await supabase.from('financial_diagnostics').select('answers').eq('user_id', user.id).maybeSingle();
+    if (diagnosticError) return new Response(JSON.stringify({ error: 'diagnostic_unavailable', message: 'Não foi possível recuperar seu diagnóstico agora.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const savedContext = diagnosticContext(savedDiagnostic?.answers);
 
     // ── Fetch rich financial context ──────────────────────────────
     const now = new Date();
@@ -232,50 +213,20 @@ ${totalExpenses > 0 ? `Seus gastos de R$ ${fmt(totalExpenses)} comem ${lucroPct 
 
 👉 ${firstName}, se você pudesse cortar R$ ${fmt(totalExpenses * 0.1)} de despesas esse mês, onde seria?"
 
+${savedContext}
+REGRAS DO DIAGNÓSTICO (prevalecem sobre exemplos): se houver diagnóstico salvo, use-o mesmo sem transações. Nunca trate ausência de registros como renda zero. Não recomende ativos específicos, compras ou vendas, nem prometa rendimento. Não use travessões nos textos.
 ${investmentEducationInstructions}`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...safeMessages,
-        ],
-        stream: true,
-      }),
+    const stream = await streamChatCompletion({
+      model: "google/gemini-3-flash-preview",
+      messages: [{ role: "system", content: systemPrompt }, ...safeMessages],
     });
-
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Muitas requisições. Tente novamente em instantes." }), {
-          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "Créditos esgotados." }), {
-          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
-      return new Response(JSON.stringify({ error: "Erro ao consultar IA" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    return new Response(response.body, {
-      headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
-    });
+    return stream.toResponse({ headers: { ...corsHeaders, "Content-Type": "text/event-stream" } });
   } catch (e) {
-    console.error("mentoria-chat error:", e);
+    console.error("mentoria-chat error:", e instanceof GatewayError ? { code: e.code, ids: e.ids } : "application_error");
     return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      JSON.stringify({ error: "mentor_unavailable", message: "Não consegui responder agora. Tente novamente em instantes." }),
+      { status: e instanceof GatewayError ? (e.httpStatus ?? 500) : 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
 });

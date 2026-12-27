@@ -68,7 +68,7 @@ serve(async (req) => {
         ...trial.subscription_data,
         metadata: { user_id: user.id, product: "salbcare_pro" },
       },
-      success_url: `${origin}/pro/bem-vindo?status=success`,
+      success_url: typeof body.mentorQuestion === "number" && Number.isInteger(body.mentorQuestion) && body.mentorQuestion >= 0 && body.mentorQuestion <= 2 ? `${origin}/app/diagnostico?mentora=${body.mentorQuestion}&status=success` : `${origin}/pro/bem-vindo?status=success`,
       cancel_url: `${origin}/pro?status=cancelled`,
     });
 

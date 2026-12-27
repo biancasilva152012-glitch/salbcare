@@ -11,9 +11,11 @@ import PageContainer from "@/components/PageContainer";
 import { useAuth } from "@/contexts/AuthContext";
 import PremiumOnlyGuard from "@/components/PremiumOnlyGuard";
 import { supabase } from "@/integrations/supabase/client";
-import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import { MENTOR_QUESTIONS } from "@/components/financeiro/DiagnosticMentorInvite";
+import { readAccountDiagnostic } from "@/components/financeiro/diagnosticAccount";
 import { parseBRL, maskCurrency, formatBRL } from "@/utils/currencyMask";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
@@ -54,10 +56,15 @@ const CurrencyInput = ({ value, onChange, placeholder, ...props }: { value: stri
 const DashboardMentoriaInner = () => {
   const { session, user } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const questionIndex = searchParams.get('pergunta');
+  const suggestedQuestion = questionIndex !== null && /^[0-2]$/.test(questionIndex) ? MENTOR_QUESTIONS[Number(questionIndex)] : '';
+  const { data: accountDiagnostic } = useQuery({ queryKey: ['account-diagnostic', user?.id], queryFn: readAccountDiagnostic, enabled: !!user });
   const { canSendMentorship, mentorshipCount, mentorshipLimit, isFree } = useFreemiumLimits();
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(suggestedQuestion);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(true);
   const [historyLoaded, setHistoryLoaded] = useState(false);
@@ -226,7 +233,8 @@ const DashboardMentoriaInner = () => {
     async (text: string) => {
       if (!text.trim() || isLoading) return;
       if (!canSendMentorship) {
-        setUpgradeOpen(true);
+        if (isFree) setUpgradeOpen(true);
+        else setMessages(prev => [...prev, { role: 'assistant', content: 'Você atingiu as 50 perguntas deste mês. Seu limite renova no próximo mês.' }]);
         return;
       }
       const userMsg: Msg = { role: "user", content: text.trim() };
@@ -236,8 +244,7 @@ const DashboardMentoriaInner = () => {
       setShowSuggestions(false);
       setIsLoading(true);
 
-      // Save user message
-      saveMessage(userMsg);
+      // The server atomically claims and saves each user question before inference.
 
       let assistantSoFar = "";
       const upsertAssistant = (chunk: string) => {
@@ -266,7 +273,7 @@ const DashboardMentoriaInner = () => {
 
         if (!resp.ok) {
           const errData = await resp.json().catch(() => ({}));
-          throw new Error(errData.error || "Erro na resposta");
+          throw new Error(errData.message || "Não consegui responder agora. Tente novamente em instantes.");
         }
         if (!resp.body) throw new Error("No stream body");
 
@@ -290,11 +297,12 @@ const DashboardMentoriaInner = () => {
             if (jsonStr === "[DONE]") break;
             try {
               const parsed = JSON.parse(jsonStr);
+              if (parsed.error) throw new Error('A resposta foi interrompida. Tente novamente em instantes.');
               const content = parsed.choices?.[0]?.delta?.content as string | undefined;
               if (content) upsertAssistant(content);
-            } catch {
-              textBuffer = line + "\n" + textBuffer;
-              break;
+            } catch (error) {
+              if (error instanceof SyntaxError) { textBuffer = line + "\n" + textBuffer; break; }
+              throw error;
             }
           }
         }
@@ -321,13 +329,14 @@ const DashboardMentoriaInner = () => {
         }
       } catch (err) {
         console.error("Mentoria chat error:", err);
-        const errorMsg: Msg = { role: "assistant", content: "Não consegui responder agora. Tente novamente em instantes." };
+        const errorMsg: Msg = { role: "assistant", content: err instanceof Error ? err.message : "Não consegui responder agora. Tente novamente em instantes." };
         setMessages((prev) => [...prev, errorMsg]);
       } finally {
         setIsLoading(false);
+        void queryClient.invalidateQueries({ queryKey: ['freemium-counts', user?.id] });
       }
     },
-    [messages, isLoading, session, saveMessage, canSendMentorship]
+    [messages, isLoading, session, saveMessage, canSendMentorship, isFree, queryClient, user?.id]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -350,6 +359,8 @@ const DashboardMentoriaInner = () => {
             </div>
             <div>
               <h1 className="text-xl font-bold">Sua Mentora Financeira</h1>
+              <p className="text-xs text-muted-foreground">{mentorshipCount} de {mentorshipLimit} perguntas neste mês</p>
+              {accountDiagnostic && <p className="text-xs text-muted-foreground">Seu diagnóstico salvo na conta será considerado nesta conversa. As orientações são educativas.</p>}
               <p className="text-[11px] text-muted-foreground">
                 Organização financeira e educação sobre investimentos.
               </p>
@@ -597,8 +608,8 @@ const DashboardMentoriaInner = () => {
         let title = "";
         let subtitle = "";
         if (blocked) {
-          title = "Você atingiu suas 10 perguntas grátis deste mês 💬";
-          subtitle = "Continue organizando sua gestão na plataforma — receitas, despesas, pacientes — e desbloqueie a mentora ilimitada para seguir tirando dúvidas hoje.";
+          title = "Você atingiu suas 5 perguntas grátis deste mês";
+          subtitle = "Continue organizando sua gestão na plataforma — receitas, despesas, pacientes — e desbloqueie até 50 perguntas mensais com a mentora para seguir tirando dúvidas hoje.";
         } else if (remaining === 1) {
           title = "Última pergunta grátis deste mês ⏳";
           subtitle = "Faça valer: pergunte sobre o que mais te incomoda hoje na sua gestão.";
