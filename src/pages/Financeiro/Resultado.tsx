@@ -4,6 +4,7 @@ import DiagnosticMentorInvite from '@/components/financeiro/DiagnosticMentorInvi
 import { Button } from '@/components/ui/button';
 import SEOHead from '@/components/SEOHead';
 import { ProWordmark } from '@/components/pro/brand';
+import { useMentorAccess } from '@/hooks/useMentorAccess';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFunnelAttribution } from '@/hooks/useFunnelAttribution';
 import { useDiagnosticoFinanceiro } from '@/components/financeiro/useDiagnosticoFinanceiro';
@@ -16,7 +17,8 @@ import type { FinancialDiagnosticData } from '@/components/financeiro/diagnostic
 import './financeiro.css';
 
 export default function Resultado() {
-  const { user, loading, subscription, isAdmin, refreshSubscription } = useAuth();
+  const { user, loading } = useAuth();
+  const { hasAccess, loading: mentorLoading, refresh: refreshMentorAccess } = useMentorAccess();
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
@@ -24,7 +26,6 @@ export default function Resultado() {
   }, [location.pathname, location.search, navigate]);
   const mentorIndex = new URLSearchParams(location.search).get('mentora');
   const mentorReturn = mentorIndex !== null && /^[0-2]$/.test(mentorIndex);
-  const hasAccess = isAdmin || subscription.subscribed || subscription.paymentStatus === 'active' || subscription.trialDaysRemaining > 0;
   const link = useFunnelAttribution();
   const { data, result, update, clear } = useDiagnosticoFinanceiro();
   const [status, setStatus] = useState('');
@@ -70,10 +71,10 @@ export default function Resultado() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, loading, retry]);
   useEffect(() => {
-    if (mentorReturn && ready && user && !subscription.loading && hasAccess && !existing && !status.startsWith('Não')) {
+    if (mentorReturn && ready && user && !mentorLoading && hasAccess && !existing && !status.startsWith('Não')) {
       navigate(`/dashboard/mentoria?pergunta=${mentorIndex}`, { replace: true });
     }
-  }, [mentorReturn, ready, user, subscription.loading, hasAccess, existing, status, mentorIndex, navigate]);
+  }, [mentorReturn, ready, user, mentorLoading, hasAccess, existing, status, mentorIndex, navigate]);
   async function choose(replace: boolean) {
     try {
       if (replace) await saveAccountDiagnostic(data, true);
@@ -89,7 +90,7 @@ export default function Resultado() {
       {!ready ? <p role="status" className="py-8">Carregando seu diagnóstico...</p> : !result.hasEstimate ? <section className="py-10"><h2 className="text-xl font-medium">Vamos descobrir sua reserva?</h2><p className="my-4 text-muted-foreground">Preencha o diagnóstico gratuito para ver seu resultado aqui.</p><Button asChild><Link to={link('/diagnostico')}>Iniciar diagnóstico gratuito</Link></Button></section> : <>
         {status && <div className="dr-save" role="status"><p>{status}</p>{existing ? <div className="flex flex-wrap gap-3"><Button onClick={() => void choose(false)}>Usar diagnóstico da conta</Button><Button variant="outline" onClick={() => void choose(true)}>Salvar este novo diagnóstico</Button></div> : status.startsWith('Não') && <Button variant="outline" onClick={() => setRetry(value => value + 1)}>Tentar novamente</Button>}</div>}
         <div className="dr-results"><ResumoDiagnostico result={result} copy={copy} language="pt" /><GraficosFinanceiros data={data} result={result} copy={copy} language="pt" /></div>
-        {mentorReturn && !hasAccess && user && <div className="dr-save" role="status"><p>Estamos aguardando a confirmação do acesso. Seu diagnóstico continua salvo.</p><Button variant="outline" onClick={() => void refreshSubscription()}>Conferir meu acesso</Button></div>}
+        {mentorReturn && !hasAccess && user && <div className="dr-save" role="status"><p>Estamos aguardando a confirmação do acesso. Seu diagnóstico continua salvo.</p><Button variant="outline" onClick={() => void refreshMentorAccess()}>Conferir meu acesso</Button></div>}
         <DiagnosticMentorInvite />
         <div className="fd-final">{!user && <><h2 className="text-xl font-medium">Continue acompanhando com a SalbCare</h2><p>Crie sua conta grátis para guardar este diagnóstico e recuperá-lo em outros dispositivos, sem preencher tudo de novo.</p><Button asChild><Link to={link(`/cadastro?next=${encodeURIComponent(DIAGNOSTIC_RESULT_PATH)}`)}>Criar conta e acompanhar</Link></Button><Button variant="link" asChild><Link to={link(`/login?next=${encodeURIComponent(DIAGNOSTIC_RESULT_PATH)}`)}>Já tenho conta</Link></Button></>}<Button variant="outline" asChild><Link to={link('/diagnostico')}>Revisar minhas respostas</Link></Button><p className="fd-disclaimer">{copy.disclaimer}</p><p>Antes do cadastro, suas respostas ficam neste navegador. Após entrar, são salvas com acesso exclusivo da sua conta. Não enviamos valores financeiros aos serviços de medição de tráfego.</p></div>
       </>}

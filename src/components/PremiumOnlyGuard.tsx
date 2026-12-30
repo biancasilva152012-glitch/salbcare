@@ -3,9 +3,11 @@ import { motion } from "framer-motion";
 import { Lock, Crown, UserPlus, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageContainer from "@/components/PageContainer";
+import { useMentorAccess } from "@/hooks/useMentorAccess";
 import { useAuth } from "@/contexts/AuthContext";
 import { useFreemiumLimits } from "@/hooks/useFreemiumLimits";
 import GuestPaywall from "@/components/GuestPaywall";
+import { PRO_PLANS } from "@/components/pro/brand";
 import { PLANS } from "@/config/plans";
 
 interface PremiumOnlyGuardProps {
@@ -45,6 +47,7 @@ const PremiumOnlyGuard = ({
   children,
 }: PremiumOnlyGuardProps) => {
   const { user, subscription } = useAuth();
+  const mentor = useMentorAccess();
   const { isPaid, isAdmin, isLoading } = useFreemiumLimits();
 
   // 1. Guest visitor — paywall focused on conversion to free account first
@@ -59,7 +62,7 @@ const PremiumOnlyGuard = ({
   }
 
   // 2. Wait for the subscription check to land before deciding (avoids flash)
-  if (subscription.loading || isLoading) {
+  if (subscription.loading || isLoading || (reason === "mentorship" && mentor.loading)) {
     return (
       <PageContainer>
         <div className="mx-auto max-w-md py-10 text-center text-sm text-muted-foreground">
@@ -70,11 +73,11 @@ const PremiumOnlyGuard = ({
   }
 
   // 3. Authenticated paying user / admin — full access
-  if (isPaid || isAdmin) return <>{children}</>;
+  if (isPaid || isAdmin || (reason === "mentorship" && mentor.hasAccess)) return <>{children}</>;
 
   // 4. Authenticated FREE user — upgrade gate
-  const essencial = PLANS.basic;
-  const upgradeHref = `/upgrade?reason=${encodeURIComponent(reason)}`;
+  const essencial = reason === "mentorship" ? { ...PLANS.basic, price: PRO_PLANS.essencial.amount, features: [...PRO_PLANS.essencial.includes] } : PLANS.basic;
+  const upgradeHref = reason === "mentorship" ? "/pro?mentora=0#planos" : `/upgrade?reason=${encodeURIComponent(reason)}`;
   return (
     <PageContainer>
       <motion.div

@@ -235,7 +235,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
               .then(({ data: profile }) => {
                 if ((profile as any)?.user_type === "professional" && !(profile as any)?.council_number) {
                   const currentPath = window.location.pathname;
-                  const publicPaths = ["/", "/login", "/register", "/profile", "/como-funciona", "/terms", "/privacy", "/agenda", "/patient-dashboard"];
+                  const publicPaths = ["/", "/app/diagnostico", "/diagnostico", "/financeiro", "/pro", "/cadastro", "/login", "/register", "/profile", "/como-funciona", "/terms", "/privacy", "/agenda", "/patient-dashboard"];
                   const isPublicPath = publicPaths.some(p => currentPath === p || currentPath.startsWith("/agenda/") || currentPath.startsWith("/patient-dashboard") || currentPath.startsWith("/acompanhamento") || currentPath.startsWith("/perfil/salbscore"));
                   // Skip the auto-redirect right after signup so the user lands
                   // on the Welcome onboarding. They can complete the profile later.

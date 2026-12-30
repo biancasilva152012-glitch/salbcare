@@ -18,6 +18,9 @@ import {
  *  - admin paths
  */
 const SKIP_PREFIXES = [
+  "/app/diagnostico",
+  "/pro",
+  "/primeiros-passos",
   "/financeiro",
   "/diagnostico",
   "/blog",

@@ -18,7 +18,7 @@ BEGIN
     RAISE EXCEPTION 'Invalid question';
   END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended(p_user_id::text, 0));
-  v_limit := CASE WHEN public.has_active_paid_plan(p_user_id) THEN 50 ELSE 5 END;
+  v_limit := CASE WHEN public.has_active_paid_plan(p_user_id) OR EXISTS (SELECT 1 FROM public.pro_subscriptions WHERE user_id = p_user_id AND status IN ('active', 'trialing') AND (current_period_end IS NULL OR current_period_end > now())) THEN 50 ELSE 5 END;
   SELECT count(*) INTO v_count FROM public.mentorship_messages
   WHERE professional_id = p_user_id AND role = 'user' AND created_at >= v_month;
   IF v_count >= v_limit THEN

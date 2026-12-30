@@ -14,3 +14,6 @@
 
 - Completed guest diagnostics are imported after validated authentication into owner-scoped financial_diagnostics; existing account answers require an explicit replacement choice. Why: cross-device recovery must not overwrite prior data or trust a caller-supplied owner.
 - Pro checkout and the verified Stripe webhook use the shared server-side Pro price allowlist. Why: trial activation and cancellation must recognize the same current and legacy subscriptions without changing prices.
+
+- Mentor user questions are claimed and stored atomically by the service-only claim_mentor_question RPC; clients write user messages only for the legacy function without the atomic header. Why: concurrent requests and deletions must not bypass the monthly product quota.
+- Mentor limits are shared through supabase/functions/_shared/mentorQuota.ts, with matching constants in the claim RPC. Why: paid/trial and free entitlements must stay aligned across the screen and server.

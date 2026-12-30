@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { useMentorAccess } from '@/hooks/useMentorAccess';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFunnelAttribution } from '@/hooks/useFunnelAttribution';
 
@@ -17,9 +18,9 @@ export function mentorDestination(index: number, signedIn: boolean, hasAccess: b
 }
 
 export default function DiagnosticMentorInvite() {
-  const { user, subscription, isAdmin } = useAuth();
+  const { user } = useAuth();
+  const { hasAccess } = useMentorAccess();
   const link = useFunnelAttribution();
-  const hasAccess = !!user && (isAdmin || subscription.subscribed || subscription.paymentStatus === 'active' || subscription.trialDaysRemaining > 0);
   return <section className="dr-mentor" aria-labelledby="mentor-invite-title">
     <p className="fd-eyebrow">Seu próximo passo</p>
     <h2 id="mentor-invite-title">Sua mentora financeira está pronta para analisar seu diagnóstico. Vamos montar seu plano?</h2>

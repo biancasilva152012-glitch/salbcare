@@ -5,17 +5,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { proTrialSettings } from "./trialPolicy.ts";
 import { PRO_PRICES } from "../_shared/proPrices.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@4.4.3";
 
 const logStep = (step: string, details?: unknown) => {
   console.log(`[ProCheckout] ${step}${details ? ` - ${JSON.stringify(details)}` : ""}`);
 };
 
-const DEFAULT_PRICE = "price_1UDSXKBUEEEAHx2hNK74eScH";
+const DEFAULT_PRICE = "price_1UDSWjBUEEEAHx2hFUrls8HR";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -34,12 +31,9 @@ serve(async (req) => {
     const user = userData.user;
     if (!user?.email) throw new Error("unauthenticated");
 
-    let body: Record<string, unknown> = {};
-    try {
-      body = await req.json();
-    } catch {
-      // corpo vazio é aceitável
-    }
+    const parsed = z.object({ priceId: z.string().optional(), mentorQuestion: z.number().int().min(0).max(2).optional() }).safeParse(await req.json().catch(() => ({})));
+    if (!parsed.success) return new Response(JSON.stringify({ error: 'invalid_checkout' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const body = parsed.data;
 
     const requested = typeof body.priceId === "string" ? body.priceId : "";
     const priceId = PRO_PRICES[requested] ? requested : DEFAULT_PRICE;

@@ -1,3 +1,4 @@
+import { mentorQuota } from "../../supabase/functions/_shared/mentorQuota";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
@@ -36,7 +37,7 @@ export type FreemiumModuleUsage = {
   blocked: boolean;
 };
 
-export function useFreemiumLimits() {
+export function useFreemiumLimits(options: { mentorAccess?: boolean } = {}) {
   const { user, subscription, isAdmin } = useAuth();
 
 
@@ -121,7 +122,7 @@ export function useFreemiumLimits() {
     appointments: buildUsage(appointmentsCount, FREE_LIMITS.appointments),
     telehealth: buildUsage(telehealthCount, FREE_LIMITS.telehealthAttempts),
     financial: buildUsage(financialCount, FREE_LIMITS.financialTransactions),
-    mentorship: { ...buildUsage(mentorshipCount, isFree ? FREE_LIMITS.mentorshipMessages : 50), blocked: mentorshipCount >= (isFree ? FREE_LIMITS.mentorshipMessages : 50) },
+    mentorship: { ...buildUsage(mentorshipCount, mentorQuota(mentorshipCount, !isFree || !!options.mentorAccess).limit), ...mentorQuota(mentorshipCount, !isFree || !!options.mentorAccess) },
   };
 
   return {
@@ -145,7 +146,7 @@ export function useFreemiumLimits() {
     telehealthCount,
     telehealthLimit: FREE_LIMITS.telehealthAttempts,
     mentorshipCount,
-    mentorshipLimit: isFree ? FREE_LIMITS.mentorshipMessages : 50,
+    mentorshipLimit: mentorQuota(mentorshipCount, !isFree || !!options.mentorAccess).limit,
     // Unified API for the contextual paywall + meters
     usageByModule,
   };

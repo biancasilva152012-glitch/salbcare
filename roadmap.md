@@ -39,15 +39,16 @@
 - [x] Melhorar clareza do cadastro e dos dois primeiros passos opcionais; manter entrada gratuita sem cartão
 - [x] Pesquisar e escrever dois novos artigos: gestão financeira para psicólogos e fluxo de caixa do consultório; caminhos para diagnóstico e cadastro
 - [x] Conferir 226 testes e percurso dos artigos, cadastro e convite Pro em 375px e 1280px; dados fictícios, sem criar conta nem cobrar
-- [ ] Aplicar e verificar o checkout real: reativação autorizada, mas recusada por falta de créditos de Cloud; aguarda reposição de créditos.
+- [ ] Aplicar e verificar o checkout real: reativação aceita nesta retomada, mas o Lovable Cloud ainda estava iniciando na última conferência; aguarda serviço saudável e validação do preço em modo real.
 
 
 ## Pedido de 26/12/2026: diagnóstico, mentora e Essencial
-- [ ] Apresentar o plano antes das alterações e obter aprovação
-- [ ] Corrigir página inicial e menu em 320, 360, 375, 390, 412 e 430px, incluindo navegador do Instagram
-- [ ] Abrir o resultado público em /app/diagnostico com layout interno, compatibilidade do endereço antigo e vínculo posterior à conta
-- [ ] Aplicar 70% da sobra, prazo arredondado para cima e orientação para sobra não positiva
-- [ ] Criar convite com três perguntas e abrir a mentora com o diagnóstico autenticado como contexto
-- [ ] Preparar Essencial a R$ 49 somente para novos assinantes, com aviso separado antes de alterar o Stripe e preservação das assinaturas atuais
-- [ ] Aplicar 50 perguntas por mês no Essencial e no teste, com validação no servidor
-- [ ] Testar o percurso completo no celular e rodar os testes automatizados
+- [x] Apresentar o plano antes das alterações e obter aprovação
+- [x] Corrigir página inicial e menu em 320, 360, 375, 390, 412 e 430px, incluindo navegador identificado como Instagram
+- [x] Abrir o resultado público em /app/diagnostico com layout interno, compatibilidade do endereço antigo e vínculo posterior à conta; vínculo conferido com cadastro simulado
+- [x] Aplicar 70% da sobra, prazo arredondado para cima e orientação para sobra não positiva
+- [x] Criar convite com três perguntas e preparar a mentora com diagnóstico autenticado como contexto; percurso completo conferido com serviços simulados
+- [x] Preparar Essencial a R$ 49 somente para novos assinantes e preservar assinaturas atuais; reaproveitado preço existente verificado no Stripe em modo de teste, sem criar ou alterar produtos/preços
+- [x] Preparar 50 perguntas por mês no Essencial e no teste, contagem protegida e validação no servidor, mantendo cinco no gratuito
+- [ ] Com Lovable Cloud saudável, conferir políticas e assinatura da função de acesso atuais; aplicar scripts/claim-mentor-question.sql pela ferramenta de migração, publicar mentoria-chat e pro-checkout e conferir acesso/cota reais antes da publicação geral
+- [x] Testar o percurso completo no celular com cadastro e acesso simulados, seis larguras e desktop; testes de funções passaram. Cadastro, cobrança e resposta real da IA permanecem sem conferência.

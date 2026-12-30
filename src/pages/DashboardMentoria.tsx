@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useMentorAccess } from "@/hooks/useMentorAccess";
 import { useFreemiumLimits } from "@/hooks/useFreemiumLimits";
 import UpgradeModal from "@/components/UpgradeModal";
 import { Shield, ArrowLeft, Send, MessageCircle, Sparkles, TrendingDown, TrendingUp, Target, Zap } from "lucide-react";
@@ -61,7 +62,9 @@ const DashboardMentoriaInner = () => {
   const questionIndex = searchParams.get('pergunta');
   const suggestedQuestion = questionIndex !== null && /^[0-2]$/.test(questionIndex) ? MENTOR_QUESTIONS[Number(questionIndex)] : '';
   const { data: accountDiagnostic } = useQuery({ queryKey: ['account-diagnostic', user?.id], queryFn: readAccountDiagnostic, enabled: !!user });
-  const { canSendMentorship, mentorshipCount, mentorshipLimit, isFree } = useFreemiumLimits();
+  const mentorAccess = useMentorAccess();
+  const { canSendMentorship, mentorshipCount, mentorshipLimit, isFree: platformFree } = useFreemiumLimits({ mentorAccess: mentorAccess.hasAccess });
+  const isFree = platformFree && !mentorAccess.hasAccess;
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState(suggestedQuestion);
@@ -276,6 +279,8 @@ const DashboardMentoriaInner = () => {
           throw new Error(errData.message || "Não consegui responder agora. Tente novamente em instantes.");
         }
         if (!resp.body) throw new Error("No stream body");
+        // Compatible with the currently deployed function until atomic claims are deployed.
+        if (resp.headers.get('X-Mentor-Quota') !== 'atomic') await saveMessage(userMsg);
 
         const reader = resp.body.getReader();
         const decoder = new TextDecoder();

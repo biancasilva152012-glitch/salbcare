@@ -19,8 +19,8 @@ function Destination() {
   return <p data-testid="destination">{location.pathname}{location.search}</p>;
 }
 
-function openPro() {
-  render(<HelmetProvider><MemoryRouter initialEntries={['/pro']}><Routes>
+function openPro(path = '/pro') {
+  render(<HelmetProvider><MemoryRouter initialEntries={[path]}><Routes>
     <Route path="/pro" element={<Pro />} />
     <Route path="/cadastro" element={<Destination />} />
   </Routes></MemoryRouter></HelmetProvider>);
@@ -40,6 +40,20 @@ describe('entrada no teste Pro com cartão', () => {
     expect(state.invoke).not.toHaveBeenCalled();
   });
 
+
+  it('preserva a pergunta escolhida no cadastro e seleciona o Essencial', () => {
+    openPro('/pro?mentora=2');
+    fireEvent.click(screen.getByRole('button', { name: /^Testar 7 dias com cartão$/ }));
+    expect(screen.getByTestId('destination').textContent).toBe('/cadastro?next=%2Fpro%3Fmentora%3D2');
+    expect(state.invoke).not.toHaveBeenCalled();
+  });
+  it('envia apenas o número da pergunta ao checkout autenticado', async () => {
+    state.user = { id: 'test-professional' };
+    state.invoke.mockResolvedValue({ data: null, error: new Error('test unavailable') });
+    openPro('/pro?mentora=1');
+    fireEvent.click(screen.getByRole('button', { name: /^Testar 7 dias com cartão$/ }));
+    await waitFor(() => expect(state.invoke).toHaveBeenCalledWith('pro-checkout', { body: { priceId: 'price_1UDSWjBUEEEAHx2hFUrls8HR', mentorQuestion: 1 } }));
+  });
   it('abre o checkout do plano escolhido para quem já entrou', async () => {
     state.user = { id: 'test-professional' };
     // A failed response avoids navigating jsdom to an external payment site.
@@ -47,7 +61,7 @@ describe('entrada no teste Pro com cartão', () => {
     openPro();
     fireEvent.click(screen.getByRole('button', { name: /^Testar 7 dias com cartão$/ }));
     await waitFor(() => expect(state.invoke).toHaveBeenCalledWith('pro-checkout', {
-      body: { priceId: 'price_1UDSXKBUEEEAHx2hNK74eScH' },
+      body: { priceId: 'price_1UDSWjBUEEEAHx2hFUrls8HR' },
     }));
   });
 });

@@ -7,7 +7,7 @@ import { useFreemiumLimits } from "@/hooks/useFreemiumLimits";
 import { useAuth } from "@/contexts/AuthContext";
 import SEOHead from "@/components/SEOHead";
 import { trackCtaClick } from "@/hooks/useTracking";
-import { resolveUpgradeReason, buildCheckoutQuery } from "@/lib/upgradeReason";
+import { resolveUpgradeReason } from "@/lib/upgradeReason";
 import { deriveSubscriptionStatus } from "@/lib/subscriptionStatus";
 
 const fadeUp = {
@@ -71,7 +71,7 @@ const Upgrade = () => {
 
   const headline = matchedKey
     ? reasonLabels[matchedKey]
-    : { title: "Desbloqueie tudo no Essencial", subtitle: "R$ 89/mês • Cancele quando quiser." };
+    : { title: "Desbloqueie tudo no Essencial", subtitle: "R$ 49/mês • Cancele quando quiser." };
 
   const planStatus = deriveSubscriptionStatus({
     paymentStatus: subscription.paymentStatus,
@@ -116,14 +116,14 @@ const Upgrade = () => {
   const goCheckout = () => {
     trackCtaClick("upgrade_essencial", `upgrade_page_${matchedKey || reason || "generic"}`);
     // Pré-seleciona o plano Essencial e propaga o motivo para o checkout
-    navigate(`/checkout?${buildCheckoutQuery(canonicalKey, reason)}`);
+    navigate("/pro?mentora=0#planos");
   };
 
   return (
     <>
       <SEOHead
         title="Fazer upgrade | SalbCare"
-        description="Desbloqueie pacientes ilimitados, mentoria com IA e teleconsulta no plano Essencial. R$ 89/mês."
+        description="Desbloqueie pacientes ilimitados, mentoria com IA e teleconsulta no plano Essencial. R$ 49/mês."
         canonical="/upgrade"
       />
       <div className="min-h-screen bg-background font-['Plus_Jakarta_Sans',sans-serif] px-4 py-8 sm:py-12">
@@ -203,7 +203,7 @@ const Upgrade = () => {
             </ul>
 
             <div className="pt-3 border-t border-border/40 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-primary">R$ 89</span>
+              <span className="text-3xl font-bold text-primary">R$ 49</span>
               <span className="text-sm text-muted-foreground">/mês</span>
               <span className="ml-auto text-[11px] text-muted-foreground">cancele quando quiser</span>
             </div>

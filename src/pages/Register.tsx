@@ -35,7 +35,7 @@ const Register = () => {
     const { error } = await supabase.auth.resend({
       type: "signup",
       email: pendingEmail,
-      options: { emailRedirectTo: `${window.location.origin}/primeiros-passos` },
+      options: { emailRedirectTo: `${window.location.origin}${safeNext || "/primeiros-passos"}` },
     });
     setResending(false);
     if (error) toast.error("Não foi possível reenviar agora. Tente em alguns minutos.");
@@ -70,7 +70,7 @@ const Register = () => {
       const { data: signUpData, error } = await supabase.auth.signUp({
         email: form.email,
         password: form.password,
-        options: { data: metadata, emailRedirectTo: `${window.location.origin}/primeiros-passos` },
+        options: { data: metadata, emailRedirectTo: `${window.location.origin}${safeNext || "/primeiros-passos"}` },
       });
 
       if (error) {
@@ -137,7 +137,8 @@ const Register = () => {
 
       // Auto-confirm está habilitado: se a sessão não vier, fazemos login imediatamente
       sessionStorage.setItem("salbcare_just_signed_up", "1");
-      sessionStorage.setItem("salbcare_onboarding_pending", "1");
+      if (!safeNext || safeNext === "/primeiros-passos") sessionStorage.setItem("salbcare_onboarding_pending", "1");
+      else sessionStorage.removeItem("salbcare_onboarding_pending");
       if (!signUpData.session) {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email: form.email,

@@ -38,7 +38,7 @@ const LANDING_STYLES = `
     min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
   }
   .pro-mobile-menu { display:none; }
-  @media(max-width:767px) { .pro-header-actions .pro-desktop-action { display:none; } .pro-mobile-menu { display:inline-flex; min-width:48px; min-height:48px; } .pro-header-inner { padding-inline:20px; gap:8px; } }
+  @media(max-width:767px) { .pro-header-actions .pro-desktop-action.pro-login, .pro-header-actions .pro-desktop-action.pro-mini-cta { display:none; } .pro-mobile-menu { display:inline-flex; min-width:48px; min-height:48px; } .pro-header-inner { padding-inline:20px; gap:8px; } }
   .pro-header-actions { display: flex; align-items: center; gap: 8px; }
   .pro-header-actions .pro-login {
     display: inline-flex; align-items: center; justify-content: center;
@@ -248,7 +248,7 @@ const Pro = () => {
   const attributedLink = useFunnelAttribution();
   const { user } = useAuth();
   const { isActive } = useProSubscription();
-  const [plan, setPlan] = useState<ProPlanKey>(mentorReturn ? "essencial" : "completo");
+  const [plan, setPlan] = useState<ProPlanKey>("essencial");
   const [loading, setLoading] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [showMobileCta, setShowMobileCta] = useState(false);

@@ -74,7 +74,7 @@ describe("PremiumOnlyGuard", () => {
     renderGuard();
     expect(screen.getByTestId("premium-only-guard")).toBeInTheDocument();
     const cta = screen.getByTestId("premium-upgrade-cta");
-    expect(cta.closest("a")).toHaveAttribute("href", "/upgrade?reason=mentorship");
+    expect(cta.closest("a")).toHaveAttribute("href", "/pro?mentora=0#planos");
     expect(screen.queryByTestId("protected-children")).not.toBeInTheDocument();
   });
 
@@ -93,3 +93,5 @@ describe("PremiumOnlyGuard", () => {
     expect(screen.getByTestId("protected-children")).toBeInTheDocument();
   });
 });
+
+vi.mock("@/hooks/useMentorAccess", () => ({ useMentorAccess: () => ({ hasAccess: false, proAccess: false, loading: false, refresh: vi.fn() }) }));

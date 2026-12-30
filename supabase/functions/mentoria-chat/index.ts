@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { streamChatCompletion, GatewayError } from "npm:@lovable.dev/ai-gateway@0.4.1";
 import type {} from "../_shared/ai-gateway/models.d.ts";
 import { z } from "npm:zod@4.4.3";
+import { mentorQuota } from "../_shared/mentorQuota.ts";
 import { diagnosticContext } from "./diagnostic-context.ts";
 import { investmentEducationInstructions } from "./investment-policy.ts";
 
@@ -84,7 +85,7 @@ serve(async (req) => {
     const question = cleaned[lastUserIdx].content;
     const { data: quota, error: quotaError } = await admin.rpc('claim_mentor_question', { p_user_id: user.id, p_content: question });
     if (quotaError || !quota) return new Response(JSON.stringify({ error: 'quota_unavailable', message: 'Não foi possível conferir seu limite agora. Tente novamente.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-    if (!quota.accepted) return new Response(JSON.stringify({ error: 'monthly_limit', message: `Você atingiu as ${quota.limit} perguntas deste mês. Seu limite renova no próximo mês.`, used: quota.used, limit: quota.limit }), { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    if (!quota.accepted || mentorQuota(quota.used - 1, quota.limit === 50).blocked) return new Response(JSON.stringify({ error: 'monthly_limit', message: `Você atingiu as ${quota.limit} perguntas deste mês. Seu limite renova no próximo mês.`, used: quota.used, limit: quota.limit }), { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     const { data: savedDiagnostic, error: diagnosticError } = await supabase.from('financial_diagnostics').select('answers').eq('user_id', user.id).maybeSingle();
     if (diagnosticError) return new Response(JSON.stringify({ error: 'diagnostic_unavailable', message: 'Não foi possível recuperar seu diagnóstico agora.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     const savedContext = diagnosticContext(savedDiagnostic?.answers);
@@ -221,7 +222,7 @@ ${investmentEducationInstructions}`;
       model: "google/gemini-3-flash-preview",
       messages: [{ role: "system", content: systemPrompt }, ...safeMessages],
     });
-    return stream.toResponse({ headers: { ...corsHeaders, "Content-Type": "text/event-stream" } });
+    return stream.toResponse({ headers: { ...corsHeaders, "Content-Type": "text/event-stream", "X-Mentor-Quota": "atomic", "Access-Control-Expose-Headers": "X-Mentor-Quota" } });
   } catch (e) {
     console.error("mentoria-chat error:", e instanceof GatewayError ? { code: e.code, ids: e.ids } : "application_error");
     return new Response(

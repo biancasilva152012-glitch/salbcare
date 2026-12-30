@@ -166,3 +166,5 @@ describe("guest mode — premium pages always show paywall when !user", () => {
     expect(screen.getByTestId("guest-paywall")).toBeInTheDocument();
   });
 });
+
+vi.mock("@/hooks/useMentorAccess", () => ({ useMentorAccess: () => ({ hasAccess: false, proAccess: false, loading: false, refresh: vi.fn() }) }));
