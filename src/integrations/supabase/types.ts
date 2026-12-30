@@ -2902,6 +2902,10 @@ export type Database = {
           status: string
         }[]
       }
+      claim_mentor_question: {
+        Args: { p_content: string; p_user_id: string }
+        Returns: Json
+      }
       clear_rate_limit: {
         Args: { _action: string; _key_type: string; _key_value: string }
         Returns: undefined

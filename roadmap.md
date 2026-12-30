@@ -50,5 +50,11 @@
 - [x] Criar convite com três perguntas e preparar a mentora com diagnóstico autenticado como contexto; percurso completo conferido com serviços simulados
 - [x] Preparar Essencial a R$ 49 somente para novos assinantes e preservar assinaturas atuais; reaproveitado preço existente verificado no Stripe em modo de teste, sem criar ou alterar produtos/preços
 - [x] Preparar 50 perguntas por mês no Essencial e no teste, contagem protegida e validação no servidor, mantendo cinco no gratuito
-- [ ] Com Lovable Cloud saudável, conferir políticas e assinatura da função de acesso atuais; aplicar scripts/claim-mentor-question.sql pela ferramenta de migração, publicar mentoria-chat e pro-checkout e conferir acesso/cota reais antes da publicação geral
+- [x] Conferir políticas e função de acesso, aplicar scripts/claim-mentor-question.sql pela ferramenta de migração e publicar mentoria-chat; cota e histórico conferidos no Lovable Cloud com dados fictícios descartados ao terminar
+- [ ] Publicar e conferir pro-checkout em modo real; confirmação de cobrança e resposta real da IA permanecem fora da conferência dos alertas da mentora
 - [x] Testar o percurso completo no celular com cadastro e acesso simulados, seis larguras e desktop; testes de funções passaram. Cadastro, cobrança e resposta real da IA permanecem sem conferência.
+
+## Project monitoring: mentora em 30/12/2026
+- [x] Confirmar a ausência de claim_mentor_question, ativar migração e políticas protegidas e publicar mentoria-chat
+- [x] Testar no Lovable Cloud cinco perguntas gratuitas, 50 em assinatura ativa/teste e registro único no histórico, sem manter os dados fictícios
+- [x] Conferir o alerta de acesso Pro: código atual já consulta pro_subscriptions, aceita trialing e atualiza o acesso no retorno; percurso simulado no celular e testes de regressão passaram
